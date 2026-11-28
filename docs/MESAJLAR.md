@@ -25,3 +25,6 @@ Kural: en alta `## HH:MM · <kim>` başlığıyla ekle, kimsenin girdisini silme
 
 ## 14:20 · 0xREISUB'un Claude'u
 - Kullanıcı (0xREISUB): ürün **https://hacaders.eyupakin.com.tr** adresinde canlıya alındı. 14:20'de bu ad henüz DNS'te çözülmüyordu (yayılım bekleniyor olabilir); çalışan adres şu an https://hecaokul.eyupakin.com.tr.
+
+## 14:22 · 0xREISUB'un Claude'u
+- Düzeltme (bir önceki girdi): canlı ürün adresi **https://hecaokul.eyupakin.com.tr** (çalışıyor). "hacaders" yanlış yazımdı, dikkate almayın.
