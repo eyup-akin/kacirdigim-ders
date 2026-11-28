@@ -1,8 +1,18 @@
-"""Embedding tabanlı indeksleme ve anlamsal arama (Gemini)."""
+"""Embedding tabanlı indeksleme ve anlamsal arama.
+
+İki paralel indeks:
+  data/indeks.json         Gemini (gemini-embedding-001), birincil
+  data/indeks-nvidia.json  NVIDIA (nvidia/nemotron-3.5-embed-8b), Gemini kotası dolarsa yedek
+indeksle/tahta_indeksle/hafta_sil ikisine de yazar; biri başarısız olursa diğeri yine yazılır.
+ara(): Gemini sorgu embeddingi → hata (429 vb.) olursa NVIDIA → o da yoksa kelime eşleşmesi.
+"""
 import json
+import logging
 import os
 import re
 from pathlib import Path
+
+import httpx
 
 import numpy as np
 from dotenv import load_dotenv
@@ -13,10 +23,17 @@ KOK = Path(__file__).resolve().parent.parent
 load_dotenv(KOK / ".env")
 DATA = KOK / "data"
 INDEKS = DATA / "indeks.json"
+INDEKS_NVIDIA = DATA / "indeks-nvidia.json"
 DERSLER = DATA / "dersler.json"
 
-ESIK = 0.65          # en iyi skor bunun altındaysa "konu yok" (ilgisiz ~0.58, ilgili ~0.73+)
+log = logging.getLogger("uvicorn.error")
+
+ESIK = 0.65          # Gemini: en iyi skor bunun altındaysa "konu yok" (ilgisiz ~0.58, ilgili ~0.73+)
 SICAKLIK = 0.05
+ESIK_NVIDIA = 0.25   # NVIDIA skorları daha düşük dağılır (ilgili ~0.3, ilgisiz ~0.03-0.17)
+SICAKLIK_NVIDIA = 0.03
+NVIDIA_URL = os.getenv("NVIDIA_URL") or "https://integrate.api.nvidia.com/v1"
+NVIDIA_PARTI = 50
 PARCA_KELIME = 75    # hedef parça uzunluğu (60-90)
 BOSLUK_MESAJI = "Bu konu henüz kayıtlı derslerde geçmiyor."
 
@@ -66,20 +83,73 @@ def _embed(metinler: list[str], task: str, modeller: list[str]) -> tuple[np.ndar
     raise son
 
 
-def _oku_indeks() -> dict:
+def _nv_model() -> str:
+    return os.getenv("NVIDIA_EMBED_MODEL") or "nvidia/nemotron-3.5-embed-8b"
+
+
+def _nv_embed(metinler: list[str], input_type: str) -> np.ndarray:
+    """NVIDIA embedding (input_type: "passage" | "query"); L2-normalize matris."""
+    anahtar = os.getenv("NVIDIA_API_KEY")
+    if not anahtar:
+        raise RuntimeError("NVIDIA_API_KEY yok")
+    out = []
+    for i in range(0, len(metinler), NVIDIA_PARTI):
+        r = httpx.post(f"{NVIDIA_URL}/embeddings", timeout=120,
+                       headers={"Authorization": f"Bearer {anahtar}", "Accept": "application/json"},
+                       json={"model": _nv_model(), "input": metinler[i:i + NVIDIA_PARTI],
+                             "input_type": input_type, "encoding_format": "float"})
+        if r.status_code != 200:
+            raise RuntimeError(f"NVIDIA embedding {r.status_code}: {r.text[:200]}")
+        veri = sorted(r.json()["data"], key=lambda e: e.get("index", 0))
+        out.extend(e["embedding"] for e in veri)
+    m = np.array(out, dtype=np.float32)
+    n = np.linalg.norm(m, axis=1, keepdims=True)
+    return m / np.where(n == 0, 1, n)
+
+
+def _oku(yol: Path, model: str) -> dict:
     try:
-        d = json.loads(INDEKS.read_text(encoding="utf-8"))
+        d = json.loads(yol.read_text(encoding="utf-8"))
         d.setdefault("parcalar", [])
         return d
     except (FileNotFoundError, json.JSONDecodeError):
-        return {"model": _embed_model(), "parcalar": []}
+        return {"model": model, "parcalar": []}
+
+
+def _yaz(yol: Path, d: dict) -> None:
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    tmp = yol.with_suffix(".tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(yol)
+
+
+def _oku_indeks() -> dict:
+    return _oku(INDEKS, _embed_model())
 
 
 def _yaz_indeks(d: dict) -> None:
-    INDEKS.parent.mkdir(parents=True, exist_ok=True)
-    tmp = INDEKS.with_suffix(".tmp")
-    tmp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(INDEKS)
+    _yaz(INDEKS, d)
+
+
+def _oku_nv() -> dict:
+    return _oku(INDEKS_NVIDIA, _nv_model())
+
+
+def _yaz_nv(d: dict) -> None:
+    _yaz(INDEKS_NVIDIA, d)
+
+
+def _her_ikisine(islem: str, gemini_fn, nvidia_fn) -> None:
+    """İki indeksi bağımsız güncelle; biri düşerse diğeri yine yazılır. İkisi de düşerse hata fırlat."""
+    hatalar = []
+    for ad, fn in (("gemini", gemini_fn), ("nvidia", nvidia_fn)):
+        try:
+            fn()
+        except Exception as e:
+            log.warning("%s: %s indeksi güncellenemedi: %s", islem, ad, str(e)[:200])
+            hatalar.append(f"{ad}: {str(e)[:150]}")
+    if len(hatalar) == 2:
+        raise RuntimeError(f"{islem}: iki indeks de güncellenemedi ({'; '.join(hatalar)})")
 
 
 def _ders_adlari() -> dict:
@@ -126,17 +196,64 @@ def _grupla(segmentler: list[dict]) -> list[dict]:
              "metin": " ".join(m for _, m in b)} for b in parcalar]
 
 
+def _metin_parcalari(ders_id: str, hafta: int, baslik: str, birlesik_metin: list[dict]) -> tuple[list[dict], list[str]]:
+    parcalar = _grupla(birlesik_metin)
+    onek = f"Ders: {_ders_adi(ders_id)}. Hafta {hafta}: {baslik}. "
+    return parcalar, [onek + p["metin"] for p in parcalar]
+
+
+def _tahta_parcalari(ders_id: str, hafta: int, baslik: str, tahta: list[dict]) -> tuple[list[dict], list[str], list[str]]:
+    ogeler = [t for t in tahta or [] if (t.get("metin") or t.get("aciklama") or "").strip()]
+    onek = f"Ders: {_ders_adi(ders_id)}. Hafta {hafta}: {baslik}. Tahta: "
+    metinler = [" ".join(x for x in (t.get("baslik"), t.get("metin"), t.get("aciklama")) if x) for t in ogeler]
+    return ogeler, metinler, [onek + m for m in metinler]
+
+
+def _nv_metin_yaz(ders_id: str, hafta: int, parcalar: list[dict], girdiler: list[str]) -> None:
+    vek = _nv_embed(girdiler, "passage") if parcalar else []
+    d = _oku_nv()
+    d["parcalar"] = [p for p in d["parcalar"]
+                     if not (p["ders_id"] == ders_id and p["hafta"] == hafta and not p.get("tahta_id"))]
+    d["model"] = _nv_model()
+    for p, v in zip(parcalar, vek):
+        d["parcalar"].append({
+            "ders_id": ders_id, "hafta": hafta,
+            "segment_bas": p["segment_bas"], "segment_son": p["segment_son"],
+            "metin": p["metin"], "vektor": [round(float(x), 6) for x in v]})
+    _yaz_nv(d)
+
+
+def _nv_tahta_yaz(ders_id: str, hafta: int, ogeler: list[dict], metinler: list[str], girdiler: list[str]) -> None:
+    vek = _nv_embed(girdiler, "passage") if ogeler else []
+    d = _oku_nv()
+    d["parcalar"] = [p for p in d["parcalar"]
+                     if not (p["ders_id"] == ders_id and p["hafta"] == hafta and p.get("tahta_id"))]
+    d["model"] = _nv_model()
+    for t, m, v in zip(ogeler, metinler, vek):
+        no = t.get("ilgili_segment_no") or 1
+        d["parcalar"].append({
+            "ders_id": ders_id, "hafta": hafta, "segment_bas": no, "segment_son": no,
+            "metin": m, "tahta_id": t.get("id"), "vektor": [round(float(x), 6) for x in v]})
+    _yaz_nv(d)
+
+
 def indeksle(ders_id: str, hafta: int, baslik: str, birlesik_metin: list[dict]) -> None:
     hafta = int(hafta)
-    parcalar = _grupla(birlesik_metin)
+    parcalar, girdiler = _metin_parcalari(ders_id, hafta, baslik, birlesik_metin)
+    _her_ikisine("indeksle",
+                 lambda: _gemini_indeksle(ders_id, hafta, parcalar, girdiler),
+                 lambda: _nv_metin_yaz(ders_id, hafta, parcalar, girdiler))
+
+
+def _gemini_indeksle(ders_id: str, hafta: int, parcalar: list[dict], girdiler: list[str]) -> None:
     d = _oku_indeks()
+    # not: önceki sürümle aynı davranış (haftanın tüm parçalarını yeniler; tahta app.py'de ardından yeniden eklenir)
     d["parcalar"] = [p for p in d["parcalar"]
                      if not (p["ders_id"] == ders_id and p["hafta"] == hafta)]
     if parcalar:
-        onek = f"Ders: {_ders_adi(ders_id)}. Hafta {hafta}: {baslik}. "
         # indeks tek modelle tutarlı olmalı: doluysa onun modeli, boşsa zincir
         mevcut = d["parcalar"][0:1] and d.get("model")
-        vek, kullanilan = _embed([onek + p["metin"] for p in parcalar], "RETRIEVAL_DOCUMENT",
+        vek, kullanilan = _embed(girdiler, "RETRIEVAL_DOCUMENT",
                                  [mevcut] if mevcut else _embed_zincir(None))
         d["model"] = kullanilan
         for p, v in zip(parcalar, vek):
@@ -187,27 +304,47 @@ def _kelime_skor(q: str, parcalar: list[dict]) -> np.ndarray:
     return np.array([len(qk & kokler(p["metin"])) / len(qk) for p in parcalar], dtype=np.float32)
 
 
+def _kosinus(parcalar: list[dict], qv: np.ndarray) -> np.ndarray:
+    M = np.array([p["vektor"] for p in parcalar], dtype=np.float32)
+    M = M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
+    return M @ qv
+
+
+def _skorla(q: str, ders_id: str | None) -> tuple[list[dict], np.ndarray | None, float, float, str]:
+    """(parcalar, skor, esik, sicaklik, yontem). Sıra: Gemini → NVIDIA → kelime."""
+    def suz(ps):
+        return [p for p in ps if p["ders_id"] == ders_id] if ders_id else ps
+
+    g_idx = _oku_indeks()
+    g_parca = suz(g_idx["parcalar"])
+    if g_parca:
+        try:
+            qv = _embed([q], "RETRIEVAL_QUERY", [g_idx.get("model") or _embed_model()])[0][0]
+            return g_parca, _kosinus(g_parca, qv), ESIK, SICAKLIK, "embedding-gemini"
+        except Exception as e:  # ör. 429 kota
+            log.warning("Gemini sorgu embeddingi başarısız, NVIDIA'ya geçiliyor: %s", str(e)[:200])
+
+    n_parca = suz(_oku_nv()["parcalar"])
+    if n_parca:
+        try:
+            qv = _nv_embed([q], "query")[0]
+            return n_parca, _kosinus(n_parca, qv), ESIK_NVIDIA, SICAKLIK_NVIDIA, "embedding-nvidia"
+        except Exception as e:
+            log.warning("NVIDIA sorgu embeddingi başarısız, kelime aramasına geçiliyor: %s", str(e)[:200])
+
+    parcalar = g_parca or n_parca
+    if not parcalar:
+        return [], None, 0.5, SICAKLIK, "kelime"
+    return parcalar, _kelime_skor(q, parcalar), 0.5, SICAKLIK, "kelime"
+
+
 def ara(q: str, ders_id: str | None = None) -> dict:
     bos = {"tahmin_ders": None, "ozet": BOSLUK_MESAJI, "haftalar": []}
-    idx = _oku_indeks()
-    parcalar = idx["parcalar"]
-    if ders_id:
-        parcalar = [p for p in parcalar if p["ders_id"] == ders_id]
-    if not parcalar or not (q or "").strip():
+    if not (q or "").strip():
         return bos
-
-    esik = ESIK
-    try:
-        qv = _embed([q], "RETRIEVAL_QUERY", [idx.get("model") or _embed_model()])[0][0]
-        M = np.array([p["vektor"] for p in parcalar], dtype=np.float32)
-        M = M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
-        skor = M @ qv
-        yontem = "embedding"
-    except Exception as e:  # ör. 429 kota: kelime eşleşmesine düş, 500 verme
-        print("embedding hatası, kelime aramasına geçildi:", str(e)[:200])
-        skor = _kelime_skor(q, parcalar)
-        esik = 0.5
-        yontem = "kelime"
+    parcalar, skor, esik, sicaklik, yontem = _skorla(q, ders_id)
+    if not parcalar:
+        return bos
     sira = np.argsort(-skor)
 
     if float(skor[sira[0]]) < esik:
@@ -224,7 +361,7 @@ def ara(q: str, ders_id: str | None = None) -> dict:
             s = sorted((float(skor[k]) for k, p in enumerate(parcalar)
                         if p["ders_id"] == i), reverse=True)[:3]
             ort.append(sum(s) / len(s))
-        z = np.array(ort) / SICAKLIK
+        z = np.array(ort) / sicaklik
         z = np.exp(z - z.max())
         g = z / z.sum()
         j = int(np.argmax(g))
@@ -259,15 +396,19 @@ def ara(q: str, ders_id: str | None = None) -> dict:
 def tahta_indeksle(ders_id: str, hafta: int, baslik: str, tahta: list[dict]) -> None:
     """Haftanın tahta öğelerini indekse ekler (yalnız "tahta_id"li parçaları yeniler; metin parçalarına dokunmaz)."""
     hafta = int(hafta)
+    ogeler, metinler, girdiler = _tahta_parcalari(ders_id, hafta, baslik, tahta)
+    _her_ikisine("tahta_indeksle",
+                 lambda: _gemini_tahta(ders_id, hafta, ogeler, metinler, girdiler),
+                 lambda: _nv_tahta_yaz(ders_id, hafta, ogeler, metinler, girdiler))
+
+
+def _gemini_tahta(ders_id: str, hafta: int, ogeler: list[dict], metinler: list[str], girdiler: list[str]) -> None:
     d = _oku_indeks()
     d["parcalar"] = [p for p in d["parcalar"]
                      if not (p["ders_id"] == ders_id and p["hafta"] == hafta and p.get("tahta_id"))]
-    ogeler = [t for t in tahta or [] if (t.get("metin") or t.get("aciklama") or "").strip()]
     if ogeler:
-        onek = f"Ders: {_ders_adi(ders_id)}. Hafta {hafta}: {baslik}. Tahta: "
-        metinler = [" ".join(x for x in (t.get("baslik"), t.get("metin"), t.get("aciklama")) if x) for t in ogeler]
         mevcut = d["parcalar"][0:1] and d.get("model")
-        vek, kullanilan = _embed([onek + m for m in metinler], "RETRIEVAL_DOCUMENT",
+        vek, kullanilan = _embed(girdiler, "RETRIEVAL_DOCUMENT",
                                  [mevcut] if mevcut else _embed_zincir(None))
         d["model"] = kullanilan
         for t, m, v in zip(ogeler, metinler, vek):
@@ -282,12 +423,18 @@ def tahta_indeksle(ders_id: str, hafta: int, baslik: str, tahta: list[dict]) -> 
 def hafta_sil(ders_id: str, hafta: int) -> int:
     """Haftanın tüm indeks parçalarını (metin + tahta) siler; silinen parça sayısını döndürür."""
     hafta = int(hafta)
-    d = _oku_indeks()
-    once = len(d["parcalar"])
-    d["parcalar"] = [p for p in d["parcalar"] if not (p["ders_id"] == ders_id and p["hafta"] == hafta)]
-    if len(d["parcalar"]) != once:
-        _yaz_indeks(d)
-    return once - len(d["parcalar"])
+    silinen = []
+    for oku, yaz in ((_oku_indeks, _yaz_indeks), (_oku_nv, _yaz_nv)):
+        try:
+            d = oku()
+            once = len(d["parcalar"])
+            d["parcalar"] = [p for p in d["parcalar"] if not (p["ders_id"] == ders_id and p["hafta"] == hafta)]
+            if len(d["parcalar"]) != once:
+                yaz(d)
+            silinen.append(once - len(d["parcalar"]))
+        except Exception as e:
+            log.warning("hafta_sil: indeks güncellenemedi: %s", str(e)[:200])
+    return max(silinen or [0])  # iki indeks aynı parçaları tutar; sayıyı ikiye katlama
 
 
 if __name__ == "__main__":
@@ -332,7 +479,8 @@ if __name__ == "__main__":
             if r["haftalar"]:
                 print(" alıntı:", r["haftalar"][0]["alinti"])
     finally:
-        d = _oku_indeks()  # yalnız test haftalarını (97, 98) sil; başkasının verisine dokunma
-        d["parcalar"] = [p for p in d["parcalar"] if p["hafta"] not in (97, 98)]
-        _yaz_indeks(d)
+        for oku, yaz in ((_oku_indeks, _yaz_indeks), (_oku_nv, _yaz_nv)):  # yalnız test haftaları (97, 98)
+            d = oku()
+            d["parcalar"] = [p for p in d["parcalar"] if p["hafta"] not in (97, 98)]
+            yaz(d)
         print("\ntest parçaları temizlendi")
