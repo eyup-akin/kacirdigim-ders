@@ -5,7 +5,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 ---
 
-## Slayt 1 · Problem (0:00–0:30)
+## Slayt 1 · Problem (0:00–0:25)
 
 **Açılış (jüri izin verdiyse):**
 > **A:** Bu sabah açılış konuşmanızı telefonla kaydettik. Kaçıran biri için şu an hazır bir ders notu var. Az sonra göstereceğiz.
@@ -16,7 +16,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > **A:** Kaçırınca ne oluyor? WhatsApp grubuna "notu olan var mı" yazıyorsunuz. Gelen şey bulanık bir tahta fotoğrafı.
 > **A:** Hocanın "bu sınavda çıkar" dediği an da hiçbir notta yok.
 
-## Slayt 2 · Çözüm (0:30–0:55)
+## Slayt 2 · Çözüm (0:25–0:50)
 
 > **B:** Biz de Kaçırdığım Ders'i yaptık.
 > **B:** Derse giren iki üç arkadaşınız telefonla kaydediyor. Kayıtlar birleşiyor, birinin kaçırdığı yeri diğeri tamamlıyor.
@@ -24,7 +24,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > **B:** Ders adını bilmesine bile gerek yok. "Kilitlenme nasıl önlenir" yazıyor, sistem hangi ders ve hangi hafta olduğunu buluyor.
 > **B:** Tahtanın fotoğrafı da nota ekleniyor, not PDF olarak iniyor. Ders İngilizce anlatıldıysa not yine Türkçe.
 
-## Slayt 3 · Nasıl çalışıyor (0:55–1:25)
+## Slayt 3 · Nasıl çalışıyor (0:50–1:20)
 
 > **A:** Ses, kendi sunucumuzdaki Whisper'a gidiyor. Üçüncü bir firmaya değil. MIT'nin gerçek ders kayıtlarında, resmî altyazıya göre yüzde 96,5 doğru.
 > **A:** 80 dakikalık ders 5 dakikalık parçalara bölünüyor. Her parça yazıya dökülür dökülmez o parçanın sesi siliniyor; bunu ekranda canlı görüyorsunuz. Elimizde yalnız metin kalıyor.
@@ -33,7 +33,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > **A:** Sonra aynı haftanın bütün kayıtlarını birlikte okuyup tek bir ders metni çıkarıyor, tahta fotoğrafını da okuyor.
 > **A:** Vurgu skoru üç sinyalden geliyor: hocanın "bu önemli" gibi ifadeleri, tekrar sayısı ve modelin değerlendirmesi. En sonda her şey anlamına göre aranabiliyor.
 
-## Slayt 4 · Canlı demo (1:25–2:35)
+## Slayt 4 · Canlı demo (1:20–2:30)
 
 *Sıra önemli: canlı kaydı en başta başlat, analiz sürerken arama ve hafta sayfasını göster.*
 
@@ -46,14 +46,20 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 *(Zaman kalırsa, sırayla: Algoritmalar 4. hafta → 🖼️ Tahta (MIT videosundan Insertion Sort; okunamayan yeri uydurmadan "[okunamadı]" yazdı) → 📄 PDF indir → İS 3. hafta mavi "Kayıt 2'den tamamlandı" satırları. Canlı kayıt bitince notu aç.)*
 
-## Slayt 5 · Değer (2:35–2:55)
+## Slayt 5 · Değer (2:30–2:42)
 
 > **B:** Öğrenci kaçırdığı dersi dakikalar içinde yakalıyor.
 > **B:** Hocaya ek iş yok, vurguladığı şey kaybolmuyor.
 > **B:** Kurumun kamera ya da kayıt altyapısı kurmasına gerek yok, ses de saklanmıyor.
 > **B:** İşitme engelli bir arkadaşımız için dersin zaman etiketli tam metni; İngilizce anlatılan derste zorlanan arkadaşımız için Türkçe not.
 
-## Slayt 6 · Kapanış (2:55–3:00)
+## Slayt 6 · Ürüne dönüşüm ve yol haritası (2:42–2:57)
+
+> **A:** Öğrenciye ücretsiz, kuruma lisans; katkı kredisiyle içerik kendi kendine büyür.
+> **A:** Notlar, sınav vurguları, arama ve PDF her öğrenciye ücretsiz; fırsat eşitliğini parayla bozmuyoruz. Ana gelir, kendi sunucusunda çalışan kurum lisansı.
+> **B:** Sırada: derste canlı altyazı, hocanın geri bildirimiyle öğrenen vurgu, sınav haritası, Moodle entegrasyonu ve sesli özet.
+
+## Slayt 7 · Kapanış (2:57–3:00)
 
 > **A:** Kaçırdığım Ders: kimse dersi kaçırmasın. Teşekkürler.
 
@@ -86,7 +92,19 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > Model zinciri var: Nemotron 3.5 Super VL ana model, düşerse Gemini sürümleri sırayla devreye giriyor. Sistem durmuyor, öğrenci farkı görmüyor.
 
 **İş modeli?**
-> Öğrenciye ücretsiz. Bölüm ya da üniversite lisansı satılır; kurum kendi sunucusunda, kendi verisiyle çalıştırır. Erişilebilirlik birimleri için ayrıca değerli.
+> **Öğrenciye ücretsiz, kuruma lisans; katkı kredisiyle içerik kendi kendine büyür.**
+> - Öğrenciye ücretsiz çekirdek: ders notu, 🔥 sınav vurguları, arama, tam metin, PDF. En değerli özelliği parayla kilitlemiyoruz; hikâyemiz fırsat eşitliği.
+> - Ana gelir kurum lisansı: bölüm ya da üniversite başına yıllık. Kendi sunucusunda (KVKK, ses dışarı çıkmaz), hoca paneli (onay + düzeltme), ders arşivi, erişilebilirlik birimi entegrasyonu.
+> - Opsiyonel düşük fiyatlı Premium: sınav öncesi tekrar planı, kişisel soru bankası, sesli özet.
+> - Katkı kredisi: kayıt ya da tahta fotoğrafı yükleyen öğrenci Premium hafta kazanır. "İçeriği kim yükleyecek?" sorusunun cevabı bu.
+> - Maliyet: Whisper kendi sunucumuzda, API maliyeti yok; dil modeli açık ağırlıklı Nemotron, kurum kendi GPU'sunda bile çalıştırabilir.
+
+**Sırada ne var?**
+> - 🎧 Canlı altyazı modu: derste gerçek zamanlı metin; işitme engelli öğrenciye anında erişim.
+> - 👩‍🏫 Hoca geri bildirimiyle öğrenen vurgu: yapay zekâ hocanın yerine değil, yanında.
+> - 🗓️ Sınav haritası: dönemin vurgularından otomatik çalışma planı.
+> - 🔌 Moodle / ÖBS entegrasyonu.
+> - 🔊 Sesli özet (Premium): sunucumuzda Türkçe seslendirme zaten kurulu.
 
 **Rakiplerden farkı ne? (Otter, Notion AI, ders kaydı sistemleri…)**
 > Üç şey: birincisi, birden çok öğrencinin kaydını birleştirip eksikleri tamamlıyoruz. İkincisi, "sınavda çıkabilir" vurgusunu açıklanabilir bir skorla veriyoruz. Üçüncüsü, ders adını bilmeden arayınca hangi derse ait olduğunu çıkarıyoruz. Bir de ses saklanmıyor, tahta da nota giriyor.
