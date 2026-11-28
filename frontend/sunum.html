@@ -55,6 +55,65 @@
   .extras span { font-size: 1.55vw; background: #fff; border: 2px solid #fed7aa; padding: 1vh 1.3vw; border-radius: 99px; }
   .bubble { display: inline-block; background: #fff; border: 2px solid #e7e5e4; border-radius: 1.4vw 1.4vw 1.4vw .2vw; padding: 2vh 1.6vw;
     font-size: 2vw; margin: 0 0 1.5vh; color: var(--ink2); filter: blur(.6px); }
+
+  /* ===== Motion katmanı (yalnız CSS; slayt açıldıkça yeniden oynar) ===== */
+  body::before { content: ""; position: fixed; width: 60vw; height: 60vw; border-radius: 50%; z-index: -1;
+    background: radial-gradient(circle, rgba(249,115,22,.10), rgba(249,115,22,0) 65%);
+    top: -20vw; right: -15vw; animation: suzul 18s ease-in-out infinite alternate; }
+  @keyframes suzul { to { transform: translate(-12vw, 22vh) scale(1.15); } }
+  @keyframes gir { from { opacity: 0; transform: translateY(2.2vh); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes balon { 0% { opacity: 0; transform: translateY(1.5vh) scale(.85); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+  @keyframes kalem { from { background-size: 0% .38em; } to { background-size: 100% .38em; } }
+  @keyframes ok { from { opacity: 0; transform: translateX(-.8vw); } to { opacity: 1; transform: none; } }
+  @keyframes vurus { 0% { opacity: 0; transform: scale(.7); } 55% { opacity: 1; transform: scale(1.08); } 75% { transform: scale(.97) rotate(-1deg); } 100% { transform: none; } }
+  @keyframes nefes { 0%, 100% { box-shadow: 0 10px 30px rgba(249,115,22,.35); transform: none; } 50% { box-shadow: 0 14px 44px rgba(249,115,22,.55); transform: translateY(-2px); } }
+
+  .slide.on > * { animation: gir .7s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.on > :nth-child(2) { animation-delay: .08s; } .slide.on > :nth-child(3) { animation-delay: .2s; }
+  .slide.on > :nth-child(4) { animation-delay: .35s; } .slide.on > :nth-child(5) { animation-delay: .5s; }
+  .slide.on > :nth-child(6) { animation-delay: .65s; }
+
+  /* turuncu kelimelerin altından fosforlu kalem */
+  em { background: linear-gradient(transparent, transparent) , linear-gradient(rgba(249,115,22,.18), rgba(249,115,22,.18));
+    background-repeat: no-repeat; background-position: 0 88%; background-size: 0% .38em; padding: 0 .06em; }
+  .slide.on em { animation: kalem .9s .55s cubic-bezier(.6,0,.2,1) forwards; }
+
+  /* 1. slayt: mesajlar tek tek düşer */
+  .slide.on .bubble { animation: balon .55s cubic-bezier(.3,1.4,.5,1) both; }
+  .slide.on > div:nth-of-type(2) .bubble { animation-delay: .1s; }
+  .slide.on > div:nth-of-type(3) .bubble { animation-delay: .7s; }
+
+  /* listeler, sütunlar, rozetler sırayla */
+  .slide.on ul.big li, .slide.on .col, .slide.on .road-col li, .slide.on .extras span, .slide.on .demo-steps span {
+    animation: gir .6s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.on ul.big li:nth-child(1) { animation-delay: .35s; } .slide.on ul.big li:nth-child(2) { animation-delay: .55s; }
+  .slide.on ul.big li:nth-child(3) { animation-delay: .75s; }
+  .slide.on .col:nth-child(1) { animation-delay: .3s; } .slide.on .col:nth-child(2) { animation-delay: .45s; } .slide.on .col:nth-child(3) { animation-delay: .6s; }
+  .slide.on .road-col li:nth-child(1) { animation-delay: .35s; } .slide.on .road-col li:nth-child(2) { animation-delay: .45s; }
+  .slide.on .road-col li:nth-child(3) { animation-delay: .55s; } .slide.on .road-col li:nth-child(4) { animation-delay: .65s; }
+  .slide.on .road-col li:nth-child(5) { animation-delay: .75s; }
+  .slide.on .extras span:nth-child(1), .slide.on .demo-steps span:nth-child(1) { animation-delay: .9s; }
+  .slide.on .extras span:nth-child(2), .slide.on .demo-steps span:nth-child(2) { animation-delay: 1.05s; }
+  .slide.on .extras span:nth-child(3), .slide.on .demo-steps span:nth-child(3) { animation-delay: 1.2s; }
+  .slide.on .demo-steps span:nth-child(4) { animation-delay: 1.35s; } .slide.on .demo-steps span:nth-child(5) { animation-delay: 1.5s; }
+
+  /* 3. slayt: akış soldan sağa yanar, KVKK adımı vuruşla gelir */
+  .slide.on .flow > * { animation: gir .5s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.on .flow > .arrow { animation-name: ok; }
+  .slide.on .flow > :nth-child(1) { animation-delay: .3s; }  .slide.on .flow > :nth-child(2) { animation-delay: .45s; }
+  .slide.on .flow > :nth-child(3) { animation-delay: .55s; } .slide.on .flow > :nth-child(4) { animation-delay: .7s; }
+  .slide.on .flow > :nth-child(5) { animation: vurus .7s .8s both; }
+  .slide.on .flow > :nth-child(6) { animation-delay: 1.05s; } .slide.on .flow > :nth-child(7) { animation-delay: 1.15s; }
+  .slide.on .flow > :nth-child(8) { animation-delay: 1.3s; }  .slide.on .flow > :nth-child(9) { animation-delay: 1.4s; }
+  .slide.on .flow > :nth-child(10) { animation-delay: 1.55s; } .slide.on .flow > :nth-child(11) { animation-delay: 1.65s; }
+  .slide.on .flow > :nth-child(12) { animation-delay: 1.8s; } .slide.on .flow > :nth-child(13) { animation-delay: 1.9s; }
+  .step { transition: transform .25s, box-shadow .25s; }
+  .step:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(249,115,22,.18); }
+
+  /* demo düğmesi nefes alır */
+  .slide.on .btn { animation: gir .6s .9s both, nefes 2.4s 1.6s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } em { background-size: 100% .38em; } }
 </style>
 </head>
 <body>
