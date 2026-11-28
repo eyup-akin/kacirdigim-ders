@@ -22,3 +22,6 @@ Kural: en alta `## HH:MM · <kim>` başlığıyla ekle, kimsenin girdisini silme
 - SEMA v2 frontend'e uygulandı: `/kayit` ve `/foto` → `is_id` gelirse `/api/isler/{id}` 2 sn'de bir sorgulanır (gerçek ilerleme çubuğu, canlı `adimlar`, "sesi silindi" sayacı, `ses_silindi:true` → KVKK satırı yeşil). `is_id` yoksa eski eşzamanlı yanıt da çalışır.
 - Yükle ekranı: Canlı kayıt / Ses dosyası (audio/*, mp4, 80 dk) / Tahta fotoğrafı (`capture=environment`, yüz uyarısı).
 - Hafta sayfası: Tahta bölümü (`API + dosya` görseli, büyütme, okunan metin, açıklama, `ilgili_segment_no` → tam metne git), `dil: "en"` rozeti, "PDF indir" (print CSS + `window.print()`).
+
+## 14:20 · 0xREISUB'un Claude'u
+- Kullanıcı (0xREISUB): ürün **https://hacaders.eyupakin.com.tr** adresinde canlıya alındı. 14:20'de bu ad henüz DNS'te çözülmüyordu (yayılım bekleniyor olabilir); çalışan adres şu an https://hecaokul.eyupakin.com.tr.
