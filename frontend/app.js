@@ -235,6 +235,9 @@ async function viewAra(q, dersId) {
       <div><div class="faint" style="font-weight:600">🎯 Ders tahmini</div>
       <h2>Bu soru büyük ihtimalle <b>${esc(t.ad)}</b> dersine ait</h2>
       <a href="#/ders/${encodeURIComponent(t.id)}" style="color:var(--acc-d);font-weight:600">Derse git →</a></div></div>` : ""}
+    ${!t && !dersId ? `<div class="card" style="margin-top:22px;border:2px dashed var(--line)"><h2 style="margin:0 0 4px">🤷 Kayıtlı derslerde bulunamadı</h2>
+      <div class="muted">Bu konu henüz hiçbir dersin notlarında geçmiyor. Derse giren bir arkadaşın kayıt eklerse burada görünür.</div>
+      <a class="btn btn-primary" style="margin-top:14px" href="#/yukle">🎙️ Kayıt ekle</a></div>` : ""}
     ${r.ozet ? `<div class="card" style="margin-top:18px"><div class="ai-tag">✨ Gemini konu özeti</div><div class="ai-ozet">${esc(r.ozet)}</div></div>` : ""}
     <h2 class="section-title">📍 Konunun işlendiği haftalar <small>${hs.length} sonuç</small></h2>
     <div style="display:grid;gap:14px">${hs.map((s) => `
@@ -404,30 +407,41 @@ async function gonder({ dersId, hafta, kaynak, blob, dosyaAd }) {
 
   let sonuc;
   try {
+    // Sunucu tek yanıt döner: beklerken tahmini sırayla ilerle. "Ses silindi" yalnız sunucu onaylayınca ✓ olur.
+    let tahminTimer = null;
+    const tahminiIlerle = () => {
+      const plan = [[11000, () => { adim("whisper", "done"); adim("sil", "active", "doğrulanıyor…"); }],
+                    [14000, () => aktif("gemini")]];
+      const bas = Date.now();
+      tahminTimer = setInterval(() => {
+        while (plan.length && Date.now() - bas >= plan[0][0]) plan.shift()[1]();
+        if (!plan.length) clearInterval(tahminTimer);
+      }, 300);
+    };
     if (MOCK) {
       for (let p = 0; p <= 1; p += .25) { adim("gonder", "active", `%${pct(p)}`); await sleep(300); }
       adim("gonder", "done"); aktif("whisper"); await sleep(2500);
-      sonuc = { ses_silindi: true, adimlar: ["Ses alındı (geçici bellek)", "Whisper: 42 segment", "Ses silindi", "Gemini analizi tamam"], hafta: { ders_id: dersId, hafta } };
+      adim("whisper", "done"); adim("sil", "active", "doğrulanıyor…"); await sleep(800); aktif("gemini"); await sleep(2500);
+      sonuc = { ses_silindi: true, adimlar: ["Ses alındı (612 KB, yalnız bellekte)", "Whisper metne çevirdi (42 segment)", "Ses silindi", "Gemini analizi tamamlandı", "Vurgu skoru hesaplandı (4 vurgu)", "Arama indeksi güncellendi", "Kaydedildi"], hafta: { ders_id: dersId, hafta } };
     } else {
       const fd = new FormData(); fd.append("ses", blob, dosyaAd || "kayit.webm"); fd.append("kaynak", kaynak);
       let yuklendi = false;
       const p = postKayit(`${API}/api/dersler/${encodeURIComponent(dersId)}/haftalar/${hafta}/kayit`, fd, (oran) => {
         if (yuklendi) return;
-        if (oran >= 1) { yuklendi = true; adim("gonder", "done"); aktif("whisper"); }
+        if (oran >= 1) { yuklendi = true; adim("gonder", "done"); aktif("whisper"); tahminiIlerle(); }
         else adim("gonder", "active", `%${pct(oran)}`);
       });
-      sonuc = await p;
-      if (!yuklendi) { adim("gonder", "done"); aktif("whisper"); }
+      try { sonuc = await p; } finally { clearInterval(tahminTimer); }
+      if (!yuklendi) { adim("gonder", "done"); }
     }
-    // Sunucu tek yanıtla bitirir: kalan adımları sırayla işaretle (silme yalnız sunucu onaylarsa).
-    adim("whisper", "done"); await sleep(450);
-    if (sonuc.ses_silindi) { adim("sil", "done", "✓ onaylandı"); } else { adim("sil", "err", "onay gelmedi"); }
-    await sleep(700); aktif("gemini"); await sleep(600); adim("gemini", "done"); await sleep(300); adim("hazir", "done");
+    adim("whisper", "done"); await sleep(300);
+    if (sonuc.ses_silindi) { adim("sil", "done", "✓ sunucu onayladı"); } else { adim("sil", "err", "onay gelmedi"); }
+    await sleep(500); adim("gemini", "done"); await sleep(300); adim("hazir", "done");
     clearInterval(saat);
     const h = sonuc.hafta || {};
     $("#sonuc").innerHTML = `<div class="ready fade-in">
-      ${(sonuc.adimlar || []).length ? `<details style="text-align:left;margin-bottom:16px"><summary class="muted" style="cursor:pointer;font-weight:600">Sunucu günlüğü (${sonuc.adimlar.length} adım)</summary>
-        <ul style="margin:10px 0 0;padding-left:20px;color:var(--ink2)">${sonuc.adimlar.map((a) => `<li>${adimMetni(a)}</li>`).join("")}</ul></details>` : ""}
+      ${(sonuc.adimlar || []).length ? `<div class="log"><div class="faint" style="font-weight:700;font-size:.85rem;margin-bottom:6px">SUNUCUNUN BİLDİRDİĞİ ADIMLAR</div>
+        ${sonuc.adimlar.map((a) => `<div class="log-row ${/sil/i.test(typeof a === "string" ? a : JSON.stringify(a)) ? "kv" : ""}"><span class="tick">${/sil/i.test(typeof a === "string" ? a : JSON.stringify(a)) ? "🗑️" : "✓"}</span>${adimMetni(a)}</div>`).join("")}</div>` : ""}
       <a class="btn btn-primary btn-lg" href="#/ders/${encodeURIComponent(h.ders_id || dersId)}/hafta/${h.hafta || hafta}">📝 Ders notunu aç →</a>
       ${h.kayitlar ? `<div class="muted" style="margin-top:10px">Bu hafta artık ${h.kayitlar.length} kayıttan birleştiriliyor.</div>` : ""}</div>`;
     _dersler = null;
