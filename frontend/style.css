@@ -320,3 +320,5 @@ body { overflow-x: hidden; }
 .timeline li.warn { opacity: 1; }
 .warn .dot { background: #fffbeb; border-color: #f59e0b; }
 .warn .st { color: #b45309; }
+.foto-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.foto-btns .drop { padding: 22px 8px; }

@@ -351,8 +351,13 @@ async function viewYukle(q) {
           <div class="file-ok" id="file-ok"></div>
         </div>
         <div id="mode-foto" hidden>
-          <label class="drop" id="drop-foto"><input type="file" id="f-foto" accept="image/*" capture="environment" hidden>
-            <div style="font-size:2.2rem">📷</div><b>Tahtanın fotoğrafını çek ya da seç</b><div class="faint">Görsel model yazıları, formülleri ve şemayı okur</div></label>
+          <div class="foto-btns" id="drop-foto">
+            <label class="drop"><input type="file" id="f-foto" accept="image/*" capture="environment" hidden>
+              <div style="font-size:2.2rem">📷</div><b>Fotoğraf çek</b></label>
+            <label class="drop"><input type="file" id="f-galeri" accept="image/*" hidden>
+              <div style="font-size:2.2rem">🖼️</div><b>Galeriden seç</b></label>
+          </div>
+          <div class="faint" style="text-align:center;margin-top:8px;font-size:.9rem">Görsel model yazıları, formülleri ve şemayı okur · bilgisayarda sürükleyip bırakabilirsin</div>
           <img id="foto-onizle" class="foto-onizle" hidden alt="Tahta fotoğrafı önizleme">
           <div class="uyari">⚠️ Yüz içeren fotoğraf yüklemeyin; yalnızca tahtayı çekin.</div>
         </div>
@@ -438,6 +443,7 @@ async function viewYukle(q) {
     const im = $("#foto-onizle"); im.src = URL.createObjectURL(f); im.hidden = false;
   };
   $("#f-foto").onchange = (e) => fotoSec(e.target.files[0]);
+  $("#f-galeri").onchange = (e) => fotoSec(e.target.files[0]);
   const dropF = $("#drop-foto");
   dropF.ondragover = (e) => { e.preventDefault(); dropF.classList.add("over"); };
   dropF.ondragleave = () => dropF.classList.remove("over");
