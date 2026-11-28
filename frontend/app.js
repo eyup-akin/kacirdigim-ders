@@ -276,7 +276,7 @@ async function viewYukle(q) {
   app.innerHTML = `<div class="fade-in">
     <div class="crumb"><a href="#/">Dersler</a> / Kayıt yükle</div>
     <h1 class="page-h">🎙️ Dersi kaydet, arkadaşın kaçırmasın</h1>
-    <p class="muted" style="font-size:1.1rem;margin-top:0">Aynı haftaya gelen kayıtlar birleştirilir; birinin kaçırdığını diğeri tamamlar.</p>
+    <p class="muted page-sub" style="font-size:1.1rem;margin-top:0">Aynı haftaya gelen kayıtlar birleştirilir; birinin kaçırdığını diğeri tamamlar.</p>
     <div class="upload-grid" style="margin-top:24px">
       <div class="card" id="form-card">
         <div class="two">
@@ -407,6 +407,7 @@ async function gonder({ dersId, hafta, kaynak, blob, dosyaAd }) {
   $("#gonder").disabled = true; $("#form-card").style.opacity = .6; $("#form-card").style.pointerEvents = "none";
   $("#sonuc").innerHTML = "";
   ADIMLAR.forEach((a) => adim(a.id, ""));
+  if (innerWidth < 800) $("#tl").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
   const t0 = Date.now(); let aktifBas = Date.now();
   const saat = setInterval(() => {
     $("#gecen").textContent = "⏱ " + mmss((Date.now() - t0) / 1000);

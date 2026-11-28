@@ -73,7 +73,7 @@ input, select { font: inherit; }
 .section-title small { font-weight: 500; color: var(--ink3); font-size: .95rem; }
 
 /* Cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; box-shadow: var(--shadow); }
 a.card, .card.click { transition: .15s; display: block; cursor: pointer; }
 a.card:hover, .card.click:hover { transform: translateY(-2px); border-color: var(--acc); }
@@ -114,7 +114,7 @@ a.card:hover, .card.click:hover { transform: translateY(-2px); border-color: var
 .ozet-card { border-left: 6px solid var(--acc); }
 
 /* Highlights */
-.vurgu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.vurgu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 16px; }
 .vurgu { cursor: pointer; transition: .15s; position: relative; }
 .vurgu:hover { border-color: var(--acc); transform: translateY(-2px); }
 .vurgu .q { font-size: 1.15rem; font-weight: 700; margin: 10px 0 8px; line-height: 1.4; }
@@ -128,7 +128,7 @@ a.card:hover, .card.click:hover { transform: translateY(-2px); border-color: var
 .zaman { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85rem; color: var(--ink3); }
 
 /* Concepts */
-.kavram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.kavram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; }
 .kavram h4 { margin: 0 0 6px; font-size: 1.05rem; color: var(--acc-d); }
 .kavram p { margin: 0; color: var(--ink2); font-size: .95rem; }
 
@@ -223,14 +223,49 @@ li.kvkk.done .kvkk-banner { display: block; }
 
 @media (max-width: 800px) {
   html { font-size: 16px; }
-  .upload-grid, .two { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 2.2rem; }
-  .sonuc { grid-template-columns: 1fr; }
-  .hafta-item { grid-template-columns: 64px 1fr; }
+  .container { padding: 18px 14px 60px; }
+  .topbar { padding: 10px 14px; }
+  .logo { font-size: 1.05rem; gap: 8px; }
+  .logo-mark { width: 30px; height: 30px; }
+  .topbar nav a[data-nav="ana"] { display: none; }
+  .topbar nav .btn { padding: 8px 12px; font-size: .9rem; }
+  .upload-grid { grid-template-columns: 1fr; gap: 14px; }
+  .two { grid-template-columns: 1.6fr 1fr; gap: 8px; }
+  .page-h { font-size: 1.7rem; }
+  .page-sub { display: none; }
+  .hero { padding: 16px 0 10px; }
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; margin-bottom: 18px; }
+  .search { padding: 6px; border-radius: 16px; }
+  .search input { font-size: 1.05rem; padding: 8px 10px; }
+  .search .btn-lg { padding: 10px 14px; font-size: 1rem; }
+  .card { padding: 16px; }
+  .rec-box { padding: 22px 8px; }
+  .rec-btn { width: 120px; height: 120px; font-size: 2.8rem; }
+  .rec-time { font-size: 2.4rem; }
+  .timeline li { grid-template-columns: 44px 1fr; gap: 12px; padding-bottom: 20px; }
+  .dot { width: 44px; height: 44px; font-size: 1.2rem; }
+  .timeline li::before { left: 21px; top: 44px; }
+  .timeline h4 { font-size: 1.05rem; }
+  .timeline .st { display: block; margin: 2px 0 0; }
+  .tahmin { flex-direction: column; text-align: center; gap: 12px; }
+  .tahmin h2 { font-size: 1.25rem; }
+  .sonuc { grid-template-columns: 1fr; gap: 10px; }
+  .hafta-item { grid-template-columns: 56px 1fr; gap: 14px; }
   .hafta-item > :last-child { display: none; }
-  .hafta-no { width: 64px; height: 64px; }
+  .hafta-no { width: 56px; height: 56px; border-radius: 14px; }
+  .hafta-no b { font-size: 1.5rem; }
+  .tabs { top: 58px; width: 100%; }
+  .tab { flex: 1; padding: 10px 8px; }
+  .seg { grid-template-columns: 1fr; gap: 2px; padding: 8px 10px; }
+  .seg p { font-size: 1rem; }
+  .section-title { font-size: 1.25rem; margin-top: 28px; flex-wrap: wrap; }
+  .section-title small { font-size: .8rem; }
+  .soru .s { flex-direction: column; gap: 4px; }
+  .row.between > .btn { width: 100%; justify-content: center; }
+  .footer { font-size: .75rem; padding: 16px; }
 }
-.log { text-align: left; margin-bottom: 18px; padding: 14px 16px; background: #fafaf9; border: 1px solid var(--line); border-radius: 14px; }
-.log-row { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; font-size: .95rem; color: var(--ink2); }
-.log-row .tick { color: var(--green); font-weight: 800; width: 22px; }
-.log-row.kv { color: #b91c1c; font-weight: 700; background: #fef2f2; margin: 2px -8px; padding: 6px 8px; border-radius: 8px; }
+.card { scroll-margin-top: 80px; }
+.upload-grid > *, .two > *, .field, .timeline li > div, .sonuc > div, .hafta-item > div { min-width: 0; }
+.field select, .field input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+body { overflow-x: hidden; }
