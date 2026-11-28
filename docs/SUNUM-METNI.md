@@ -28,7 +28,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 > **A:** Ses, kendi sunucumuzdaki Whisper'a gidiyor. Üçüncü bir firmaya değil.
 > **A:** 80 dakikalık ders 5 dakikalık parçalara bölünüyor. Her parça yazıya dökülür dökülmez o parçanın sesi siliniyor; bunu ekranda canlı görüyorsunuz. Elimizde yalnız metin kalıyor.
-> **A:** Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı bir model; yedeği Gemini. Bir sağlayıcı düşerse zincirdeki sonraki devreye giriyor, sistem durmuyor.
+> **A:** Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı bir model; yedeği Gemini. Bir sağlayıcı düşerse zincirdeki sonraki devreye giriyor, sistem durmuyor. Yazıya dökme de yerel GPU'da: 1 saatlik ders 2–3 dakikada.
 > **A:** Model aynı haftanın bütün kayıtlarını birlikte okuyup tek bir ders metni çıkarıyor, tahta fotoğrafını da okuyor.
 > **A:** Vurgu skoru üç sinyalden geliyor: hocanın "bu önemli" gibi ifadeleri, tekrar sayısı ve modelin değerlendirmesi. En sonda her şey anlamına göre aranabiliyor.
 
@@ -72,7 +72,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > Ses-metin dönüşümü kendi sunucumuzda, ek ücret yok. Analizde açık ağırlıklı Nemotron kullanıyoruz, yedek Gemini Flash; ikisi de ucuz, açık ağırlıklı model istenirse kurumun kendi sunucusunda da çalışır.
 
 **Ölçek?**
-> Şu an tek ücretsiz ARM sunucuda, GPU olmadan, ders süresine yakın sürede yazıya dökülüyor (ölçtük: gerçek zamanın ~1,3 katı; 50 dakikalık ders ~65 dakika). Yani ders bitince akşama hazır. Yerel GPU ile: [GPU hızı: ölçülecek]. Bölüm ölçeğine GPU ve paralel işçiyle çıkar.
+> Şu an tek ücretsiz ARM sunucuda, GPU olmadan, ders süresine yakın sürede yazıya dökülüyor (ölçtük: gerçek zamanın ~1,3 katı; 50 dakikalık ders ~65 dakika). Yani ders bitince akşama hazır. Yerel GPU'da ölçtük: RTX 4060 dizüstü ekran kartında 8 dakika 39 saniyelik kayıt 20 saniyede yazıya döküldü, gerçek zamanın ~25 katı; 1 saatlik ders ~2–3 dakika. GPU yoksa kendi Oracle sunucumuza otomatik düşer. Bölüm ölçeğine GPU ve paralel işçiyle çıkar.
 
 **Bir yapay zekâ servisi çökerse?**
 > Model zinciri var: Nemotron 3.5 Super VL ana model, düşerse Gemini sürümleri sırayla devreye giriyor. Sistem durmuyor, öğrenci farkı görmüyor.

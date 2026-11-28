@@ -85,6 +85,7 @@
   <!-- Konuşmacı notu (~35 sn): "Ses, kendi Oracle sunucumuzdaki Whisper'a gider, üçüncü tarafa değil. Metin çıkar çıkmaz ses silinir: KVKK.
        80 dakikalık ders 5 dakikalık parçalara bölünür; her parça yazıya dökülür dökülmez o parçanın sesi silinir, ekranda canlı görünür.
        Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı; Gemini yedek. Model zinciri sayesinde bir sağlayıcı düşerse sistem durmaz.
+       Yerel GPU (RTX 4060) ile 1 saatlik ders 2-3 dakikada yazıya dökülür; GPU yoksa Oracle sunucumuza otomatik düşer.
        Aynı haftanın tüm kayıtlarını birlikte okuyup tek bir birleşik ders metni üretir; tahta fotoğrafını da okur. Vurgu skoru üç sinyalden:
        hocanın ipucu ifadeleri, TF-IDF ile tekrar, ve yapay zekânın değerlendirmesi. Son olarak embedding ile anlamsal arama ve ders tahmini." -->
   <div class="kicker">Nasıl çalışıyor</div>
@@ -102,7 +103,7 @@
     <div class="arrow">→</div>
     <div class="step"><div class="e">🔎</div><b>Anlamsal arama</b><span>Embedding + ders çıkarımı</span></div>
   </div>
-  <div class="extras"><span>🛡️ <b>Dayanıklılık:</b> model zinciri — bir sağlayıcı düşse de sistem durmaz</span><span>⚡ Yerel GPU: [GPU hızı: ölçülecek]</span></div>
+  <div class="extras"><span>🛡️ <b>Dayanıklılık:</b> model zinciri — bir sağlayıcı düşse de sistem durmaz</span><span>⚡ <b>Yerel GPU (RTX 4060):</b> 1 saatlik ders ~2–3 dakikada yazıya dökülüyor; GPU yoksa kendi Oracle sunucumuza otomatik düşer</span></div>
 </section>
 
 <!-- 4. CANLI DEMO -->
