@@ -5,6 +5,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ backend/
 COPY frontend/ frontend/
+COPY scripts/nvidia_indeksle.py scripts/
 # data/ volume olarak bağlanır; ilk kurulumda imajdaki demo verisi kopyalanır
 COPY data/ /app/data-ilk/
 COPY docker-baslat.sh .
