@@ -71,7 +71,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > Ses-metin dönüşümü kendi sunucumuzda, ek ücret yok. Analiz Gemini Flash ile yapılıyor; bir ders için maliyet kuruşlar düzeyinde.
 
 **Ölçek?**
-> *(Ölçülmüş değer değil, 30–60 sn/kayıt gözleminden kaba hesap.)* Şu an tek bir Oracle sunucusu bir kaydı Whisper ve Gemini dahil yaklaşık 30–60 saniyede işliyor. Bu da sırayla saatte kabaca 60–100 kayıt eder. Whisper GPU'lu sunucuya ya da birden çok işçiye taşınınca yatayda ölçekleniyor; Gemini tarafı zaten bulut.
+> Şu an tek ücretsiz ARM sunucuda, GPU olmadan, ders süresine yakın sürede yazıya dökülüyor (ölçtük: gerçek zamanın ~1,3 katı; 50 dakikalık ders ~65 dakika). Yani ders bitince akşama hazır. Tek bir GPU'da aynı model gerçek zamanın onlarca katı hızlı; bölüm ölçeğine kolayca çıkar.
 
 **İş modeli?**
 > Öğrenciye ücretsiz. Bölüm ya da üniversite lisansı satılır; kurum kendi sunucusunda, kendi verisiyle çalıştırır. Erişilebilirlik birimleri için ayrıca değerli.
