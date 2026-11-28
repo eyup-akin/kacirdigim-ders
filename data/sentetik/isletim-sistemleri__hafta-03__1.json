@@ -1,0 +1,177 @@
+{
+ "ders_id": "isletim-sistemleri",
+ "hafta": 3,
+ "kaynak": "Öğrenci 1",
+ "segmentler": [
+  {
+   "bas": 51.2,
+   "son": 54.2,
+   "metin": "Şimdi çok önemli bir yere geliyoruz."
+  },
+  {
+   "bas": 54.7,
+   "son": 61.800000000000004,
+   "metin": "Kilitlenmenin oluşması için dört koşulun aynı anda sağlanması gerekir. Bunlar Coffman koşulları."
+  },
+  {
+   "bas": 63.0,
+   "son": 75.7,
+   "metin": "Dikkat, bu çok önemli. Bu dört koşul sınavda kesin çıkar, altını çizin arkadaşlar. Her birinin adını ve anlamını bilmeniz lazım."
+  },
+  {
+   "bas": 75.9,
+   "son": 84.60000000000001,
+   "metin": "Birincisi karşılıklı dışlama, mutual [anlaşılmıyor] yalnızca bir süreç tarafından kullanılabilir."
+  },
+  {
+   "bas": 85.0,
+   "son": 96.7,
+   "metin": "İkincisi tut ve bekle, hold and wait. Bir süreç en az bir kaynağı tutarken, başka kaynaklar için de bekliyor."
+  },
+  {
+   "bas": 97.4,
+   "son": 107.4,
+   "metin": "Üçüncüsü kesintisizlik, yani preemption yok. Bir sürecin elindeki kaynak ondan zorla alınamaz, süreç kendi isteğiyle bırakır."
+  },
+  {
+   "bas": 108.10000000000001,
+   "son": 117.8,
+   "metin": "Dördüncüsü dairesel bekleme, circular wait. Süreçler bir çember oluşturuyor; her süreç, çemberdeki sonrakinin tuttuğu kaynağı bekliyor."
+  },
+  {
+   "bas": 118.4,
+   "son": 123.8,
+   "metin": "Dört koşulun hepsi birden gerekli. Birini bozarsanız kilitlenme olmaz."
+  },
+  {
+   "bas": 124.10000000000001,
+   "son": 128.39999999999998,
+   "metin": "Bu cümle sınavın anahtarı, vize sorusu olarak sorarım."
+  },
+  {
+   "bas": 128.5,
+   "son": 133.39999999999998,
+   "metin": "Kilitlenmeyi modellemek için kaynak tahsis grafiği kullanıyoruz."
+  },
+  {
+   "bas": 134.5,
+   "son": 143.2,
+   "metin": "Süreçler daire, kaynaklar kare. Kaynaktan sürece ok, tahsis; süreçten kaynağa ok, istek."
+  },
+  {
+   "bas": 144.1,
+   "son": 153.79999999999998,
+   "metin": "Grafikte döngü yoksa kilitlenme yoktur. Döngü varsa ve her kaynaktan tek örnek varsa kilitlenme vardır."
+  },
+  {
+   "bas": 154.7,
+   "son": 161.1,
+   "metin": "Birden fazla örnek varsa döngü sadece kilitlenme ihtimali demek."
+  },
+  {
+   "bas": 214.29999999999998,
+   "son": 227.79999999999998,
+   "metin": "Kesintisizliği bozmak için bir kaynak alınamıyorsa süreç elindekileri de bırakır. Bellek ve işlemci saklayıcıları gibi durumu kaydedilebilen kaynaklarda işe yarar."
+  },
+  {
+   "bas": 228.0,
+   "son": 237.7,
+   "metin": "[anlaşılmıyor]"
+  },
+  {
+   "bas": 238.1,
+   "son": 242.0,
+   "metin": "Çember oluşamaz. En pratik yöntem bu."
+  },
+  {
+   "bas": 243.1,
+   "son": 253.2,
+   "metin": "Şimdi kaçınma. Önlemeden farkı şu: kaynakları serbestçe veriyoruz ama her istekte sistemin güvenli durumda kalıp kalmayacağına bakıyoruz."
+  },
+  {
+   "bas": 254.29999999999998,
+   "son": 268.4,
+   "metin": "Güvenli durum: öyle bir süreç sırası var ki, her süreç kendi azami ihtiyacını o sıradan karşılayıp bitirebiliyor. Güvenli durum kilitlenmeyi dışlar."
+  },
+  {
+   "bas": 268.8,
+   "son": 278.09999999999997,
+   "metin": "Güvensiz durum kilitlenme demek değildir, kilitlenme ihtimali demektir. Bu ayrımı yazın, çok karıştırılıyor."
+  },
+  {
+   "bas": 279.3,
+   "son": 284.9,
+   "metin": "Kaçınma için [anlaşılmıyor] var. Dijkstra'nın fikri."
+  },
+  {
+   "bas": 285.5,
+   "son": 291.5,
+   "metin": "Banka, müşterilere kredi verirken hepsinin ihtiyacını karşılayabilecek durumda kalmak ister."
+  },
+  {
+   "bas": 292.4,
+   "son": 299.9,
+   "metin": "Algoritma için dört yapı tutuyoruz. Mevcut, yani available vektörü. Maks matrisi, süreçlerin azami ihtiyacı."
+  },
+  {
+   "bas": 300.3,
+   "son": 305.8,
+   "metin": "Tahsis matrisi, şu an elindekiler. İhtiyaç matrisi, maks eksi tahsis."
+  },
+  {
+   "bas": 307.0,
+   "son": 318.3,
+   "metin": "Güvenlik algoritması: ihtiyacı mevcut kaynaklarla karşılanabilen bir süreç bul, onu bitirmiş say, kaynaklarını mevcuda ekle. Tüm süreçler bitebiliyorsa durum güvenli."
+  },
+  {
+   "bas": 318.5,
+   "son": 325.5,
+   "metin": "Örnek: beş süreç, mevcut üç birim. P1'in ihtiyacı iki, mevcuttan karşılanıyor."
+  },
+  {
+   "bas": 325.9,
+   "son": 334.3,
+   "metin": "P1 biter, mevcut tahsisi [anlaşılmıyor] ihtiyacı karşılanır, böyle sürüyor."
+  },
+  {
+   "bas": 335.4,
+   "son": 339.9,
+   "metin": "Bütün süreçleri bir sıraya dizebildiysek bu güvenli sıradır."
+  },
+  {
+   "bas": 340.59999999999997,
+   "son": 348.4,
+   "metin": "Sınavda sayılar verip güvenli sıra bulun diye soracağım. Elle yapmayı çalışın."
+  },
+  {
+   "bas": 348.5,
+   "son": 360.2,
+   "metin": "Bir istek geldiğinde algoritma önce isteği geçici olarak veriyor, sonra güvenlik algoritmasını çalıştırıyor. Güvensizse isteği geri alıp süreci bekletiyor."
+  },
+  {
+   "bas": 360.4,
+   "son": 370.3,
+   "metin": "Son olarak tespit ve kurtarma. Burada hiçbir şey önlemiyoruz, kilitlenmeyi tespit algoritmasıyla periyodik olarak arıyoruz."
+  },
+  {
+   "bas": 371.4,
+   "son": 375.4,
+   "metin": "Tek örnekli kaynaklarda bekleme grafiğinde döngü ararız."
+  },
+  {
+   "bas": 375.59999999999997,
+   "son": 387.9,
+   "metin": "Kilitlenme bulununca kurtarma: ya kilitli süreçlerden birini ya da hepsini sonlandırırız ya da kaynakları zorla alırız. Kurban seçerken maliyete bakıyoruz."
+  },
+  {
+   "bas": 389.0,
+   "son": 396.5,
+   "metin": "Özetle: dört Coffman koşulu, önleme koşulu bozar, kaçınma güvenli durumu korur, tespit sonradan bulur."
+  },
+  {
+   "bas": 397.3,
+   "son": 401.59999999999997,
+   "metin": "Haftaya bellek yönetimi. İyi çalışın arkadaşlar."
+  }
+ ]
+}

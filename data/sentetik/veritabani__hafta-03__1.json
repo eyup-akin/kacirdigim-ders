@@ -1,0 +1,197 @@
+{
+ "ders_id": "veritabani",
+ "hafta": 3,
+ "kaynak": "Öğrenci 1",
+ "segmentler": [
+  {
+   "bas": 1.5,
+   "son": 10.1,
+   "metin": "Merhaba arkadaşlar, bugün veritabanının belki de en kritik konusu: işlemler ve eşzamanlılık kontrolü. Başlıyoruz."
+  },
+  {
+   "bas": 10.5,
+   "son": 20.8,
+   "metin": "İşlem, yani transaction, veritabanında tek bir mantıksal iş birimi olarak yürütülen işlemler dizisidir. Klasik örnek banka havalesi."
+  },
+  {
+   "bas": 21.4,
+   "son": 26.0,
+   "metin": "A hesabından B hesabına bin lira gönderiyorsunuz."
+  },
+  {
+   "bas": 26.3,
+   "son": 35.7,
+   "metin": "Bu iki adım: A'dan bin düş, B'ye bin ekle. İkisi birlikte olmalı ya da hiçbiri olmamalı."
+  },
+  {
+   "bas": 36.3,
+   "son": 48.4,
+   "metin": "Şimdi bu garantiyi ACID özellikleri sağlıyor. Tahtaya yazıyorum: A, C, I, D. Bunun altını çizin, bu sınavda kesin çıkar."
+  },
+  {
+   "bas": 48.9,
+   "son": 59.6,
+   "metin": "A, atomicity, yani bölünmezlik. İşlem ya tamamen yapılır ya hiç yapılmaz. Yarım kalırsa geri alınır, buna rollback diyoruz."
+  },
+  {
+   "bas": 60.1,
+   "son": 70.0,
+   "metin": "C, consistency, yani tutarlılık. İşlem veritabanını tutarlı bir durumdan başka bir tutarlı duruma götürür. Bütünlük kuralları bozulmaz."
+  },
+  {
+   "bas": 70.4,
+   "son": 82.1,
+   "metin": "Havale örneğinde toplam para değişmemeli. A ile B'nin toplamı işlemden önce ve sonra aynı olmalı. Bu tutarlılık."
+  },
+  {
+   "bas": 83.0,
+   "son": 92.0,
+   "metin": "I, isolation, yani yalıtım. Aynı anda çalışan işlemler birbirini görmemeli, sanki sırayla çalışıyormuş gibi sonuç vermeli."
+  },
+  {
+   "bas": 93.0,
+   "son": 103.4,
+   "metin": "D, durability, yani kalıcılık. İşlem commit olduktan sonra sistem çökse bile sonuç kaybolmaz. Bunu log kayıtlarıyla sağlıyoruz."
+  },
+  {
+   "bas": 104.3,
+   "son": 115.9,
+   "metin": "ACID'in dört harfini ve her birinin ne demek olduğunu bilin. Vize sorusu olarak sorarım, her birini örnekle açıklayın diye."
+  },
+  {
+   "bas": 116.0,
+   "son": 123.8,
+   "metin": "Şimdi işlem durumlarına bakalım: aktif, kısmen commit edilmiş, commit edilmiş, başarısız ve iptal edilmiş."
+  },
+  {
+   "bas": 124.7,
+   "son": 135.3,
+   "metin": "Commit işlem başarıyla bittiğinde, abort ya da rollback hata durumunda. Hatayı yedikten sonra değişiklikler geri alınır."
+  },
+  {
+   "bas": 135.9,
+   "son": 143.3,
+   "metin": "Şimdi asıl derdimize gelelim: eşzamanlılık. Neden aynı anda birden fazla işlem çalıştırıyoruz?"
+  },
+  {
+   "bas": 144.2,
+   "son": 148.8,
+   "metin": "Çünkü verim. Diskte beklerken işlemci boş durmasın."
+  },
+  {
+   "bas": 149.4,
+   "son": 155.7,
+   "metin": "Ama kontrolsüz eşzamanlılık sorun çıkarır. Üç klasik problem var. Birincisi kayıp güncelleme."
+  },
+  {
+   "bas": 156.5,
+   "son": 168.1,
+   "metin": "İki işlem aynı değeri okuyor, ikisi de değiştirip yazıyor, birinin güncellemesi ezilip kayboluyor. Geçen haftaki yarış durumunun veritabanı versiyonu."
+  },
+  {
+   "bas": 169.3,
+   "son": 177.0,
+   "metin": "İkincisi kirli okuma. Bir işlem, başka bir işlemin henüz commit etmediği veriyi okuyor."
+  },
+  {
+   "bas": 178.0,
+   "son": 185.9,
+   "metin": "O işlem sonra rollback yaparsa, okuyan işlem hiç var olmamış bir veriyle çalışmış oluyor."
+  },
+  {
+   "bas": 186.8,
+   "son": 198.3,
+   "metin": "Üçüncüsü tekrarlanamayan okuma. Aynı işlem aynı satırı iki kez okuyor ve arada başka işlem değiştirdiği için farklı değer görüyor."
+  },
+  {
+   "bas": 198.8,
+   "son": 210.1,
+   "metin": "Bir de hayalet okuma var. Aynı sorguyu tekrar çalıştırıyorsunuz ve bu sefer arada eklenen yeni satırlar çıkıyor."
+  },
+  {
+   "bas": 210.5,
+   "son": 220.2,
+   "metin": "Şimdi bunun çözümü: zamanlama ve serileştirilebilirlik. Eşzamanlı bir çizelge, işlemlerin sırayla çalıştırılmasıyla aynı sonucu veriyorsa serileştirilebilirdir."
+  },
+  {
+   "bas": 220.5,
+   "son": 227.8,
+   "metin": "Serileştirilebilirlik doğruluk ölçütümüz. Buna çatışma serileştirilebilirliği, ve öncelik grafiği ile bakıyoruz."
+  },
+  {
+   "bas": 228.2,
+   "son": 231.4,
+   "metin": "Grafikte döngü varsa serileştirilebilir değildir."
+  },
+  {
+   "bas": 231.9,
+   "son": 238.9,
+   "metin": "Şimdi sıra kilitlerde. Eşzamanlılığı sağlamanın en yaygın yolu kilitleme protokolleri."
+  },
+  {
+   "bas": 239.6,
+   "son": 245.5,
+   "metin": "Bu kilit kavramı işletim sistemindeki kilitlenme ile karışmasın, ona birazdan döneceğim."
+  },
+  {
+   "bas": 245.7,
+   "son": 258.5,
+   "metin": "İki tür kilit var. Paylaşımlı kilit, yani shared, S kilidi: sadece okumak için. Birden fazla işlem aynı veriye S kilidi alabilir."
+  },
+  {
+   "bas": 259.0,
+   "son": 269.5,
+   "metin": "Özel kilit, yani exclusive, X kilidi: yazmak için. Bir veriye X kilidi alındığında kimse başka kilit alamaz."
+  },
+  {
+   "bas": 269.9,
+   "son": 278.6,
+   "metin": "Uyumluluk matrisini çiziyorum. S ile S uyumlu. S ile X uyumsuz, X ile X uyumsuz."
+  },
+  {
+   "bas": 279.5,
+   "son": 283.7,
+   "metin": "Yani okuyanlar birbirini engellemez, yazan herkesi engeller."
+  },
+  {
+   "bas": 283.9,
+   "son": 295.5,
+   "metin": "Şimdi çok önemli bir protokol: iki aşamalı kilitleme, two-phase locking, 2PL. Bunu iyi dinleyin, sınavın en önemli sorularından biri bu."
+  },
+  {
+   "bas": 295.7,
+   "son": 307.9,
+   "metin": "İki aşama var: büyüme aşaması, yani kilit alırsınız ama bırakmazsınız. Küçülme aşaması, kilit bırakırsınız ama yeni kilit almazsınız."
+  },
+  {
+   "bas": 308.1,
+   "son": 312.9,
+   "metin": "Bir kez kilit bıraktınız mı artık yeni kilit alamazsınız."
+  },
+  {
+   "bas": 313.2,
+   "son": 320.3,
+   "metin": "2PL serileştirilebilirliği garanti eder. Altını çizin, 2PL serileştirilebilirliği garanti eder."
+  },
+  {
+   "bas": 320.9,
+   "son": 327.6,
+   "metin": "Ama 2PL kilitlenmeyi önlemez. İki işlem birbirinin kilidini bekleyebilir."
+  },
+  {
+   "bas": 328.4,
+   "son": 337.5,
+   "metin": "Veritabanında buna deadlock, kilitlenme diyoruz ve genelde bekleme grafiğinde döngü arayarak tespit ediyoruz."
+  },
+  {
+   "bas": 337.7,
+   "son": 354.0,
+   "metin": "Kilitlenme tespit edilince işlemlerden biri kurban seçilip geri alınır. Sıkı 2PL ise X kilitlerini commit'e kadar tutar, böylece kirli okumayı ve zincirleme geri almayı engeller."
+  },
+  {
+   "bas": 354.6,
+   "son": 364.4,
+   "metin": "Özetle: ACID dört özellik, eşzamanlılık problemleri, serileştirilebilirlik ve 2PL ile kilitler. Haftaya görüşürüz arkadaşlar."
+  }
+ ]
+}

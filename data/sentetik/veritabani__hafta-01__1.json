@@ -1,0 +1,177 @@
+{
+ "ders_id": "veritabani",
+ "hafta": 1,
+ "kaynak": "Öğrenci 1",
+ "segmentler": [
+  {
+   "bas": 0.7,
+   "son": 9.7,
+   "metin": "Arkadaşlar merhaba, kimse kalmasın dışarıda, başlıyoruz. Bugün ilişkisel veritabanı modelini ve anahtar kavramlarını göreceğiz."
+  },
+  {
+   "bas": 9.8,
+   "son": 19.5,
+   "metin": "İlişkisel model Edgar Codd tarafından 1970'te önerildi. Fikir çok basit: veriyi tablolar, yani ilişkiler halinde tutuyoruz."
+  },
+  {
+   "bas": 20.2,
+   "son": 29.9,
+   "metin": "Her tablo satırlardan ve sütunlardan oluşur. Resmi isimleriyle satıra demet, yani tuple; sütuna öznitelik, yani attribute diyoruz."
+  },
+  {
+   "bas": 30.8,
+   "son": 36.1,
+   "metin": "Tahtaya bir öğrenci tablosu çiziyorum. Öğrenci numarası, ad, soyad, bölüm."
+  },
+  {
+   "bas": 36.4,
+   "son": 41.1,
+   "metin": "Burada her sütunun bir alanı, yani tipi var."
+  },
+  {
+   "bas": 41.8,
+   "son": 50.2,
+   "metin": "Alan dediğimiz şey, bir özniteliğin alabileceği değerler kümesidir. Mesela yaş için pozitif tamsayılar gibi."
+  },
+  {
+   "bas": 51.2,
+   "son": 59.4,
+   "metin": "Şimdi bir ilişkinin şemasıyla örneğini ayıralım. Şema, tablonun yapısıdır; örnek ise o anki satırların içeriğidir."
+  },
+  {
+   "bas": 60.5,
+   "son": 68.2,
+   "metin": "Şema nadiren değişir, örnek sürekli değişir. Satır ekliyorsunuz, siliyorsunuz ama şema aynı kalıyor."
+  },
+  {
+   "bas": 68.4,
+   "son": 77.0,
+   "metin": "İlişkinin bazı özellikleri var. Satırların sırası önemli değil, çünkü ilişki matematiksel olarak bir kümedir."
+  },
+  {
+   "bas": 78.0,
+   "son": 88.3,
+   "metin": "Aynı satır iki kez bulunamaz, yine küme olduğu için. Ve her hücre atomik olmalı, yani bölünemez tek değer."
+  },
+  {
+   "bas": 89.4,
+   "son": 99.1,
+   "metin": "Şimdi asıl konuya, anahtarlara geliyoruz. Bunun altını çizin, anahtarlar bu dersin kalbi ve sınavda kesin çıkar."
+  },
+  {
+   "bas": 100.2,
+   "son": 111.7,
+   "metin": "Süper anahtar, bir satırı tek olarak belirleyen herhangi bir öznitelik kümesidir. Mesela öğrenci numarası, ya da numara artı ad."
+  },
+  {
+   "bas": 112.6,
+   "son": 126.6,
+   "metin": "Dikkat edin, numara artı ad da bir süper anahtar. Çünkü numara zaten tek olduğu için üzerine ne eklerseniz ekleyin tekliği bozmaz."
+  },
+  {
+   "bas": 127.3,
+   "son": 135.4,
+   "metin": "Aday anahtar ise minimal süper anahtardır. Yani içinden herhangi bir öznitelik çıkarırsanız artık tekil belirlemez."
+  },
+  {
+   "bas": 136.0,
+   "son": 147.1,
+   "metin": "Numara tek başına aday anahtar, çünkü onu küçültemezsiniz. Ama numara artı ad aday anahtar değil, çünkü ad'ı çıkarabilirsiniz."
+  },
+  {
+   "bas": 147.6,
+   "son": 151.8,
+   "metin": "Bir tabloda birden fazla aday anahtar olabilir."
+  },
+  {
+   "bas": 151.9,
+   "son": 157.6,
+   "metin": "Mesela T.C. kimlik numarası da öğrenciyi tekil belirliyor."
+  },
+  {
+   "bas": 158.3,
+   "son": 168.1,
+   "metin": "Aday anahtarlardan tasarımcının seçtiği birine birincil anahtar, yani primary key diyoruz. Diğerleri de alternatif anahtar olarak kalıyor."
+  },
+  {
+   "bas": 168.6,
+   "son": 178.5,
+   "metin": "Birincil anahtar için iki kural var, bunları yazın: null olamaz ve tekrar edemez. Bu çok önemli arkadaşlar."
+  },
+  {
+   "bas": 179.4,
+   "son": 188.6,
+   "metin": "Şimdi yabancı anahtara geçelim. Yabancı anahtar, bir tablodaki özniteliğin başka bir tablonun birincil anahtarına referans vermesidir."
+  },
+  {
+   "bas": 189.6,
+   "son": 194.0,
+   "metin": "Örneğin kayıt tablosunda öğrenci numarası sütunu var."
+  },
+  {
+   "bas": 194.8,
+   "son": 201.4,
+   "metin": "Bu sütun öğrenci tablosundaki numaraya bağlı. Yani olmayan bir öğrenciye kayıt yapamazsınız."
+  },
+  {
+   "bas": 202.3,
+   "son": 211.6,
+   "metin": "Bu kurala referans bütünlüğü diyoruz. Vize sorusu olarak sorarım, referans bütünlüğü nedir ve nasıl sağlanır diye."
+  },
+  {
+   "bas": 211.9,
+   "son": 218.8,
+   "metin": "Yabancı anahtar null olabilir mi? Evet olabilir, eğer ilişki isteğe bağlıysa."
+  },
+  {
+   "bas": 219.2,
+   "son": 224.8,
+   "metin": "Ama null değilse mutlaka hedef tabloda karşılığı olmalı."
+  },
+  {
+   "bas": 225.2,
+   "son": 235.4,
+   "metin": "Birincil anahtarın null olamaması ise varlık bütünlüğü kuralıdır. İki bütünlük kuralını karıştırmayın: varlık bütünlüğü ve referans bütünlüğü."
+  },
+  {
+   "bas": 236.0,
+   "son": 240.9,
+   "metin": "Silme sırasında ne olacak? Öğrenciyi silerseniz kayıtları ne olur?"
+  },
+  {
+   "bas": 241.9,
+   "son": 247.7,
+   "metin": "Üç seçenek var: reddet, zincirleme sil, ya da null yap."
+  },
+  {
+   "bas": 248.1,
+   "son": 259.8,
+   "metin": "Bunlara SQL'de ON DELETE kuralı diyoruz. Cascade, zincirleme silmedir; set null, yabancı anahtarı null yapar; restrict ise silmeyi engeller."
+  },
+  {
+   "bas": 260.0,
+   "son": 271.8,
+   "metin": "Şimdi bir de ilişkisel cebire kısaca değineyim. Seçme, projeksiyon, birleşim, fark, kartezyen çarpım ve yeniden adlandırma temel işlemler."
+  },
+  {
+   "bas": 272.1,
+   "son": 280.5,
+   "metin": "Seçme satırları süzer, projeksiyon sütunları seçer. Sigma ve pi sembolleriyle yazılıyor, tahtadan not alın."
+  },
+  {
+   "bas": 281.6,
+   "son": 290.1,
+   "metin": "Birleştirme, yani join, kartezyen çarpım artı seçmedir. Doğal birleştirme ortak adlı sütunlarda eşitliği arar."
+  },
+  {
+   "bas": 291.1,
+   "son": 301.3,
+   "metin": "Son olarak şunu söyleyeyim: iyi bir anahtar seçimi iyi bir tasarımın temelidir. Anahtar yanlışsa her şey çöker."
+  },
+  {
+   "bas": 302.0,
+   "son": 315.3,
+   "metin": "Özet geçeyim: süper anahtar, aday anahtar, birincil anahtar, yabancı anahtar, bir de iki bütünlük kuralı. Haftaya normalizasyon var, iyi çalışın."
+  }
+ ]
+}

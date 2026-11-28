@@ -1,0 +1,197 @@
+{
+ "ders_id": "algoritmalar",
+ "hafta": 2,
+ "kaynak": "Öğrenci 1",
+ "segmentler": [
+  {
+   "bas": 1.1,
+   "son": 11.9,
+   "metin": "Merhaba arkadaşlar, geçen hafta analiz yapmayı öğrendik. Bugün bir algoritma tasarım yöntemine bakıyoruz: böl ve fethet."
+  },
+  {
+   "bas": 12.8,
+   "son": 20.5,
+   "metin": "Fikir üç adım. Birincisi böl: problemi daha küçük, aynı türden alt problemlere ayır."
+  },
+  {
+   "bas": 21.6,
+   "son": 26.1,
+   "metin": "İkincisi fethet: alt problemleri özyinelemeli çöz."
+  },
+  {
+   "bas": 26.4,
+   "son": 36.4,
+   "metin": "Üçüncüsü birleştir: alt problemlerin çözümlerini birleştirip asıl problemin çözümünü oluştur. Bu üç adımı yazın, bu sınavda kesin çıkar."
+  },
+  {
+   "bas": 37.4,
+   "son": 45.6,
+   "metin": "Alt problem yeterince küçükse, yani taban duruma ulaştıysak, özyinelemeyi durdurup doğrudan çözüyoruz."
+  },
+  {
+   "bas": 46.4,
+   "son": 53.5,
+   "metin": "En güzel örnek birleştirmeli sıralama, yani merge sort. Önce diziyi ortadan ikiye bölüyoruz."
+  },
+  {
+   "bas": 54.1,
+   "son": 60.6,
+   "metin": "Sol yarıyı sıralıyoruz, sağ yarıyı sıralıyoruz, sonra iki sıralı yarıyı birleştiriyoruz."
+  },
+  {
+   "bas": 61.7,
+   "son": 69.5,
+   "metin": "Tek elemanlı bir dizi zaten sıralıdır. Taban durum bu. Özyineleme oraya kadar iniyor."
+  },
+  {
+   "bas": 69.7,
+   "son": 73.8,
+   "metin": "Asıl iş birleştirmede. İki sıralı dizi var."
+  },
+  {
+   "bas": 74.2,
+   "son": 81.9,
+   "metin": "Her birinin başına bir gösterici koyuyoruz, hangisi küçükse onu sonuç dizisine alıyoruz."
+  },
+  {
+   "bas": 82.6,
+   "son": 93.4,
+   "metin": "Sonra o gösterici bir ilerliyor ve devam ediyoruz. Bir dizi bitince diğerinin kalanını olduğu gibi ekliyoruz."
+  },
+  {
+   "bas": 94.6,
+   "son": 105.6,
+   "metin": "Birleştirme n elemanlı iki yarı için doğrusal zamanda, yani O(n) yapılır. Çünkü her eleman sadece bir kez ele alınıyor."
+  },
+  {
+   "bas": 105.9,
+   "son": 115.2,
+   "metin": "Şimdi merge sort'un zaman denklemini yazalım. T(n) eşittir iki T(n bölü iki) artı n."
+  },
+  {
+   "bas": 116.1,
+   "son": 120.9,
+   "metin": "İki yarı için iki özyinelemeli çağrı, birleştirme için n."
+  },
+  {
+   "bas": 121.8,
+   "son": 133.5,
+   "metin": "Bu tür denklemlere özyinelemeli bağıntı, recurrence diyoruz. Bunları çözmenin birkaç yolu var: ağaç yöntemi, yerine koyma ve master teoremi."
+  },
+  {
+   "bas": 134.6,
+   "son": 146.5,
+   "metin": "Önce ağaç yöntemine bakalım. Kök düzeyde n iş var. İkinci düzeyde iki tane n bölü iki, toplamı yine n."
+  },
+  {
+   "bas": 147.1,
+   "son": 156.4,
+   "metin": "Üçüncü düzeyde dört tane n bölü dört, toplam yine n. Her düzeyde toplam iş n."
+  },
+  {
+   "bas": 157.5,
+   "son": 173.1,
+   "metin": "Kaç düzey var? Her adımda boyut yarılanıyor, bire inene kadar log n düzey. Toplam iş n çarpı log n. Yani merge sort Theta(n log n)."
+  },
+  {
+   "bas": 173.4,
+   "son": 185.6,
+   "metin": "Merge sort'un güzelliği en kötü durumda da n log n olması. Ama dezavantajı birleştirme için ek bellek gerektirmesi, O(n) ek yer."
+  },
+  {
+   "bas": 186.5,
+   "son": 194.0,
+   "metin": "Şimdi master teoremi. Bunun altını çizin arkadaşlar, vize sorusu olarak sorarım. Her sene çıkıyor."
+  },
+  {
+   "bas": 194.6,
+   "son": 210.3,
+   "metin": "Genel biçim: T(n) eşittir a çarpı T(n bölü b) artı f(n). Burada a alt problem sayısı, b boyutun küçülme oranı, f(n) bölme ve birleştirme maliyeti."
+  },
+  {
+   "bas": 211.2,
+   "son": 221.7,
+   "metin": "Teoremi anlatmak için n üzeri log b tabanında a değerini hesaplıyoruz. Buna kritik üs diyelim. Bunu f(n) ile karşılaştırıyoruz."
+  },
+  {
+   "bas": 222.8,
+   "son": 237.5,
+   "metin": "Birinci durum: f(n), n üzeri log b a'dan polinom olarak daha yavaş büyüyorsa, çözüm Theta n üzeri log b a. Yaprakların işi baskın."
+  },
+  {
+   "bas": 237.8,
+   "son": 252.4,
+   "metin": "İkinci durum: f(n) ile n üzeri log b a aynı mertebedeyse, çözüm Theta n üzeri log b a çarpı log n. Her düzey eşit katkı yapıyor."
+  },
+  {
+   "bas": 253.1,
+   "son": 263.4,
+   "metin": "Üçüncü durum: f(n) polinom olarak daha hızlı büyüyorsa ve düzenlilik koşulunu sağlıyorsa, çözüm Theta f(n). Kökün işi baskın."
+  },
+  {
+   "bas": 263.7,
+   "son": 274.7,
+   "metin": "Örnek bir: T(n) eşittir dört T(n bölü iki) artı n. a dört, b iki, log iki tabanında dört eşittir iki."
+  },
+  {
+   "bas": 275.4,
+   "son": 282.2,
+   "metin": "n kare, n'den çok büyük. Birinci durum, Theta n kare."
+  },
+  {
+   "bas": 282.4,
+   "son": 292.0,
+   "metin": "Örnek iki: merge sort. a iki, b iki, log iki tabanında iki eşittir bir."
+  },
+  {
+   "bas": 292.3,
+   "son": 301.2,
+   "metin": "n üzeri bir, f(n) eşittir n ile aynı. İkinci durum, Theta n log n. Doğru çıktı."
+  },
+  {
+   "bas": 301.4,
+   "son": 313.0,
+   "metin": "Örnek üç: T(n) eşittir T(n bölü iki) artı n. a bir, b iki, n üzeri sıfır yani bir."
+  },
+  {
+   "bas": 313.2,
+   "son": 319.2,
+   "metin": "f(n) eşittir n daha büyük. Üçüncü durum, Theta n."
+  },
+  {
+   "bas": 320.0,
+   "son": 332.5,
+   "metin": "Dikkat, master teoremi her denkleme uymaz. Mesela alt problemler eşit boyutta değilse ya da f(n) bu durumların arasında kalıyorsa kullanamazsınız."
+  },
+  {
+   "bas": 332.8,
+   "son": 346.5,
+   "metin": "İkili arama da böl ve fethet. T(n) eşittir T(n bölü iki) artı bir. a bir, b iki, f(n) sabit. İkinci durum, Theta log n."
+  },
+  {
+   "bas": 346.8,
+   "son": 351.9,
+   "metin": "Bir başka örnek, hızlı sıralama, quick sort."
+  },
+  {
+   "bas": 352.9,
+   "son": 362.2,
+   "metin": "Pivot seçip diziyi pivottan küçükler ve büyükler olarak bölüyor. Burada zor kısım bölme, birleştirme bedava."
+  },
+  {
+   "bas": 362.6,
+   "son": 378.6,
+   "metin": "Quick sort'ta ortalama n log n ama en kötü durumda, pivot hep en küçük ya da en büyük gelirse, n kare. Merge sort ile farkı bu."
+  },
+  {
+   "bas": 379.4,
+   "son": 384.0,
+   "metin": "Özet: böl, fethet, birleştir. Merge sort n log n."
+  },
+  {
+   "bas": 385.0,
+   "son": 393.6,
+   "metin": "Bağıntıları master teoremiyle çözüyoruz, üç durumu bilin. Haftaya dinamik programlama, görüşürüz arkadaşlar."
+  }
+ ]
+}

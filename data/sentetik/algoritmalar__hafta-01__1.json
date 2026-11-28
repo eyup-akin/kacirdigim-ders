@@ -1,0 +1,192 @@
+{
+ "ders_id": "algoritmalar",
+ "hafta": 1,
+ "kaynak": "Öğrenci 1",
+ "segmentler": [
+  {
+   "bas": 1.5,
+   "son": 8.8,
+   "metin": "Günaydın arkadaşlar, yerinize geçelim, başlıyoruz. Bugün algoritmaların verimliliğini nasıl ölçeriz, yani asimptotik analiz."
+  },
+  {
+   "bas": 9.6,
+   "son": 16.4,
+   "metin": "Bir problem için iki farklı algoritma yazdınız. Hangisi daha iyi?"
+  },
+  {
+   "bas": 17.0,
+   "son": 23.3,
+   "metin": "Saniye ölçerseniz makineye, derleyiciye, hatta o anki yüke bağlı kalır."
+  },
+  {
+   "bas": 24.2,
+   "son": 32.9,
+   "metin": "Bu yüzden zamanı saniyeyle değil, girdi büyüklüğü n'in fonksiyonu olarak, yani kaç temel işlem yapıldığıyla ölçüyoruz."
+  },
+  {
+   "bas": 34.1,
+   "son": 43.1,
+   "metin": "Örnek: bir dizide en büyük elemanı bulmak. Dizide n eleman var, hepsine bir kez bakıyorsunuz."
+  },
+  {
+   "bas": 43.9,
+   "son": 49.6,
+   "metin": "Yaklaşık n tane karşılaştırma. Süre n ile orantılı büyür."
+  },
+  {
+   "bas": 49.9,
+   "son": 62.6,
+   "metin": "Şimdi iç içe iki döngü yazarsanız, mesela her elemanı her elemanla karşılaştırırsanız, n çarpı n yani n kare işlem yaparsınız."
+  },
+  {
+   "bas": 62.8,
+   "son": 75.7,
+   "metin": "Burada kritik şey büyüme hızı. n küçükken fark yok ama n bir milyon olursa n kare ile n arasında dağlar kadar fark var."
+  },
+  {
+   "bas": 76.7,
+   "son": 90.7,
+   "metin": "Bu yüzden sabit çarpanlara ve düşük dereceli terimlere bakmıyoruz. Üç n kare artı beş n artı yedi, büyüme açısından n kare demek."
+  },
+  {
+   "bas": 91.0,
+   "son": 100.0,
+   "metin": "Şimdi gösterimler. Bunun altını çizin, Big-O gösterimi bu dersin en temel sorusu ve sınavda kesin çıkar."
+  },
+  {
+   "bas": 100.2,
+   "son": 113.2,
+   "metin": "Büyük O gösterimi üst sınır verir. f(n) O(g(n)) demek, yeterince büyük n için f(n), g(n)'nin bir sabitle çarpımını geçmez demek."
+  },
+  {
+   "bas": 113.4,
+   "son": 128.3,
+   "metin": "Formel tanım: öyle bir c pozitif sabiti ve n sıfır vardır ki, n büyüktür eşit n sıfır için f(n) küçüktür eşit c çarpı g(n)."
+  },
+  {
+   "bas": 128.9,
+   "son": 141.9,
+   "metin": "Bu tanımı yazın arkadaşlar. Vize sorusu olarak sorarım: şu fonksiyon O(n kare) midir, c ve n sıfır değerlerini bularak gösterin."
+  },
+  {
+   "bas": 142.9,
+   "son": 156.4,
+   "metin": "Mesela f(n) eşittir üç n kare artı beş n. n büyüktür eşit bir için beş n, beş n kareden küçük."
+  },
+  {
+   "bas": 157.4,
+   "son": 160.7,
+   "metin": "Yani f(n) küçüktür eşit sekiz n kare."
+  },
+  {
+   "bas": 161.8,
+   "son": 166.5,
+   "metin": "c sekiz, n sıfır bir. İspat bitti."
+  },
+  {
+   "bas": 167.1,
+   "son": 170.2,
+   "metin": "Omega gösterimi alt sınır verir."
+  },
+  {
+   "bas": 171.1,
+   "son": 179.7,
+   "metin": "f(n) büyüktür eşit c çarpı g(n). Yani en az bu kadar hızlı büyür."
+  },
+  {
+   "bas": 180.1,
+   "son": 192.3,
+   "metin": "Theta gösterimi ise hem alt hem üst sınırdır, yani sıkı sınır. f(n) hem O hem Omega ise theta'dır."
+  },
+  {
+   "bas": 192.7,
+   "son": 200.6,
+   "metin": "Dikkat edin, çok yapılan bir hata: O gösterimi en kötü durum demek değildir."
+  },
+  {
+   "bas": 200.9,
+   "son": 208.1,
+   "metin": "O, bir üst sınırdır. En kötü durum ayrı bir kavram."
+  },
+  {
+   "bas": 208.5,
+   "son": 223.7,
+   "metin": "Bir algoritmanın en iyi, ortalama ve en kötü durumu olabilir. Bu üç durumun her birini ayrı ayrı O, Omega, Theta ile ifade edebilirsiniz."
+  },
+  {
+   "bas": 224.1,
+   "son": 227.1,
+   "metin": "Örnek: doğrusal arama."
+  },
+  {
+   "bas": 228.3,
+   "son": 237.1,
+   "metin": "Aradığınız eleman ilk sıradaysa bir adım, en kötü durumda n adım. En kötü durum O(n)."
+  },
+  {
+   "bas": 237.5,
+   "son": 246.0,
+   "metin": "Şimdi yaygın büyüme sınıflarını sıralayalım, yavaştan hızlıya büyüyene. Sabit O(1), logaritmik O(log n), doğrusal O(n)."
+  },
+  {
+   "bas": 246.3,
+   "son": 257.7,
+   "metin": "Sonra n log n, sonra karesel n kare, kübik n küp, üstel iki üzeri n, ve faktöriyel n faktöriyel."
+  },
+  {
+   "bas": 258.1,
+   "son": 268.4,
+   "metin": "Bu sıralamayı ezbere bilmeniz lazım. Sınavda bu fonksiyonları büyüme hızına göre sıralayın diye bir soru kesin gelir."
+  },
+  {
+   "bas": 268.8,
+   "son": 276.4,
+   "metin": "Logaritmik büyüme çok iyi. İkili aramayı hatırlayın: her adımda arama aralığını yarıya indiriyoruz."
+  },
+  {
+   "bas": 276.7,
+   "son": 281.2,
+   "metin": "Bir milyon elemanda sadece yirmi adım."
+  },
+  {
+   "bas": 282.3,
+   "son": 286.4,
+   "metin": "Peki bir kodun karmaşıklığını nasıl çıkarırız?"
+  },
+  {
+   "bas": 287.4,
+   "son": 293.8,
+   "metin": "Basit kurallar: ardışık kod bloklarında en büyüğü alınır. İç içe döngülerde çarpılır."
+  },
+  {
+   "bas": 294.5,
+   "son": 307.3,
+   "metin": "Mesela dıştaki döngü n kere, içteki döngü de n kere dönüyorsa O(n kare). İçteki döngü log n ise toplamda n log n."
+  },
+  {
+   "bas": 307.4,
+   "son": 317.4,
+   "metin": "Bir tuzak: döngü değişkeni her adımda ikiyle çarpılıyorsa, döngü log n kere döner, n kere değil. Dikkat edin."
+  },
+  {
+   "bas": 318.6,
+   "son": 321.6,
+   "metin": "Son olarak uzay karmaşıklığına değineyim."
+  },
+  {
+   "bas": 322.3,
+   "son": 330.6,
+   "metin": "Algoritma ne kadar ek bellek kullanıyor? Bu da aynı gösterimlerle ifade edilir."
+  },
+  {
+   "bas": 331.3,
+   "son": 340.4,
+   "metin": "Özet: sabitleri atıyoruz, büyüme hızına bakıyoruz, O üst sınır, Omega alt sınır, Theta sıkı sınır."
+  },
+  {
+   "bas": 340.6,
+   "son": 345.3,
+   "metin": "Haftaya böl ve fethet. İyi günler arkadaşlar."
+  }
+ ]
+}
