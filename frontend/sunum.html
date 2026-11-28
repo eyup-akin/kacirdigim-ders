@@ -86,6 +86,7 @@
        80 dakikalık ders 5 dakikalık parçalara bölünür; her parça yazıya dökülür dökülmez o parçanın sesi silinir, ekranda canlı görünür.
        Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı; Gemini yedek. Model zinciri sayesinde bir sağlayıcı düşerse sistem durmaz.
        Yerel GPU (RTX 4060) ile 1 saatlik ders 2-3 dakikada yazıya dökülür; GPU yoksa Oracle sunucumuza otomatik düşer.
+       Önce ders uygunluk kontrolü: yanlış derse yüklenen ya da alakasız kayıt reddedilir, hiçbir şey kaydedilmez.
        Aynı haftanın tüm kayıtlarını birlikte okuyup tek bir birleşik ders metni üretir; tahta fotoğrafını da okur. Vurgu skoru üç sinyalden:
        hocanın ipucu ifadeleri, TF-IDF ile tekrar, ve yapay zekânın değerlendirmesi. Son olarak embedding ile anlamsal arama ve ders tahmini." -->
   <div class="kicker">Nasıl çalışıyor</div>
@@ -96,6 +97,8 @@
     <div class="step"><div class="e">🎧</div><b>Whisper</b><span>Kendi sunucumuzda, %96,5 doğruluk; 80 dk ders 5 dk'lık parçalara bölünür</span></div>
     <div class="arrow">→</div>
     <div class="step kvkk"><div class="e">🗑️</div><b>Ses silinir</b><span>KVKK: her parça yazıya dökülür dökülmez sesi silinir</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="e">🧭</div><b>Ders uygunluk</b><span>Yanlış derse yüklenen kayıt reddedilir</span></div>
     <div class="arrow">→</div>
     <div class="step"><div class="e">✨</div><b>Nemotron 3.5 VL</b><span>Açık ağırlıklı model (yedek: Gemini). Birleştirir, analiz eder, tahtayı okur</span></div>
     <div class="arrow">→</div>

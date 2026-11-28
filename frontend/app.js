@@ -484,7 +484,8 @@ function logCiz(adimlar, bitti) {
   el.innerHTML = `<div class="log"><div class="faint" style="font-weight:700;font-size:.85rem;margin-bottom:6px">SUNUCUDAN CANLI</div>
     ${adimlar.map((a, i) => {
       const son = !bitti && i === adimlar.length - 1;
-      return `<div class="log-row ${silSatiri(a) ? "kv" : ""} ${son ? "son" : ""}"><span class="tick">${silSatiri(a) ? "🗑️" : son ? "⏳" : "✓"}</span>${adimMetni(a)}</div>`;
+      const uygun = /uygunluk kontrolü geçti/i.test(String(a));
+      return `<div class="log-row ${silSatiri(a) ? "kv" : ""} ${uygun ? "uygun" : ""} ${son ? "son" : ""}"><span class="tick">${silSatiri(a) ? "🗑️" : uygun ? "🧭" : son ? "⏳" : "✓"}</span>${adimMetni(a)}${uygun ? " ✓" : ""}</div>`;
     }).join("")}</div>`;
   const log = el.querySelector(".log"); log.scrollTop = log.scrollHeight;
 }
@@ -604,6 +605,20 @@ async function gonder({ tur, dersId, hafta, kaynak, blob, dosyaAd }) {
     toast(tur === "foto" ? "✅ Tahta okundu" : "✅ Ders notu hazır");
   } catch (e) {
     clearInterval(saat);
+    // Ders dışı kayıt: backend LLM uygunluk kontrolü reddetti → hata değil, uyarı kartı
+    if (/ilgili görünmüyor/i.test(e.message)) {
+      adim("whisper", "done");
+      adim("gemini", "warn", "🚫 ders uygunluk kontrolü: reddedildi");
+      if (/ses zaten silindi/i.test(e.message) || adimDurum("sil").includes("done")) adim("sil", "done", "✓ ses silindi");
+      const gerekce = e.message.replace(/\s*Kayıt kaydedilmedi.*$/i, "").trim();
+      $("#sonuc").innerHTML = `<div class="red-kart fade-in">
+        <h3>🚫 Kayıt reddedildi</h3>
+        <p>${esc(gerekce)}</p>
+        <p style="font-weight:600">Doğru dersi seçtiğinden emin ol. Hiçbir şey kaydedilmedi.</p>
+        <span class="pill green">🔒 Ses zaten silindi (KVKK)</span></div>`;
+      $("#gonder").disabled = false; $("#form-card").style.opacity = 1; $("#form-card").style.pointerEvents = "";
+      return;
+    }
     const a = $("#tl li.active"); if (a) adim(a.dataset.adim, "err");
     $("#sonuc").innerHTML = `<div class="card" style="border-color:#fecaca;background:#fef2f2;color:#991b1b">⚠️ ${esc(e.message)}</div>`;
     $("#gonder").disabled = false; $("#form-card").style.opacity = 1; $("#form-card").style.pointerEvents = "";

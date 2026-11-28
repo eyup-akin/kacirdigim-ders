@@ -29,7 +29,8 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 > **A:** Ses, kendi sunucumuzdaki Whisper'a gidiyor. Üçüncü bir firmaya değil. MIT'nin gerçek ders kayıtlarında, resmî altyazıya göre yüzde 96,5 doğru.
 > **A:** 80 dakikalık ders 5 dakikalık parçalara bölünüyor. Her parça yazıya dökülür dökülmez o parçanın sesi siliniyor; bunu ekranda canlı görüyorsunuz. Elimizde yalnız metin kalıyor.
 > **A:** Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı bir model; yedeği Gemini. Bir sağlayıcı düşerse zincirdeki sonraki devreye giriyor, sistem durmuyor. Yazıya dökme de yerel GPU'da: 1 saatlik ders 2–3 dakikada.
-> **A:** Model aynı haftanın bütün kayıtlarını birlikte okuyup tek bir ders metni çıkarıyor, tahta fotoğrafını da okuyor.
+> **A:** Önce model kaydın gerçekten bu derse ait olup olmadığına bakıyor; alakasız kayıt reddediliyor.
+> **A:** Sonra aynı haftanın bütün kayıtlarını birlikte okuyup tek bir ders metni çıkarıyor, tahta fotoğrafını da okuyor.
 > **A:** Vurgu skoru üç sinyalden geliyor: hocanın "bu önemli" gibi ifadeleri, tekrar sayısı ve modelin değerlendirmesi. En sonda her şey anlamına göre aranabiliyor.
 
 ## Slayt 4 · Canlı demo (1:25–2:35)
@@ -65,6 +66,9 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 **Whisper ne kadar doğru?**
 > MIT OCW 6.006'nın gerçek ders kayıtlarında, MIT'nin resmî altyazısıyla karşılaştırdık: yüzde 96,5 doğru, kelime hata oranı yüzde 3,5. 12 dakikalık ses yerel GPU'da 18 saniyede yazıya döküldü.
+
+**Biri alakasız bir ses yüklerse? (yanlış ders, tören, sohbet)**
+> Yazıya döküldükten sonra, kaydetmeden önce model metnin seçilen derse ait olup olmadığına bakıyor. İlgisizse kayıt reddediliyor, hiçbir şey kaydedilmiyor; ses zaten silinmiş oluyor. Ekranda gerekçesiyle "🚫 Kayıt reddedildi" kartı çıkıyor, örneğin "Veritabanı dersiyle ilgili görünmüyor, konu: ödül töreni ve staj duyurusu". Kabul edilen kayıtta da "Ders uygunluk kontrolü geçti (%98)" satırı görünüyor.
 
 **Hocanın izni?**
 > Kayıt, hocanın izin verdiği derslerde alınmalı. Kurum sürümünde ders bazında hoca onayı ve hocanın notları görüp düzeltebilmesi planlı; bugünkü prototipte yok. Ses zaten saklanmıyor, kimsenin sesi dağıtılmıyor.

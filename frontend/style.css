@@ -313,3 +313,10 @@ body { overflow-x: hidden; }
   .section-title { break-after: avoid; }
   a { color: inherit; }
 }
+.log-row.uygun { color: #1d4ed8; font-weight: 600; }
+.red-kart { margin-top: 6px; padding: 18px 20px; border-radius: 16px; background: #fffbeb; border: 2px solid #fbbf24; color: #78350f; }
+.red-kart h3 { margin: 0 0 8px; color: #b45309; font-size: 1.25rem; }
+.red-kart p { margin: 0 0 10px; }
+.timeline li.warn { opacity: 1; }
+.warn .dot { background: #fffbeb; border-color: #f59e0b; }
+.warn .st { color: #b45309; }
