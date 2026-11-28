@@ -132,3 +132,12 @@ Gemini görsel modeli tahtayı okur: yazılar, formüller, şema açıklaması. 
 
 ### PDF
 Backend'de yok; frontend tarafında (yazdırma CSS'i + "PDF indir" butonu, `window.print()` ya da istemci tarafı kütüphane).
+
+### v2 uygulama notları (13:05, backend ajanının raporundan)
+- İş nesnesi ek alanlar: `tur`, `ders_id`, `hafta_no`, `olusturma`; bitince hafta JSON'u `hafta` alanında.
+- `POST /api/dersler/{id}/haftalar/{n}/yeniden-analiz` → `{is_id}`; mevcut kayıt ve tahtaları korur.
+- Hafta ve kayıtta `dil` alanı (Whisper otomatik algılar; `STT_DIL` boş = otomatik).
+- `/api/ara` yanıtında `yontem` (`embedding` | `kelime`); özet üretilemezse `"Özet üretilemedi."`.
+- Tahta `metin` alanı düz metin.
+- .env: `STT_URL` (yerel GPU), `STT_YEDEK_URL` (Oracle), `STT_DIL`, `LLM_ZINCIRI`, `NVIDIA_API_KEY`.
+- Backend dosyası kaydedilince sunucu yeniden başlar, kuyruktaki işler kaybolur (bellek içi kuyruk).

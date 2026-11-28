@@ -1,0 +1,699 @@
+{
+  "ders_id": "algoritmalar",
+  "hafta": 3,
+  "baslik": "Dinamik Programlama, 0-1 Sırt Çantası ve En Uzun Ortak Alt Dizi (LCS)",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "Öğrenci 1",
+      "eklenme": "2026-11-28T12:20:07+03:00",
+      "sure_sn": 356.4,
+      "segmentler": [
+        {
+          "bas": 1.7,
+          "son": 11.2,
+          "metin": "Arkadaşlar günaydın. Bugün dinamik programlama. Biraz zor bir konu ama mantığını oturtursanız çok güzel."
+        },
+        {
+          "bas": 12.0,
+          "son": 17.8,
+          "metin": "Önce neden ihtiyaç var onu görelim. Fibonacci sayılarını özyinelemeli hesaplayalım."
+        },
+        {
+          "bas": 18.9,
+          "son": 23.8,
+          "metin": "F(n) eşittir F(n eksi bir) artı F(n eksi iki)."
+        },
+        {
+          "bas": 24.7,
+          "son": 35.3,
+          "metin": "Bu doğrudan yazılırsa F(beş) için F(üç) iki kez hesaplanıyor, F(iki) üç kez. Aynı alt problem defalarca çözülüyor."
+        },
+        {
+          "bas": 36.3,
+          "son": 45.7,
+          "metin": "Zaman üstel, yaklaşık iki üzeri n. Oysa n tane farklı alt problem var. İşte israf burada."
+        },
+        {
+          "bas": 46.8,
+          "son": 57.8,
+          "metin": "Dinamik programlamanın fikri: her alt problemi bir kez çöz, sonucunu bir tabloda sakla, tekrar lazım olunca tablodan al."
+        },
+        {
+          "bas": 58.2,
+          "son": 69.1,
+          "metin": "Bunun için problemde iki özellik aranır. Bunları yazın, sınavda kesin çıkar: en iyi alt yapı ve çakışan alt problemler."
+        },
+        {
+          "bas": 69.3,
+          "son": 80.6,
+          "metin": "En iyi alt yapı, yani optimal substructure: problemin en iyi çözümü, alt problemlerin en iyi çözümlerinden oluşur."
+        },
+        {
+          "bas": 80.9,
+          "son": 91.3,
+          "metin": "Çakışan alt problemler: aynı alt problemler tekrar tekrar karşımıza çıkıyor. Böl ve fethette alt problemler çakışmıyordu, fark bu."
+        },
+        {
+          "bas": 91.7,
+          "son": 101.6,
+          "metin": "İki uygulama yolu var. Yukarıdan aşağıya, not alma yani memoization: özyinelemeli yazıyorsunuz ama sonuçları saklıyorsunuz."
+        },
+        {
+          "bas": 101.9,
+          "son": 109.4,
+          "metin": "Aşağıdan yukarıya, tablolama: küçük alt problemlerden başlayıp tabloyu döngüyle dolduruyorsunuz. Fibonacci'de O(n)."
+        },
+        {
+          "bas": 110.3,
+          "son": 114.7,
+          "metin": "Şimdi klasik örneklere geçelim. İlki 0-1 sırt çantası problemi."
+        },
+        {
+          "bas": 115.3,
+          "son": 120.5,
+          "metin": "Bunun altını çizin, vize sorusu olarak sorarım."
+        },
+        {
+          "bas": 120.6,
+          "son": 130.2,
+          "metin": "Elimizde n tane eşya var. Her eşyanın bir ağırlığı ve bir değeri var. Çantanın kapasitesi W."
+        },
+        {
+          "bas": 131.3,
+          "son": 137.1,
+          "metin": "Her eşyayı ya alıyoruz ya almıyoruz, bölemiyoruz. Toplam değeri maksimize edeceğiz."
+        },
+        {
+          "bas": 138.1,
+          "son": 141.1,
+          "metin": "Neden açgözlü olmuyor?"
+        },
+        {
+          "bas": 142.2,
+          "son": 152.3,
+          "metin": "Birim ağırlık başına değeri en yüksek olanı seçmek bazı durumlarda yanlış sonuç verir. Ürün bölünemediği için."
+        },
+        {
+          "bas": 153.1,
+          "son": 164.3,
+          "metin": "Alt problemi tanımlıyoruz: K(i, w), ilk i eşya ile w kapasiteli çantayla elde edilebilecek en büyük değer."
+        },
+        {
+          "bas": 164.4,
+          "son": 173.6,
+          "metin": "Şimdi tekrarlama bağıntısı. İ'inci eşyanın ağırlığı w'den büyükse alamayız, K(i, w) eşittir K(i eksi bir, w)."
+        },
+        {
+          "bas": 174.7,
+          "son": 189.8,
+          "metin": "Sığıyorsa iki seçenek var: almamak, K(i eksi bir, w); almak, değer i artı K(i eksi bir, w eksi ağırlık i). İkisinin maksimumunu alıyoruz."
+        },
+        {
+          "bas": 190.3,
+          "son": 196.4,
+          "metin": "Tabloyu çiziyorum. Satırlar eşyalar sıfırdan n'e, sütunlar kapasite sıfırdan W'ye."
+        },
+        {
+          "bas": 196.6,
+          "son": 200.8,
+          "metin": "Sıfırıncı satır ve sütun sıfır."
+        },
+        {
+          "bas": 201.4,
+          "son": 205.3,
+          "metin": "Tabloyu satır satır dolduruyoruz."
+        },
+        {
+          "bas": 206.1,
+          "son": 214.5,
+          "metin": "Her hücre bir önceki satırdan hesaplanıyor. Cevap sağ alt köşede, K(n, W)."
+        },
+        {
+          "bas": 215.5,
+          "son": 219.2,
+          "metin": "Zaman karmaşıklığı O(n çarpı W), yani Theta(nW)."
+        },
+        {
+          "bas": 219.4,
+          "son": 229.3,
+          "metin": "Dikkat, bu polinom gibi görünüyor ama W girdinin değeri, uzunluğu değil. Bu yüzden sözde polinom zamanlı diyoruz."
+        },
+        {
+          "bas": 229.6,
+          "son": 243.9,
+          "metin": "Hangi eşyaların seçildiğini bulmak için tabloda geriye doğru izliyoruz. K(i, w) ile K(i eksi bir, w) aynıysa i'inci eşya alınmamış, farklıysa alınmış."
+        },
+        {
+          "bas": 244.9,
+          "son": 251.1,
+          "metin": "İkinci klasik problem: en uzun ortak alt dizi, longest common subsequence, LCS."
+        },
+        {
+          "bas": 252.1,
+          "son": 264.5,
+          "metin": "Alt dizi, elemanların sırasını koruyarak bazılarını silmekle elde edilir. Alt dizi bitişik olmak zorunda değil, bu alt string'den farkı."
+        },
+        {
+          "bas": 264.9,
+          "son": 273.0,
+          "metin": "Örnek: ABCBDAB ve BDCABA. Ortak alt dizilerden biri BCBA, uzunluk dört."
+        },
+        {
+          "bas": 273.8,
+          "son": 277.9,
+          "metin": "Hatta BDAB de var, aynı uzunlukta."
+        },
+        {
+          "bas": 278.9,
+          "son": 288.4,
+          "metin": "L(i, j) tanımlıyoruz: birinci dizinin ilk i harfi ile ikinci dizinin ilk j harfinin LCS uzunluğu."
+        },
+        {
+          "bas": 289.1,
+          "son": 301.3,
+          "metin": "Eğer i'inci ve j'inci harfler eşitse, L(i, j) eşittir L(i eksi bir, j eksi bir) artı bir. Eşleşmeyi alıp köşegenden geliyoruz."
+        },
+        {
+          "bas": 302.1,
+          "son": 315.8,
+          "metin": "Eşit değillerse, L(i, j) eşittir L(i eksi bir, j) ile L(i, j eksi bir)'in maksimumu. Bir harfi atıp diğer durumlara bakıyoruz."
+        },
+        {
+          "bas": 316.4,
+          "son": 330.7,
+          "metin": "Taban durum: L(sıfır, j) ve L(i, sıfır) sıfır, çünkü boş dizinin ortak alt dizisi boş. Bu da sınavda çıkar, tabloyu doldurun diye."
+        },
+        {
+          "bas": 331.4,
+          "son": 339.5,
+          "metin": "Zaman O(m çarpı n), m ve n iki dizinin uzunluğu. Tablo da m çarpı n."
+        },
+        {
+          "bas": 340.2,
+          "son": 348.7,
+          "metin": "Özetleyelim. Dinamik programlama, en iyi alt yapı ve çakışan alt problemler gerektirir."
+        },
+        {
+          "bas": 349.9,
+          "son": 356.4,
+          "metin": "Sırt çantası Theta nW, LCS Theta mn. Başarılar arkadaşlar, vizede görüşürüz."
+        }
+      ]
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 1.7,
+      "son": 11.2,
+      "metin": "Arkadaşlar günaydın. Bugün dinamik programlama. Biraz zor bir konu ama mantığını oturtursanız çok güzel.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 2,
+      "bas": 12.0,
+      "son": 17.8,
+      "metin": "Önce neden ihtiyaç var onu görelim. Fibonacci sayılarını özyinelemeli hesaplayalım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 3,
+      "bas": 18.9,
+      "son": 23.8,
+      "metin": "F(n) eşittir F(n eksi bir) artı F(n eksi iki).",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 4,
+      "bas": 24.7,
+      "son": 35.3,
+      "metin": "Bu doğrudan yazılırsa F(beş) için F(üç) iki kez hesaplanıyor, F(iki) üç kez. Aynı alt problem defalarca çözülüyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 5,
+      "bas": 36.3,
+      "son": 45.7,
+      "metin": "Zaman üstel, yaklaşık iki üzeri n. Oysa n tane farklı alt problem var. İşte israf burada.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 6,
+      "bas": 46.8,
+      "son": 57.8,
+      "metin": "Dinamik programlamanın fikri: her alt problemi bir kez çöz, sonucunu bir tabloda sakla, tekrar lazım olunca tablodan al.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 7,
+      "bas": 58.2,
+      "son": 69.1,
+      "metin": "Bunun için problemde iki özellik aranır. Bunları yazın, sınavda kesin çıkar: en iyi alt yapı ve çakışan alt problemler.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.95
+    },
+    {
+      "no": 8,
+      "bas": 69.3,
+      "son": 80.6,
+      "metin": "En iyi alt yapı, yani optimal substructure: problemin en iyi çözümü, alt problemlerin en iyi çözümlerinden oluşur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.5
+    },
+    {
+      "no": 9,
+      "bas": 80.9,
+      "son": 91.3,
+      "metin": "Çakışan alt problemler: aynı alt problemler tekrar tekrar karşımıza çıkıyor. Böl ve fethette alt problemler çakışmıyordu, fark bu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.5
+    },
+    {
+      "no": 10,
+      "bas": 91.7,
+      "son": 101.6,
+      "metin": "İki uygulama yolu var. Yukarıdan aşağıya, not alma yani memoization: özyinelemeli yazıyorsunuz ama sonuçları saklıyorsunuz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 11,
+      "bas": 101.9,
+      "son": 109.4,
+      "metin": "Aşağıdan yukarıya, tablolama: küçük alt problemlerden başlayıp tabloyu döngüyle dolduruyorsunuz. Fibonacci'de O(n).",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 12,
+      "bas": 110.3,
+      "son": 114.7,
+      "metin": "Şimdi klasik örneklere geçelim. İlki 0-1 sırt çantası problemi.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 13,
+      "bas": 115.3,
+      "son": 120.5,
+      "metin": "Bunun altını çizin, vize sorusu olarak sorarım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.95
+    },
+    {
+      "no": 14,
+      "bas": 120.6,
+      "son": 130.2,
+      "metin": "Elimizde n tane eşya var. Her eşyanın bir ağırlığı ve bir değeri var. Çantanın kapasitesi W.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 15,
+      "bas": 131.3,
+      "son": 137.1,
+      "metin": "Her eşyayı ya alıyoruz ya almıyoruz, bölemiyoruz. Toplam değeri maksimize edeceğiz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 16,
+      "bas": 138.1,
+      "son": 141.1,
+      "metin": "Neden açgözlü olmuyor?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 17,
+      "bas": 142.2,
+      "son": 152.3,
+      "metin": "Birim ağırlık başına değeri en yüksek olanı seçmek bazı durumlarda yanlış sonuç verir. Ürün bölünemediği için.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 18,
+      "bas": 153.1,
+      "son": 164.3,
+      "metin": "Alt problemi tanımlıyoruz: K(i, w), ilk i eşya ile w kapasiteli çantayla elde edilebilecek en büyük değer.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 19,
+      "bas": 164.4,
+      "son": 173.6,
+      "metin": "Şimdi tekrarlama bağıntısı. İ'inci eşyanın ağırlığı w'den büyükse alamayız, K(i, w) eşittir K(i eksi bir, w).",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 20,
+      "bas": 174.7,
+      "son": 189.8,
+      "metin": "Sığıyorsa iki seçenek var: almamak, K(i eksi bir, w); almak, değer i artı K(i eksi bir, w eksi ağırlık i). İkisinin maksimumunu alıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.5
+    },
+    {
+      "no": 21,
+      "bas": 190.3,
+      "son": 196.4,
+      "metin": "Tabloyu çiziyorum. Satırlar eşyalar sıfırdan n'e, sütunlar kapasite sıfırdan W'ye.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 22,
+      "bas": 196.6,
+      "son": 200.8,
+      "metin": "Sıfırıncı satır ve sütun sıfır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 23,
+      "bas": 201.4,
+      "son": 205.3,
+      "metin": "Tabloyu satır satır dolduruyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 24,
+      "bas": 206.1,
+      "son": 214.5,
+      "metin": "Her hücre bir önceki satırdan hesaplanıyor. Cevap sağ alt köşede, K(n, W).",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 25,
+      "bas": 215.5,
+      "son": 219.2,
+      "metin": "Zaman karmaşıklığı O(n çarpı W), yani Theta(nW).",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 26,
+      "bas": 219.4,
+      "son": 229.3,
+      "metin": "Dikkat, bu polinom gibi görünüyor ama W girdinin değeri, uzunluğu değil. Bu yüzden sözde polinom zamanlı diyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 27,
+      "bas": 229.6,
+      "son": 243.9,
+      "metin": "Hangi eşyaların seçildiğini bulmak için tabloda geriye doğru izliyoruz. K(i, w) ile K(i eksi bir, w) aynıysa i'inci eşya alınmamış, farklıysa alınmış.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 28,
+      "bas": 244.9,
+      "son": 251.1,
+      "metin": "İkinci klasik problem: en uzun ortak alt dizi, longest common subsequence, LCS.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 29,
+      "bas": 252.1,
+      "son": 264.5,
+      "metin": "Alt dizi, elemanların sırasını koruyarak bazılarını silmekle elde edilir. Alt dizi bitişik olmak zorunda değil, bu alt string'den farkı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 30,
+      "bas": 264.9,
+      "son": 273.0,
+      "metin": "Örnek: ABCBDAB ve BDCABA. Ortak alt dizilerden biri BCBA, uzunluk dört.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 31,
+      "bas": 273.8,
+      "son": 277.9,
+      "metin": "Hatta BDAB de var, aynı uzunlukta.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 32,
+      "bas": 278.9,
+      "son": 288.4,
+      "metin": "L(i, j) tanımlıyoruz: birinci dizinin ilk i harfi ile ikinci dizinin ilk j harfinin LCS uzunluğu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 33,
+      "bas": 289.1,
+      "son": 301.3,
+      "metin": "Eğer i'inci ve j'inci harfler eşitse, L(i, j) eşittir L(i eksi bir, j eksi bir) artı bir. Eşleşmeyi alıp köşegenden geliyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 34,
+      "bas": 302.1,
+      "son": 315.8,
+      "metin": "Eşit değillerse, L(i, j) eşittir L(i eksi bir, j) ile L(i, j eksi bir)'in maksimumu. Bir harfi atıp diğer durumlara bakıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 35,
+      "bas": 316.4,
+      "son": 330.7,
+      "metin": "Taban durum: L(sıfır, j) ve L(i, sıfır) sıfır, çünkü boş dizinin ortak alt dizisi boş. Bu da sınavda çıkar, tabloyu doldurun diye.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 36,
+      "bas": 331.4,
+      "son": 339.5,
+      "metin": "Zaman O(m çarpı n), m ve n iki dizinin uzunluğu. Tablo da m çarpı n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 37,
+      "bas": 340.2,
+      "son": 348.7,
+      "metin": "Özetleyelim. Dinamik programlama, en iyi alt yapı ve çakışan alt problemler gerektirir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 38,
+      "bas": 349.9,
+      "son": 356.4,
+      "metin": "Sırt çantası Theta nW, LCS Theta mn. Başarılar arkadaşlar, vizede görüşürüz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    }
+  ],
+  "ozet": "Bu derste dinamik programlamanın temel ilkeleri ve iki klasik problem incelenmiştir. Dinamik programlama uygulamak için gerekli iki temel özellik en iyi alt yapı ve çakışan alt problemlerdir. 0-1 Sırt Çantası problemi ve çözümü için oluşturulan tablonun sözde polinom zaman karmaşıklığı O(nW) ele alınmıştır. En Uzun Ortak Alt Dizi (LCS) probleminin tekrarlama bağıntıları ve tablo doldurma yöntemi açıklanarak O(mn) zaman karmaşıklığı ile ders tamamlanmıştır.",
+  "bolumler": [
+    {
+      "baslik": "Dinamik Programlamaya Giriş ve Temel İlkeler",
+      "ozet": "Dinamik programlamanın gerekliliği, özyinelemeli Fibonacci hesabı üzerinden açıklanmış; memoization ve tablolama yöntemleri ile en iyi alt yapı ve çakışan alt problemler özellikleri tanıtılmıştır.",
+      "bas_no": 1,
+      "son_no": 11
+    },
+    {
+      "baslik": "0-1 Sırt Çantası Problemi",
+      "ozet": "0-1 Sırt Çantası probleminin tanımı yapılmış, açgözlü yaklaşımın neden çalışmadığı açıklanmış, tekrarlama bağıntıları ve O(nW) sözde polinom zaman karmaşıklığı anlatılmıştır.",
+      "bas_no": 12,
+      "son_no": 27
+    },
+    {
+      "baslik": "En Uzun Ortak Alt Dizi (LCS) ve Özet",
+      "ozet": "LCS problemi, alt dizi ile alt string farkı, tekrarlama bağıntıları, taban durumlar ve O(mn) karmaşıklık özetlenerek ders sonlandırılmıştır.",
+      "bas_no": 28,
+      "son_no": 38
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "En iyi alt yapı (Optimal substructure)",
+      "tanim": "Problemin en iyi çözümünün, alt problemlerin en iyi çözümlerinden oluşması özelliğidir."
+    },
+    {
+      "terim": "Çakışan alt problemler (Overlapping subproblems)",
+      "tanim": "Aynı alt problemlerin hesaplama sürecinde tekrar tekrar karşımıza çıkması durumudur."
+    },
+    {
+      "terim": "Memoization (Not alma)",
+      "tanim": "Problemi yukarıdan aşağıya özyinelemeli çözerken elde edilen alt problem sonuçlarının saklanmasıdır."
+    },
+    {
+      "terim": "Tablolama (Tabulation)",
+      "tanim": "Aşağıdan yukarıya doğru küçük alt problemlerden başlayarak bir tabloyu döngüyle doldurma yöntemidir."
+    },
+    {
+      "terim": "Sözde polinom zaman (Pseudo-polynomial time)",
+      "tanim": "Zaman karmaşıklığında yer alan W değerinin girdinin uzunluğu değil, nicel değeri olmasından kaynaklanan durumdur."
+    },
+    {
+      "terim": "Alt dizi (Subsequence)",
+      "tanim": "Bir dizideki elemanların sırasını koruyarak bazılarını silmekle elde edilen ve elemanları bitişik olmak zorunda olmayan dizidir."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "Dinamik programlamanın fikri: her alt problemi bir kez çöz, sonucunu bir tabloda sakla, tekrar lazım olunca tablodan al.",
+      "neden": "'problemler' terimi derste 15 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.51,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.7
+      },
+      "segment_no": 6,
+      "zaman": "00:46"
+    },
+    {
+      "metin": "Bunun için problemde iki özellik aranır. Bunları yazın, sınavda kesin çıkar: en iyi alt yapı ve çakışan alt problemler.",
+      "neden": "Hoca 'sınavda çıkar' dedi; 'problemler' terimi derste 15 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.865,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.95
+      },
+      "segment_no": 7,
+      "zaman": "00:58"
+    },
+    {
+      "metin": "Bunun altını çizin, vize sorusu olarak sorarım.",
+      "neden": "Hoca 'sınavda çıkar', 'altını çizin' dedi; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.625,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 0.0,
+        "llm": 0.95
+      },
+      "segment_no": 13,
+      "zaman": "01:55"
+    },
+    {
+      "metin": "Dikkat, bu polinom gibi görünüyor ama W girdinin değeri, uzunluğu değil. Bu yüzden sözde polinom zamanlı diyoruz.",
+      "neden": "Hoca 'dikkat' dedi; 'uzunluğu' terimi derste 5 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.82,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 26,
+      "zaman": "03:39"
+    },
+    {
+      "metin": "Taban durum: L(sıfır, j) ve L(i, sıfır) sıfır, çünkü boş dizinin ortak alt dizisi boş. Bu da sınavda çıkar, tabloyu doldurun diye.",
+      "neden": "Hoca 'sınavda çıkar' dedi; 'sıfır' terimi derste 4 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.775,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 0.75,
+        "llm": 0.9
+      },
+      "segment_no": 35,
+      "zaman": "05:16"
+    },
+    {
+      "metin": "Sırt çantası Theta nW, LCS Theta mn. Başarılar arkadaşlar, vizede görüşürüz.",
+      "neden": "Hoca 'sınav' dedi; 'theta' terimi derste 3 kez geçti",
+      "skor": 0.46,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 0.5,
+        "llm": 0.1
+      },
+      "segment_no": 38,
+      "zaman": "05:49"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Dinamik programlama uygulanabilmesi için bir problemde aranması gereken iki temel özellik nedir?",
+      "cevap": "En iyi alt yapı (optimal substructure) ve çakışan alt problemler (overlapping subproblems).",
+      "tur": "klasik"
+    },
+    {
+      "soru": "0-1 Sırt Çantası probleminde birim ağırlık başına değeri en yüksek olan eşyayı seçen açgözlü yaklaşım neden her zaman doğru sonucu vermez?",
+      "cevap": "Ürünler bölünemediği (0-1 kuralı) için açgözlü seçim her zaman optimal sonucu vermez.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "0-1 Sırt Çantası probleminin O(nW) zaman karmaşıklığı neden doğrudan polinom zaman olarak adlandırılmaz?",
+      "cevap": "Çünkü W girdinin uzunluğu değil, girdinin nicel değeridir; bu nedenle sözde polinom zamanlı denir.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Böl ve fethet yöntemi ile dinamik programlama arasındaki en temel fark alt problemlerin çakışmasıdır.",
+      "cevap": "Doğru",
+      "tur": "dogru_yanlis"
+    },
+    {
+      "soru": "LCS probleminde i'inci ve j'inci harfler eşit olduğunda tekrarlama bağıntısı aşağıdakilerden hangisidir?",
+      "cevap": "L(i, j) = L(i - 1, j - 1) + 1",
+      "tur": "coktan_secmeli"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T12:21:05+03:00"
+}

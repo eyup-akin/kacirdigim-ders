@@ -1,0 +1,751 @@
+{
+  "ders_id": "veritabani",
+  "hafta": 2,
+  "baslik": "Veritabanı Normalizasyonu ve Anomaliler",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "Öğrenci 1",
+      "eklenme": "2026-11-28T12:29:43+03:00",
+      "sure_sn": 370.0,
+      "segmentler": [
+        {
+          "bas": 0.8,
+          "son": 11.7,
+          "metin": "Selam arkadaşlar, hadi başlayalım. Bugün normalizasyon, yani veritabanı tasarımında tekrarı ve tutarsızlığı nasıl önleriz onu göreceğiz."
+        },
+        {
+          "bas": 12.8,
+          "son": 23.3,
+          "metin": "Önce problemi görelim. Tahtaya tek bir büyük tablo çiziyorum: öğrenci numarası, öğrenci adı, ders kodu, ders adı, hoca adı."
+        },
+        {
+          "bas": 24.3,
+          "son": 38.9,
+          "metin": "Bu tabloda bir öğrenci beş ders alıyorsa, öğrencinin adı beş satırda tekrar ediyor. Ders adı da o dersi alan herkes için tekrar ediyor."
+        },
+        {
+          "bas": 39.7,
+          "son": 47.7,
+          "metin": "Bu tekrarın üç tane sorunu var, bunları yazın. Güncelleme anomalisi, ekleme anomalisi ve silme anomalisi."
+        },
+        {
+          "bas": 48.7,
+          "son": 57.0,
+          "metin": "Güncelleme anomalisi: hocanın adı değişirse bütün satırlarda değiştirmeniz lazım. Birini atlarsanız veri tutarsız olur."
+        },
+        {
+          "bas": 58.0,
+          "son": 69.1,
+          "metin": "Ekleme anomalisi: henüz hiç öğrencisi olmayan yeni bir ders eklemek istiyorsunuz ama öğrenci numarası boş olamayacağı için ekleyemiyorsunuz."
+        },
+        {
+          "bas": 70.0,
+          "son": 84.0,
+          "metin": "Silme anomalisi: bir dersi alan tek öğrenciyi silerseniz, o dersin bilgisi de uçup gidiyor. Bu üç anomali sınavda kesin çıkar, altını çizin."
+        },
+        {
+          "bas": 84.5,
+          "son": 94.2,
+          "metin": "Çözüm normalizasyon. Tabloyu mantıklı parçalara bölüyoruz ama bilgi kaybetmeden. Bunun için fonksiyonel bağımlılığı bilmemiz lazım."
+        },
+        {
+          "bas": 95.4,
+          "son": 109.2,
+          "metin": "A özniteliği B'yi belirliyorsa, yani A aynıysa B de her zaman aynıysa, A'dan B'ye fonksiyonel bağımlılık vardır diyoruz. Ok işaretiyle yazıyoruz."
+        },
+        {
+          "bas": 110.3,
+          "son": 116.2,
+          "metin": "Örneğin öğrenci numarası, öğrenci adını belirler. Numara aynıysa ad da aynıdır."
+        },
+        {
+          "bas": 117.0,
+          "son": 124.7,
+          "metin": "Ama ad numarayı belirlemez, çünkü iki kişi aynı ada sahip olabilir."
+        },
+        {
+          "bas": 125.1,
+          "son": 133.8,
+          "metin": "Şimdi birinci normal forma geliyoruz, 1NF. Kural basit: her hücre atomik olmalı, tekrar eden gruplar olmamalı."
+        },
+        {
+          "bas": 134.7,
+          "son": 147.7,
+          "metin": "Mesela bir öğrencinin telefon sütununda iki numara virgülle yazılıysa bu 1NF'yi bozar. Her numara ayrı satırda ya da ayrı tabloda olmalı."
+        },
+        {
+          "bas": 148.9,
+          "son": 158.7,
+          "metin": "İkinci normal form, 2NF. Önce tablo 1NF'de olmalı. Sonra, anahtar olmayan her öznitelik, anahtarın tamamına bağlı olmalı."
+        },
+        {
+          "bas": 158.9,
+          "son": 165.9,
+          "metin": "Dikkat edin, bu kısmî bağımlılık meselesi. Sadece bileşik anahtarlarda ortaya çıkar."
+        },
+        {
+          "bas": 166.9,
+          "son": 172.3,
+          "metin": "Anahtar tek öznitelikse 1NF olan tablo zaten 2NF'dedir."
+        },
+        {
+          "bas": 172.5,
+          "son": 180.1,
+          "metin": "Örnek: anahtarımız öğrenci numarası artı ders kodu. Ama öğrenci adı sadece numaraya bağlı."
+        },
+        {
+          "bas": 180.3,
+          "son": 186.9,
+          "metin": "Yani anahtarın bir parçasına bağlı. İşte bu kısmî bağımlılık, 2NF'yi bozar."
+        },
+        {
+          "bas": 187.9,
+          "son": 198.2,
+          "metin": "Çözüm: öğrenci tablosunu ayırıyoruz. Numara ve ad ayrı tabloda, kayıt tablosunda sadece numara ve ders kodu kalıyor."
+        },
+        {
+          "bas": 198.9,
+          "son": 207.5,
+          "metin": "Üçüncü normal form, 3NF. Tablo 2NF'de olmalı ve anahtar olmayan öznitelikler arasında geçişli bağımlılık olmamalı."
+        },
+        {
+          "bas": 208.2,
+          "son": 215.7,
+          "metin": "Geçişli bağımlılık nedir? Anahtar A'yı belirliyor, A da B'yi belirliyor."
+        },
+        {
+          "bas": 216.2,
+          "son": 224.4,
+          "metin": "Yani anahtar B'yi dolaylı belirliyor. Anahtar olmayan bir öznitelik başka bir anahtar olmayanı belirliyor."
+        },
+        {
+          "bas": 225.3,
+          "son": 232.5,
+          "metin": "Örnek: öğrenci numarası bölümü belirler, bölüm de bölüm başkanını belirler."
+        },
+        {
+          "bas": 232.7,
+          "son": 238.1,
+          "metin": "Bölüm başkanı numaraya geçişli bağlı. Bölüm tablosunu ayırmalıyız."
+        },
+        {
+          "bas": 238.9,
+          "son": 253.2,
+          "metin": "Şöyle hatırlayın, çok meşhur bir cümle: her öznitelik anahtara, bütün anahtara ve sadece anahtara bağlıdır. Anahtara, 1NF; bütün anahtara, 2NF; sadece anahtara, 3NF."
+        },
+        {
+          "bas": 253.9,
+          "son": 263.6,
+          "metin": "Bu cümleyi ezberleyin arkadaşlar. Vize sorusu olarak verilen bir tabloyu 3NF'ye kadar normalleştirin diye sorarım."
+        },
+        {
+          "bas": 264.6,
+          "son": 269.6,
+          "metin": "Şimdi Boyce-Codd normal formu, BCNF. 3NF'den biraz daha katı."
+        },
+        {
+          "bas": 269.9,
+          "son": 274.7,
+          "metin": "Kural: her fonksiyonel bağımlılıkta, soldaki taraf süper anahtar olmalı."
+        },
+        {
+          "bas": 275.4,
+          "son": 283.4,
+          "metin": "3NF'de, sağdaki öznitelik bir aday anahtarın parçasıysa bir istisna tanınır. BCNF bu istisnayı tanımaz."
+        },
+        {
+          "bas": 284.0,
+          "son": 288.5,
+          "metin": "Klasik örnek: öğrenci, ders ve hoca tablosu."
+        },
+        {
+          "bas": 289.1,
+          "son": 298.7,
+          "metin": "Her hoca tek bir ders veriyor, yani hoca dersi belirliyor. Ama hoca süper anahtar değil."
+        },
+        {
+          "bas": 299.4,
+          "son": 305.1,
+          "metin": "Anahtar öğrenci artı ders, ya da öğrenci artı hoca."
+        },
+        {
+          "bas": 306.1,
+          "son": 315.6,
+          "metin": "Hoca'dan derse bağımlılık var ve soldaki hoca süper anahtar değil. Bu tablo 3NF'dedir ama BCNF'de değildir."
+        },
+        {
+          "bas": 315.7,
+          "son": 329.6,
+          "metin": "Bunu çözmek için hoca-ders tablosu ve öğrenci-hoca tablosu olarak ikiye böleriz. Ama bazen bu bölme bağımlılığı korumayı bozabilir, onu da bilin."
+        },
+        {
+          "bas": 330.1,
+          "son": 343.3,
+          "metin": "Yani her BCNF tablosu 3NF'dir ama tersi doğru değil. Hiyerarşiyi tahtaya yazdım: BCNF, 3NF'nin içinde, o da 2NF'nin, o da 1NF'nin içinde."
+        },
+        {
+          "bas": 343.5,
+          "son": 355.3,
+          "metin": "Normalizasyonu her zaman en uca kadar götürmeyiz. Okuma performansı için bazen bilinçli olarak denormalize ederiz, çünkü çok join yavaş."
+        },
+        {
+          "bas": 356.3,
+          "son": 366.3,
+          "metin": "Özet: anomaliler problemdir, fonksiyonel bağımlılık araçtır, 1NF atomiklik, 2NF kısmî bağımlılık, 3NF geçişli bağımlılık, BCNF süper anahtar şartı."
+        },
+        {
+          "bas": 367.0,
+          "son": 370.0,
+          "metin": "Haftaya işlemler. Görüşürüz arkadaşlar."
+        }
+      ]
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 0.8,
+      "son": 11.7,
+      "metin": "Selam arkadaşlar, hadi başlayalım. Bugün normalizasyon, yani veritabanı tasarımında tekrarı ve tutarsızlığı nasıl önleriz onu göreceğiz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 2,
+      "bas": 12.8,
+      "son": 23.3,
+      "metin": "Önce problemi görelim. Tahtaya tek bir büyük tablo çiziyorum: öğrenci numarası, öğrenci adı, ders kodu, ders adı, hoca adı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 3,
+      "bas": 24.3,
+      "son": 38.9,
+      "metin": "Bu tabloda bir öğrenci beş ders alıyorsa, öğrencinin adı beş satırda tekrar ediyor. Ders adı da o dersi alan herkes için tekrar ediyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 4,
+      "bas": 39.7,
+      "son": 47.7,
+      "metin": "Bu tekrarın üç tane sorunu var, bunları yazın. Güncelleme anomalisi, ekleme anomalisi ve silme anomalisi.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 5,
+      "bas": 48.7,
+      "son": 57.0,
+      "metin": "Güncelleme anomalisi: hocanın adı değişirse bütün satırlarda değiştirmeniz lazım. Birini atlarsanız veri tutarsız olur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 6,
+      "bas": 58.0,
+      "son": 69.1,
+      "metin": "Ekleme anomalisi: henüz hiç öğrencisi olmayan yeni bir ders eklemek istiyorsunuz ama öğrenci numarası boş olamayacağı için ekleyemiyorsunuz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 7,
+      "bas": 70.0,
+      "son": 84.0,
+      "metin": "Silme anomalisi: bir dersi alan tek öğrenciyi silerseniz, o dersin bilgisi de uçup gidiyor. Bu üç anomali sınavda kesin çıkar, altını çizin.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 1.0
+    },
+    {
+      "no": 8,
+      "bas": 84.5,
+      "son": 94.2,
+      "metin": "Çözüm normalizasyon. Tabloyu mantıklı parçalara bölüyoruz ama bilgi kaybetmeden. Bunun için fonksiyonel bağımlılığı bilmemiz lazım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 9,
+      "bas": 95.4,
+      "son": 109.2,
+      "metin": "A özniteliği B'yi belirliyorsa, yani A aynıysa B de her zaman aynıysa, A'dan B'ye fonksiyonel bağımlılık vardır diyoruz. Ok işaretiyle yazıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 10,
+      "bas": 110.3,
+      "son": 116.2,
+      "metin": "Örneğin öğrenci numarası, öğrenci adını belirler. Numara aynıysa ad da aynıdır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 11,
+      "bas": 117.0,
+      "son": 124.7,
+      "metin": "Ama ad numarayı belirlemez, çünkü iki kişi aynı ada sahip olabilir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 12,
+      "bas": 125.1,
+      "son": 133.8,
+      "metin": "Şimdi birinci normal forma geliyoruz, 1NF. Kural basit: her hücre atomik olmalı, tekrar eden gruplar olmamalı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 13,
+      "bas": 134.7,
+      "son": 147.7,
+      "metin": "Mesela bir öğrencinin telefon sütununda iki numara virgülle yazılıysa bu 1NF'yi bozar. Her numara ayrı satırda ya da ayrı tabloda olmalı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 14,
+      "bas": 148.9,
+      "son": 158.7,
+      "metin": "İkinci normal form, 2NF. Önce tablo 1NF'de olmalı. Sonra, anahtar olmayan her öznitelik, anahtarın tamamına bağlı olmalı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 15,
+      "bas": 158.9,
+      "son": 165.9,
+      "metin": "Dikkat edin, bu kısmî bağımlılık meselesi. Sadece bileşik anahtarlarda ortaya çıkar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 16,
+      "bas": 166.9,
+      "son": 172.3,
+      "metin": "Anahtar tek öznitelikse 1NF olan tablo zaten 2NF'dedir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 17,
+      "bas": 172.5,
+      "son": 180.1,
+      "metin": "Örnek: anahtarımız öğrenci numarası artı ders kodu. Ama öğrenci adı sadece numaraya bağlı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 18,
+      "bas": 180.3,
+      "son": 186.9,
+      "metin": "Yani anahtarın bir parçasına bağlı. İşte bu kısmî bağımlılık, 2NF'yi bozar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 19,
+      "bas": 187.9,
+      "son": 198.2,
+      "metin": "Çözüm: öğrenci tablosunu ayırıyoruz. Numara ve ad ayrı tabloda, kayıt tablosunda sadece numara ve ders kodu kalıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 20,
+      "bas": 198.9,
+      "son": 207.5,
+      "metin": "Üçüncü normal form, 3NF. Tablo 2NF'de olmalı ve anahtar olmayan öznitelikler arasında geçişli bağımlılık olmamalı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 21,
+      "bas": 208.2,
+      "son": 215.7,
+      "metin": "Geçişli bağımlılık nedir? Anahtar A'yı belirliyor, A da B'yi belirliyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 22,
+      "bas": 216.2,
+      "son": 224.4,
+      "metin": "Yani anahtar B'yi dolaylı belirliyor. Anahtar olmayan bir öznitelik başka bir anahtar olmayanı belirliyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 23,
+      "bas": 225.3,
+      "son": 232.5,
+      "metin": "Örnek: öğrenci numarası bölümü belirler, bölüm de bölüm başkanını belirler.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 24,
+      "bas": 232.7,
+      "son": 238.1,
+      "metin": "Bölüm başkanı numaraya geçişli bağlı. Bölüm tablosunu ayırmalıyız.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 25,
+      "bas": 238.9,
+      "son": 253.2,
+      "metin": "Şöyle hatırlayın, çok meşhur bir cümle: her öznitelik anahtara, bütün anahtara ve sadece anahtara bağlıdır. Anahtara, 1NF; bütün anahtara, 2NF; sadece anahtara, 3NF.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 26,
+      "bas": 253.9,
+      "son": 263.6,
+      "metin": "Bu cümleyi ezberleyin arkadaşlar. Vize sorusu olarak verilen bir tabloyu 3NF'ye kadar normalleştirin diye sorarım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 1.0
+    },
+    {
+      "no": 27,
+      "bas": 264.6,
+      "son": 269.6,
+      "metin": "Şimdi Boyce-Codd normal formu, BCNF. 3NF'den biraz daha katı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 28,
+      "bas": 269.9,
+      "son": 274.7,
+      "metin": "Kural: her fonksiyonel bağımlılıkta, soldaki taraf süper anahtar olmalı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 29,
+      "bas": 275.4,
+      "son": 283.4,
+      "metin": "3NF'de, sağdaki öznitelik bir aday anahtarın parçasıysa bir istisna tanınır. BCNF bu istisnayı tanımaz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 30,
+      "bas": 284.0,
+      "son": 288.5,
+      "metin": "Klasik örnek: öğrenci, ders ve hoca tablosu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 31,
+      "bas": 289.1,
+      "son": 298.7,
+      "metin": "Her hoca tek bir ders veriyor, yani hoca dersi belirliyor. Ama hoca süper anahtar değil.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 32,
+      "bas": 299.4,
+      "son": 305.1,
+      "metin": "Anahtar öğrenci artı ders, ya da öğrenci artı hoca.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 33,
+      "bas": 306.1,
+      "son": 315.6,
+      "metin": "Hoca'dan derse bağımlılık var ve soldaki hoca süper anahtar değil. Bu tablo 3NF'dedir ama BCNF'de değildir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 34,
+      "bas": 315.7,
+      "son": 329.6,
+      "metin": "Bunu çözmek için hoca-ders tablosu ve öğrenci-hoca tablosu olarak ikiye böleriz. Ama bazen bu bölme bağımlılığı korumayı bozabilir, onu da bilin.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 35,
+      "bas": 330.1,
+      "son": 343.3,
+      "metin": "Yani her BCNF tablosu 3NF'dir ama tersi doğru değil. Hiyerarşiyi tahtaya yazdım: BCNF, 3NF'nin içinde, o da 2NF'nin, o da 1NF'nin içinde.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 36,
+      "bas": 343.5,
+      "son": 355.3,
+      "metin": "Normalizasyonu her zaman en uca kadar götürmeyiz. Okuma performansı için bazen bilinçli olarak denormalize ederiz, çünkü çok join yavaş.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 37,
+      "bas": 356.3,
+      "son": 366.3,
+      "metin": "Özet: anomaliler problemdir, fonksiyonel bağımlılık araçtır, 1NF atomiklik, 2NF kısmî bağımlılık, 3NF geçişli bağımlılık, BCNF süper anahtar şartı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 38,
+      "bas": 367.0,
+      "son": 370.0,
+      "metin": "Haftaya işlemler. Görüşürüz arkadaşlar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    }
+  ],
+  "ozet": "Ders, tek bir büyük tabloda veri tekrarının neden olduğu güncelleme, ekleme ve silme anomalileriyle başlar. Daha sonra fonksiyonel bağımlılık tanıtılarak 1NF, 2NF, 3NF ve BCNF normal formları sırasıyla açıklanır. Her form için kısıtlamalar, kısmi ve geçişli bağımlılık gibi kavramlar örneklerle işlenir. BCNF ile 3NF arasındaki fark ve okuma performansı için denormalizasyonun neden kullanıldığı son olarak anlatılır.",
+  "bolumler": [
+    {
+      "baslik": "Giriş ve Veri Tekrarı Anomalileri",
+      "ozet": "Dersin amacı ve tek tablo üzerinden öğrenci/ders/hoca örneğiyle güncelleme, ekleme ve silme anomalilerinin açıklanması.",
+      "bas_no": 1,
+      "son_no": 7
+    },
+    {
+      "baslik": "Fonksiyonel Bağımlılık",
+      "ozet": "A'dan B'ye fonksiyonel bağımlılığın tanımı, öğrenci numarası-adı örneği ve tek yönlü bağımlılık kavramı.",
+      "bas_no": 8,
+      "son_no": 11
+    },
+    {
+      "baslik": "Birinci Normal Form (1NF)",
+      "ozet": "Atomik hücre kuralı ve tekrar eden grupların olmaması; telefon numarası örneği.",
+      "bas_no": 12,
+      "son_no": 13
+    },
+    {
+      "baslik": "İkinci Normal Form (2NF)",
+      "ozet": "1NF'de olma şartı, anahtar olmayan özniteliklerin anahtarın tamamına bağlı olması ve kısmi bağımlılık üzerinden çözüm örneği.",
+      "bas_no": 14,
+      "son_no": 19
+    },
+    {
+      "baslik": "Üçüncü Normal Form (3NF)",
+      "ozet": "2NF'de olma şartı, geçişli bağımlılığın tanımı ve bölüm-bölüm başkanı örneğiyle tablo ayrılması.",
+      "bas_no": 20,
+      "son_no": 26
+    },
+    {
+      "baslik": "Boyce-Codd Normal Form (BCNF)",
+      "ozet": "3NF'den daha kuralı, süper anahtar şartı, öğrenci-ders-hoca örneği ve BCNF-3NF hiyerarşisi.",
+      "bas_no": 27,
+      "son_no": 35
+    },
+    {
+      "baslik": "Denormalizasyon ve Ders Özeti",
+      "ozet": "Okuma performansı için bilinçli denormalizasyon, normalizasyon özeti ve haftaya işlemler konusuna geçiş.",
+      "bas_no": 36,
+      "son_no": 38
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "normalizasyon",
+      "tanim": "Tabloyu bilgi kaybetmeden mantıklı parçalara bölme işlemi."
+    },
+    {
+      "terim": "güncelleme anomalisi",
+      "tanim": "Bir değerin değiştiği durumda tüm ilgili satırların güncellenmesi gerekiyor ve bazıları atlanınca veri tutarsızlığı olur."
+    },
+    {
+      "terim": "ekleme anomalisi",
+      "tanim": "İlgili başka bir varlık yokken yeni bir kaydın eklenememesi (örneğin öğrencisiz ders)."
+    },
+    {
+      "terim": "silme anomalisi",
+      "tanim": "Bir kaydın silinmesiyle ilgili başka bir varlığın bilgilerinin de kaybolması (örneğin tek öğrencili ders)."
+    },
+    {
+      "terim": "fonksiyonel bağımlılık",
+      "tanim": "A aynı olduğunda B'nin de her zaman aynı olması durumunda A'dan B'ye bağımlılık."
+    },
+    {
+      "terim": "birinci normal form (1NF)",
+      "tanim": "Her hücrenin atomik olması ve tekrar eden grupların olmaması."
+    },
+    {
+      "terim": "ikinci normal form (2NF)",
+      "tanim": "1NF'de olmak ve anahtar olmayan özniteliklerin anahtarın tamamına bağlı olması."
+    },
+    {
+      "terim": "kısmi bağımlılık",
+      "tanim": "Anahtar olmayan bir özniteliğin sadece bileşik anahtarın bir parçasına bağlı olması."
+    },
+    {
+      "terim": "üçüncü normal form (3NF)",
+      "tanim": "2NF'de olmak ve anahtar olmayan öznitelikler arasında geçişli bağımlılık olmaması."
+    },
+    {
+      "terim": "geçişli bağımlılık",
+      "tanim": "Anahtar A'yı belirliyor ve A da B'yi belirliyor, dolayısıyla anahtar B'yi dolaylı belirlemesi."
+    },
+    {
+      "terim": "Boyce-Codd normal form (BCNF)",
+      "tanim": "Her fonksiyonel bağımlılığın soldaki tarafının süper anahtar olması."
+    },
+    {
+      "terim": "süper anahtar",
+      "tanim": "Bir tablodaki satırları benzersiz olarak belirleyebilen öznitelik kümesi."
+    },
+    {
+      "terim": "denormalizasyon",
+      "tanim": "Okuma performansı için join sayısını azaltmak amacıyla bilinçli olarak veri tekrarına izin verme."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "Bu tekrarın üç tane sorunu var, bunları yazın. Güncelleme anomalisi, ekleme anomalisi ve silme anomalisi.",
+      "neden": "'anomalisi' terimi derste 8 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 4,
+      "zaman": "00:39"
+    },
+    {
+      "metin": "Silme anomalisi: bir dersi alan tek öğrenciyi silerseniz, o dersin bilgisi de uçup gidiyor. Bu üç anomali sınavda kesin çıkar, altını çizin.",
+      "neden": "Hoca 'sınavda çıkar', 'altını çizin' dedi; 'öğrenci' terimi derste 18 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.94,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 1.0,
+        "llm": 1.0
+      },
+      "segment_no": 7,
+      "zaman": "01:10"
+    },
+    {
+      "metin": "Dikkat edin, bu kısmî bağımlılık meselesi. Sadece bileşik anahtarlarda ortaya çıkar.",
+      "neden": "Hoca 'dikkat', 'sınavda çıkar' dedi; 'anahtar' terimi derste 23 kez geçti",
+      "skor": 0.64,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 1.0,
+        "llm": 0.0
+      },
+      "segment_no": 15,
+      "zaman": "02:38"
+    },
+    {
+      "metin": "Şöyle hatırlayın, çok meşhur bir cümle: her öznitelik anahtara, bütün anahtara ve sadece anahtara bağlıdır. Anahtara, 1NF; bütün anahtara, 2NF; sadece anahtara, 3NF.",
+      "neden": "'anahtar' terimi derste 23 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.57,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 25,
+      "zaman": "03:58"
+    },
+    {
+      "metin": "Bu cümleyi ezberleyin arkadaşlar. Vize sorusu olarak verilen bir tabloyu 3NF'ye kadar normalleştirin diye sorarım.",
+      "neden": "Hoca 'sınavda çıkar' dedi; 'normal' terimi derste 8 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.88,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 1.0
+      },
+      "segment_no": 26,
+      "zaman": "04:13"
+    },
+    {
+      "metin": "Yani her BCNF tablosu 3NF'dir ama tersi doğru değil. Hiyerarşiyi tahtaya yazdım: BCNF, 3NF'nin içinde, o da 2NF'nin, o da 1NF'nin içinde.",
+      "neden": "'tablosu' terimi derste 7 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 35,
+      "zaman": "05:30"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Tek bir büyük tabloda veri tekrarının neden olduğu üç anomali nelerdir?",
+      "cevap": "Güncelleme anomalisi, ekleme anomalisi ve silme anomalisi.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "2NF'de kısmi bağımlılık sadece bileşik anahtarlarda ortaya çıkar. Bu ifade doğru mu?",
+      "cevap": "Doğru.",
+      "tur": "dogru_yanlis"
+    },
+    {
+      "soru": "3NF'de anahtar olmayan öznitelikler arasında hangi tür bağımlılık olmamalıdır?",
+      "cevap": "Geçişli bağımlılık.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "BCNF'de her fonksiyonel bağımlılığın soldaki tarafı ne olmalıdır? A) Aday anahtar B) Süper anahtar C) Anahtar olmayan öznitelik D) Yabancı anahtar",
+      "cevap": "B) Süper anahtar.",
+      "tur": "coktan_secmeli"
+    },
+    {
+      "soru": "Her BCNF tablosu 3NF'dir ama her 3NF tablosu BCNF'de değildir. Bu ifade doğru mu?",
+      "cevap": "Doğru.",
+      "tur": "dogru_yanlis"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T12:57:36+03:00"
+}

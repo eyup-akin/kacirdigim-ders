@@ -13,6 +13,7 @@ KOK = Path(__file__).resolve().parent.parent
 DATA = KOK / "data"
 DERSLER_JSON = DATA / "dersler.json"
 DERSLER_DIR = DATA / "dersler"
+MEDYA_DIR = DATA / "medya"
 TR = timezone(timedelta(hours=3))
 _kilit = threading.RLock()
 
@@ -111,3 +112,47 @@ def kayit_ekle(ders_id: str, hafta: int, kaynak: str, segmentler: list[dict]) ->
         })
         hafta_yaz(h)
         return h
+
+
+def medya_klasoru(ders_id: str, hafta: int) -> Path:
+    if not _gecerli_id(ders_id):
+        raise ValueError("Geçersiz ders kimliği")
+    return MEDYA_DIR / ders_id / f"hafta-{int(hafta):02d}"
+
+
+def tahta_ekle(ders_id: str, hafta: int, kaynak: str, uret) -> dict:
+    """Kilit altında yeni tahta id'si ayırır; uret(tid) -> öğe sözlüğü (dosya, baslik, ...) döner.
+
+    Hafta yoksa boş hafta oluşturulur. Güncel hafta sözlüğünü döndürür.
+    """
+    with _kilit:
+        h = hafta_oku(ders_id, hafta) or bos_hafta(ders_id, hafta)
+        h.setdefault("tahta", [])
+        mevcut = {t.get("id") for t in h["tahta"]}
+        i = len(h["tahta"]) + 1
+        while f"t{i}" in mevcut:
+            i += 1
+        tid = f"t{i}"
+    oge = uret(tid)  # uzun Gemini çağrısı kilit dışında (tek işçi olduğu için id çakışmaz)
+    with _kilit:
+        h = hafta_oku(ders_id, hafta) or bos_hafta(ders_id, hafta)
+        h.setdefault("tahta", [])
+        h["tahta"].append({"id": tid, "kaynak": kaynak or "Öğrenci", "eklenme": simdi(), **oge})
+        hafta_yaz(h)
+        return h
+
+
+def hafta_sil(ders_id: str, hafta: int) -> dict:
+    """Hafta dosyasını ve medya klasörünü siler."""
+    import shutil
+
+    with _kilit:
+        yol = _hafta_yolu(ders_id, hafta)
+        dosya = yol.exists()
+        if dosya:
+            yol.unlink()
+        medya = medya_klasoru(ders_id, hafta)
+        medya_var = medya.is_dir()
+        if medya_var:
+            shutil.rmtree(medya)
+        return {"hafta_dosyasi": dosya, "medya": medya_var}

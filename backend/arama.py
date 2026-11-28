@@ -1,6 +1,7 @@
 """Embedding tabanlı indeksleme ve anlamsal arama (Gemini)."""
 import json
 import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +61,8 @@ def _embed(metinler: list[str], task: str, modeller: list[str]) -> tuple[np.ndar
             return m / np.where(n == 0, 1, n), model
         except Exception as e:
             son = e
+    if son is not None and ("429" in str(son) or "RESOURCE_EXHAUSTED" in str(son)):
+        raise RuntimeError("Gemini embedding kotası doldu (429); arama indeksi güncellenemedi") from son
     raise son
 
 
@@ -162,22 +165,26 @@ def _ozetle(q: str, en_iyi: list[dict]) -> str:
         "dayanarak Türkçe, 3-5 cümlelik kısa bir konu özeti yaz. Her bilginin sonuna hangi "
         "haftada işlendiğini '(3. hafta)' biçiminde ekle. Parçalarda olmayan bilgiyi UYDURMA; "
         "parçalar soruyu yanıtlamıyorsa bunu açıkça söyle.\n\nPARÇALAR:\n" + kaynak)
-    modeller = []
-    yedek = (os.getenv("GEMINI_YEDEK_MODELLER") or "").split(",")
-    for m in [os.getenv("GEMINI_MODEL")] + [x.strip() for x in yedek]:
-        if m and m not in modeller:
-            modeller.append(m)
-    son_hata = None
-    for m in modeller:  # ilk hatada sıradaki modele geç
+    try:
         try:
-            r = _istemci().models.generate_content(model=m, contents=prompt)
-            t = (r.text or "").strip()
-            if t:
-                return t
-        except Exception as e:
-            son_hata = e
-    print("özet hatası:", str(son_hata)[:200])
-    return "Özet üretilemedi."
+            from . import llm
+        except ImportError:
+            import llm  # doğrudan çalıştırma (python arama.py)
+        t, model = llm.uret("Kısa, kaynaklı Türkçe ders özeti yazan bir asistansın.", prompt)
+        return str(t).strip() or "Özet üretilemedi."
+    except Exception as e:
+        print("özet hatası:", str(e)[:200])
+        return "Özet üretilemedi."
+
+
+def _kelime_skor(q: str, parcalar: list[dict]) -> np.ndarray:
+    """Embedding kullanılamazsa yedek: sorgu köklerinin (ilk 5 harf) parçada geçme oranı."""
+    def kokler(m):
+        return {w[:5] for w in re.findall(r"(?u)\b\w{3,}\b", m.replace("I", "ı").replace("İ", "i").lower())}
+    qk = kokler(q)
+    if not qk:
+        return np.zeros(len(parcalar), dtype=np.float32)
+    return np.array([len(qk & kokler(p["metin"])) / len(qk) for p in parcalar], dtype=np.float32)
 
 
 def ara(q: str, ders_id: str | None = None) -> dict:
@@ -189,14 +196,22 @@ def ara(q: str, ders_id: str | None = None) -> dict:
     if not parcalar or not (q or "").strip():
         return bos
 
-    qv = _embed([q], "RETRIEVAL_QUERY", [idx.get("model") or _embed_model()])[0][0]
-    M = np.array([p["vektor"] for p in parcalar], dtype=np.float32)
-    M = M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
-    skor = M @ qv
+    esik = ESIK
+    try:
+        qv = _embed([q], "RETRIEVAL_QUERY", [idx.get("model") or _embed_model()])[0][0]
+        M = np.array([p["vektor"] for p in parcalar], dtype=np.float32)
+        M = M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
+        skor = M @ qv
+        yontem = "embedding"
+    except Exception as e:  # ör. 429 kota: kelime eşleşmesine düş, 500 verme
+        print("embedding hatası, kelime aramasına geçildi:", str(e)[:200])
+        skor = _kelime_skor(q, parcalar)
+        esik = 0.5
+        yontem = "kelime"
     sira = np.argsort(-skor)
 
-    if float(skor[sira[0]]) < ESIK:
-        return bos
+    if float(skor[sira[0]]) < esik:
+        return {**bos, "yontem": yontem}
 
     # ders tahmini
     adlar = _ders_adlari()
@@ -233,8 +248,46 @@ def ara(q: str, ders_id: str | None = None) -> dict:
             break
 
     # özet için en iyi parçalar (tekilleştirmesiz, en fazla 6)
-    ozet_parcalar = [parcalar[k] for k in sira[:6] if skor[k] >= ESIK - 0.05]
-    return {"tahmin_ders": tahmin, "ozet": _ozetle(q, ozet_parcalar), "haftalar": haftalar}
+    ozet_parcalar = [parcalar[k] for k in sira[:6] if skor[k] >= esik - 0.05]
+    try:
+        ozet = _ozetle(q, ozet_parcalar)
+    except Exception:
+        ozet = "Özet üretilemedi."
+    return {"tahmin_ders": tahmin, "ozet": ozet, "haftalar": haftalar, "yontem": yontem}
+
+
+def tahta_indeksle(ders_id: str, hafta: int, baslik: str, tahta: list[dict]) -> None:
+    """Haftanın tahta öğelerini indekse ekler (yalnız "tahta_id"li parçaları yeniler; metin parçalarına dokunmaz)."""
+    hafta = int(hafta)
+    d = _oku_indeks()
+    d["parcalar"] = [p for p in d["parcalar"]
+                     if not (p["ders_id"] == ders_id and p["hafta"] == hafta and p.get("tahta_id"))]
+    ogeler = [t for t in tahta or [] if (t.get("metin") or t.get("aciklama") or "").strip()]
+    if ogeler:
+        onek = f"Ders: {_ders_adi(ders_id)}. Hafta {hafta}: {baslik}. Tahta: "
+        metinler = [" ".join(x for x in (t.get("baslik"), t.get("metin"), t.get("aciklama")) if x) for t in ogeler]
+        mevcut = d["parcalar"][0:1] and d.get("model")
+        vek, kullanilan = _embed([onek + m for m in metinler], "RETRIEVAL_DOCUMENT",
+                                 [mevcut] if mevcut else _embed_zincir(None))
+        d["model"] = kullanilan
+        for t, m, v in zip(ogeler, metinler, vek):
+            no = t.get("ilgili_segment_no") or 1
+            d["parcalar"].append({
+                "ders_id": ders_id, "hafta": hafta, "segment_bas": no, "segment_son": no,
+                "metin": m, "tahta_id": t.get("id"), "vektor": [round(float(x), 6) for x in v]})
+    d.setdefault("model", _embed_model())
+    _yaz_indeks(d)
+
+
+def hafta_sil(ders_id: str, hafta: int) -> int:
+    """Haftanın tüm indeks parçalarını (metin + tahta) siler; silinen parça sayısını döndürür."""
+    hafta = int(hafta)
+    d = _oku_indeks()
+    once = len(d["parcalar"])
+    d["parcalar"] = [p for p in d["parcalar"] if not (p["ders_id"] == ders_id and p["hafta"] == hafta)]
+    if len(d["parcalar"]) != once:
+        _yaz_indeks(d)
+    return once - len(d["parcalar"])
 
 
 if __name__ == "__main__":

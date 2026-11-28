@@ -1,0 +1,692 @@
+{
+  "ders_id": "algoritmalar",
+  "hafta": 2,
+  "baslik": "Böl ve Fethet Algoritmaları ve Master Teoremi",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "Öğrenci 1",
+      "eklenme": "2026-11-28T12:19:18+03:00",
+      "sure_sn": 393.6,
+      "segmentler": [
+        {
+          "bas": 1.1,
+          "son": 11.9,
+          "metin": "Merhaba arkadaşlar, geçen hafta analiz yapmayı öğrendik. Bugün bir algoritma tasarım yöntemine bakıyoruz: böl ve fethet."
+        },
+        {
+          "bas": 12.8,
+          "son": 20.5,
+          "metin": "Fikir üç adım. Birincisi böl: problemi daha küçük, aynı türden alt problemlere ayır."
+        },
+        {
+          "bas": 21.6,
+          "son": 26.1,
+          "metin": "İkincisi fethet: alt problemleri özyinelemeli çöz."
+        },
+        {
+          "bas": 26.4,
+          "son": 36.4,
+          "metin": "Üçüncüsü birleştir: alt problemlerin çözümlerini birleştirip asıl problemin çözümünü oluştur. Bu üç adımı yazın, bu sınavda kesin çıkar."
+        },
+        {
+          "bas": 37.4,
+          "son": 45.6,
+          "metin": "Alt problem yeterince küçükse, yani taban duruma ulaştıysak, özyinelemeyi durdurup doğrudan çözüyoruz."
+        },
+        {
+          "bas": 46.4,
+          "son": 53.5,
+          "metin": "En güzel örnek birleştirmeli sıralama, yani merge sort. Önce diziyi ortadan ikiye bölüyoruz."
+        },
+        {
+          "bas": 54.1,
+          "son": 60.6,
+          "metin": "Sol yarıyı sıralıyoruz, sağ yarıyı sıralıyoruz, sonra iki sıralı yarıyı birleştiriyoruz."
+        },
+        {
+          "bas": 61.7,
+          "son": 69.5,
+          "metin": "Tek elemanlı bir dizi zaten sıralıdır. Taban durum bu. Özyineleme oraya kadar iniyor."
+        },
+        {
+          "bas": 69.7,
+          "son": 73.8,
+          "metin": "Asıl iş birleştirmede. İki sıralı dizi var."
+        },
+        {
+          "bas": 74.2,
+          "son": 81.9,
+          "metin": "Her birinin başına bir gösterici koyuyoruz, hangisi küçükse onu sonuç dizisine alıyoruz."
+        },
+        {
+          "bas": 82.6,
+          "son": 93.4,
+          "metin": "Sonra o gösterici bir ilerliyor ve devam ediyoruz. Bir dizi bitince diğerinin kalanını olduğu gibi ekliyoruz."
+        },
+        {
+          "bas": 94.6,
+          "son": 105.6,
+          "metin": "Birleştirme n elemanlı iki yarı için doğrusal zamanda, yani O(n) yapılır. Çünkü her eleman sadece bir kez ele alınıyor."
+        },
+        {
+          "bas": 105.9,
+          "son": 115.2,
+          "metin": "Şimdi merge sort'un zaman denklemini yazalım. T(n) eşittir iki T(n bölü iki) artı n."
+        },
+        {
+          "bas": 116.1,
+          "son": 120.9,
+          "metin": "İki yarı için iki özyinelemeli çağrı, birleştirme için n."
+        },
+        {
+          "bas": 121.8,
+          "son": 133.5,
+          "metin": "Bu tür denklemlere özyinelemeli bağıntı, recurrence diyoruz. Bunları çözmenin birkaç yolu var: ağaç yöntemi, yerine koyma ve master teoremi."
+        },
+        {
+          "bas": 134.6,
+          "son": 146.5,
+          "metin": "Önce ağaç yöntemine bakalım. Kök düzeyde n iş var. İkinci düzeyde iki tane n bölü iki, toplamı yine n."
+        },
+        {
+          "bas": 147.1,
+          "son": 156.4,
+          "metin": "Üçüncü düzeyde dört tane n bölü dört, toplam yine n. Her düzeyde toplam iş n."
+        },
+        {
+          "bas": 157.5,
+          "son": 173.1,
+          "metin": "Kaç düzey var? Her adımda boyut yarılanıyor, bire inene kadar log n düzey. Toplam iş n çarpı log n. Yani merge sort Theta(n log n)."
+        },
+        {
+          "bas": 173.4,
+          "son": 185.6,
+          "metin": "Merge sort'un güzelliği en kötü durumda da n log n olması. Ama dezavantajı birleştirme için ek bellek gerektirmesi, O(n) ek yer."
+        },
+        {
+          "bas": 186.5,
+          "son": 194.0,
+          "metin": "Şimdi master teoremi. Bunun altını çizin arkadaşlar, vize sorusu olarak sorarım. Her sene çıkıyor."
+        },
+        {
+          "bas": 194.6,
+          "son": 210.3,
+          "metin": "Genel biçim: T(n) eşittir a çarpı T(n bölü b) artı f(n). Burada a alt problem sayısı, b boyutun küçülme oranı, f(n) bölme ve birleştirme maliyeti."
+        },
+        {
+          "bas": 211.2,
+          "son": 221.7,
+          "metin": "Teoremi anlatmak için n üzeri log b tabanında a değerini hesaplıyoruz. Buna kritik üs diyelim. Bunu f(n) ile karşılaştırıyoruz."
+        },
+        {
+          "bas": 222.8,
+          "son": 237.5,
+          "metin": "Birinci durum: f(n), n üzeri log b a'dan polinom olarak daha yavaş büyüyorsa, çözüm Theta n üzeri log b a. Yaprakların işi baskın."
+        },
+        {
+          "bas": 237.8,
+          "son": 252.4,
+          "metin": "İkinci durum: f(n) ile n üzeri log b a aynı mertebedeyse, çözüm Theta n üzeri log b a çarpı log n. Her düzey eşit katkı yapıyor."
+        },
+        {
+          "bas": 253.1,
+          "son": 263.4,
+          "metin": "Üçüncü durum: f(n) polinom olarak daha hızlı büyüyorsa ve düzenlilik koşulunu sağlıyorsa, çözüm Theta f(n). Kökün işi baskın."
+        },
+        {
+          "bas": 263.7,
+          "son": 274.7,
+          "metin": "Örnek bir: T(n) eşittir dört T(n bölü iki) artı n. a dört, b iki, log iki tabanında dört eşittir iki."
+        },
+        {
+          "bas": 275.4,
+          "son": 282.2,
+          "metin": "n kare, n'den çok büyük. Birinci durum, Theta n kare."
+        },
+        {
+          "bas": 282.4,
+          "son": 292.0,
+          "metin": "Örnek iki: merge sort. a iki, b iki, log iki tabanında iki eşittir bir."
+        },
+        {
+          "bas": 292.3,
+          "son": 301.2,
+          "metin": "n üzeri bir, f(n) eşittir n ile aynı. İkinci durum, Theta n log n. Doğru çıktı."
+        },
+        {
+          "bas": 301.4,
+          "son": 313.0,
+          "metin": "Örnek üç: T(n) eşittir T(n bölü iki) artı n. a bir, b iki, n üzeri sıfır yani bir."
+        },
+        {
+          "bas": 313.2,
+          "son": 319.2,
+          "metin": "f(n) eşittir n daha büyük. Üçüncü durum, Theta n."
+        },
+        {
+          "bas": 320.0,
+          "son": 332.5,
+          "metin": "Dikkat, master teoremi her denkleme uymaz. Mesela alt problemler eşit boyutta değilse ya da f(n) bu durumların arasında kalıyorsa kullanamazsınız."
+        },
+        {
+          "bas": 332.8,
+          "son": 346.5,
+          "metin": "İkili arama da böl ve fethet. T(n) eşittir T(n bölü iki) artı bir. a bir, b iki, f(n) sabit. İkinci durum, Theta log n."
+        },
+        {
+          "bas": 346.8,
+          "son": 351.9,
+          "metin": "Bir başka örnek, hızlı sıralama, quick sort."
+        },
+        {
+          "bas": 352.9,
+          "son": 362.2,
+          "metin": "Pivot seçip diziyi pivottan küçükler ve büyükler olarak bölüyor. Burada zor kısım bölme, birleştirme bedava."
+        },
+        {
+          "bas": 362.6,
+          "son": 378.6,
+          "metin": "Quick sort'ta ortalama n log n ama en kötü durumda, pivot hep en küçük ya da en büyük gelirse, n kare. Merge sort ile farkı bu."
+        },
+        {
+          "bas": 379.4,
+          "son": 384.0,
+          "metin": "Özet: böl, fethet, birleştir. Merge sort n log n."
+        },
+        {
+          "bas": 385.0,
+          "son": 393.6,
+          "metin": "Bağıntıları master teoremiyle çözüyoruz, üç durumu bilin. Haftaya dinamik programlama, görüşürüz arkadaşlar."
+        }
+      ]
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 1.1,
+      "son": 11.9,
+      "metin": "Merhaba arkadaşlar, geçen hafta analiz yapmayı öğrendik. Bugün bir algoritma tasarım yöntemine bakıyoruz: böl ve fethet.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 2,
+      "bas": 12.8,
+      "son": 20.5,
+      "metin": "Fikir üç adım. Birincisi böl: problemi daha küçük, aynı türden alt problemlere ayır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 3,
+      "bas": 21.6,
+      "son": 26.1,
+      "metin": "İkincisi fethet: alt problemleri özyinelemeli çöz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 4,
+      "bas": 26.4,
+      "son": 36.4,
+      "metin": "Üçüncüsü birleştir: alt problemlerin çözümlerini birleştirip asıl problemin çözümünü oluştur. Bu üç adımı yazın, bu sınavda kesin çıkar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 5,
+      "bas": 37.4,
+      "son": 45.6,
+      "metin": "Alt problem yeterince küçükse, yani taban duruma ulaştıysak, özyinelemeyi durdurup doğrudan çözüyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 6,
+      "bas": 46.4,
+      "son": 53.5,
+      "metin": "En güzel örnek birleştirmeli sıralama, yani merge sort. Önce diziyi ortadan ikiye bölüyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 7,
+      "bas": 54.1,
+      "son": 60.6,
+      "metin": "Sol yarıyı sıralıyoruz, sağ yarıyı sıralıyoruz, sonra iki sıralı yarıyı birleştiriyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 8,
+      "bas": 61.7,
+      "son": 69.5,
+      "metin": "Tek elemanlı bir dizi zaten sıralıdır. Taban durum bu. Özyineleme oraya kadar iniyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 9,
+      "bas": 69.7,
+      "son": 73.8,
+      "metin": "Asıl iş birleştirmede. İki sıralı dizi var.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 10,
+      "bas": 74.2,
+      "son": 81.9,
+      "metin": "Her birinin başına bir gösterici koyuyoruz, hangisi küçükse onu sonuç dizisine alıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 11,
+      "bas": 82.6,
+      "son": 93.4,
+      "metin": "Sonra o gösterici bir ilerliyor ve devam ediyoruz. Bir dizi bitince diğerinin kalanını olduğu gibi ekliyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 12,
+      "bas": 94.6,
+      "son": 105.6,
+      "metin": "Birleştirme n elemanlı iki yarı için doğrusal zamanda, yani O(n) yapılır. Çünkü her eleman sadece bir kez ele alınıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 13,
+      "bas": 105.9,
+      "son": 115.2,
+      "metin": "Şimdi merge sort'un zaman denklemini yazalım. T(n) eşittir iki T(n bölü iki) artı n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 14,
+      "bas": 116.1,
+      "son": 120.9,
+      "metin": "İki yarı için iki özyinelemeli çağrı, birleştirme için n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 15,
+      "bas": 121.8,
+      "son": 133.5,
+      "metin": "Bu tür denklemlere özyinelemeli bağıntı, recurrence diyoruz. Bunları çözmenin birkaç yolu var: ağaç yöntemi, yerine koyma ve master teoremi.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 16,
+      "bas": 134.6,
+      "son": 146.5,
+      "metin": "Önce ağaç yöntemine bakalım. Kök düzeyde n iş var. İkinci düzeyde iki tane n bölü iki, toplamı yine n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 17,
+      "bas": 147.1,
+      "son": 156.4,
+      "metin": "Üçüncü düzeyde dört tane n bölü dört, toplam yine n. Her düzeyde toplam iş n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 18,
+      "bas": 157.5,
+      "son": 173.1,
+      "metin": "Kaç düzey var? Her adımda boyut yarılanıyor, bire inene kadar log n düzey. Toplam iş n çarpı log n. Yani merge sort Theta(n log n).",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 19,
+      "bas": 173.4,
+      "son": 185.6,
+      "metin": "Merge sort'un güzelliği en kötü durumda da n log n olması. Ama dezavantajı birleştirme için ek bellek gerektirmesi, O(n) ek yer.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 20,
+      "bas": 186.5,
+      "son": 194.0,
+      "metin": "Şimdi master teoremi. Bunun altını çizin arkadaşlar, vize sorusu olarak sorarım. Her sene çıkıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.95
+    },
+    {
+      "no": 21,
+      "bas": 194.6,
+      "son": 210.3,
+      "metin": "Genel biçim: T(n) eşittir a çarpı T(n bölü b) artı f(n). Burada a alt problem sayısı, b boyutun küçülme oranı, f(n) bölme ve birleştirme maliyeti.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 22,
+      "bas": 211.2,
+      "son": 221.7,
+      "metin": "Teoremi anlatmak için n üzeri log b tabanında a değerini hesaplııyoruz. Buna kritik üs diyelim. Bunu f(n) ile karşılaştırıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 23,
+      "bas": 222.8,
+      "son": 237.5,
+      "metin": "Birinci durum: f(n), n üzeri log b a'dan polinom olarak daha yavaş büyüyorsa, çözüm Theta n üzeri log b a. Yaprakların işi baskın.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 24,
+      "bas": 237.8,
+      "son": 252.4,
+      "metin": "İkinci durum: f(n) ile n üzeri log b a aynı mertebedeyse, çözüm Theta n üzeri log b a çarpı log n. Her düzey eşit katkı yapıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 25,
+      "bas": 253.1,
+      "son": 263.4,
+      "metin": "Üçüncü durum: f(n) polinom olarak daha hızlı büyüyorsa ve düzenlilik koşulunu sağlıyorsa, çözüm Theta f(n). Kökün işi baskın.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 26,
+      "bas": 263.7,
+      "son": 274.7,
+      "metin": "Örnek bir: T(n) eşittir dört T(n bölü iki) artı n. a dört, b iki, log iki tabanında dört eşittir iki.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 27,
+      "bas": 275.4,
+      "son": 282.2,
+      "metin": "n kare, n'den çok büyük. Birinci durum, Theta n kare.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 28,
+      "bas": 282.4,
+      "son": 292.0,
+      "metin": "Örnek iki: merge sort. a iki, b iki, log iki tabanında iki eşittir bir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 29,
+      "bas": 292.3,
+      "son": 301.2,
+      "metin": "n üzeri bir, f(n) eşittir n ile aynı. İkinci durum, Theta n log n. Doğru çıktı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 30,
+      "bas": 301.4,
+      "son": 313.0,
+      "metin": "Örnek üç: T(n) eşittir T(n bölü iki) artı n. a bir, b iki, n üzeri sıfır yani bir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 31,
+      "bas": 313.2,
+      "son": 319.2,
+      "metin": "f(n) eşittir n daha büyük. Üçüncü durum, Theta n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 32,
+      "bas": 320.0,
+      "son": 332.5,
+      "metin": "Dikkat, master teoremi her denkleme uymaz. Mesela alt problemler eşit boyutta değilse ya da f(n) bu durumların arasında kalıyorsa kullanamazsınız.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 33,
+      "bas": 332.8,
+      "son": 346.5,
+      "metin": "İkili arama da böl ve fethet. T(n) eşittir T(n bölü iki) artı bir. a bir, b iki, f(n) sabit. İkinci durum, Theta log n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 34,
+      "bas": 346.8,
+      "son": 351.9,
+      "metin": "Bir başka örnek, hızlı sıralama, quick sort.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 35,
+      "bas": 352.9,
+      "son": 362.2,
+      "metin": "Pivot seçip diziyi pivottan küçükler ve büyükler olarak bölüyor. Burada zor kısım bölme, birleştirme bedava.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 36,
+      "bas": 362.6,
+      "son": 378.6,
+      "metin": "Quick sort'ta ortalama n log n ama en kötü durumda, pivot hep en küçük ya da en büyük gelirse, n kare. Merge sort ile farkı bu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 37,
+      "bas": 379.4,
+      "son": 384.0,
+      "metin": "Özet: böl, fethet, birleştir. Merge sort n log n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 38,
+      "bas": 385.0,
+      "son": 393.6,
+      "metin": "Bağıntıları master teoremiyle çözüyoruz, üç durumu bilin. Haftaya dinamik programlama, görüşürüz arkadaşlar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    }
+  ],
+  "ozet": "Bu derste böl ve fethet (divide and conquer) algoritma tasarım yöntemi bölme, fethetme ve birleştirme adımlarıyla incelenmiştir. Merge sort, ikili arama ve quick sort algoritmaları bu yaklaşıma örnek olarak ele alınmış, karmaşıklık analizleri ağaç yöntemi ve özyinelemeli bağıntıları çözmede kullanılan Master Teoremi ile açıklanmıştır. Master Teoremi'nin genel biçimi olan T(n) = aT(n/b) + f(n) denkleminin üç ayrı durumu örnek denklemler üzerinden gösterilmiş ve kullanım kısıtlarına değinilmiştir.",
+  "bolumler": [
+    {
+      "baslik": "Böl ve Fethet Mantığı ve Birleştirmeli Sıralama (Merge Sort)",
+      "ozet": "Böl ve fethet yaklaşımının üç temel adımı açıklanmış, taban durum kavramı belirtilmiş ve merge sort algoritmasının çalışma prensibi ile O(n) birleştirme adımı anlatılmıştır.",
+      "bas_no": 1,
+      "son_no": 12
+    },
+    {
+      "baslik": "Özyinelemeli Bağıntılar ve Ağaç Yöntemi",
+      "ozet": "Merge sort algoritmasının T(n) = 2T(n/2) + n özyinelemeli bağıntısı ağaç yöntemiyle analiz edilerek Theta(n log n) zaman karmaşıklığına ve O(n) ek bellek ihtiyacına ulaşılmıştır.",
+      "bas_no": 13,
+      "son_no": 19
+    },
+    {
+      "baslik": "Master Teoremi ve Durum Analizi",
+      "ozet": "T(n) = aT(n/b) + f(n) formundaki bağıntıları çözmek için Master Teoremi'nin üç durumu ve kritik üs karşılaştırması örneklerle açıklanmış, teoremin kullanılamayacağı durumlar vurgulanmıştır.",
+      "bas_no": 20,
+      "son_no": 32
+    },
+    {
+      "baslik": "İkili Arama ve Quick Sort Örnekleri",
+      "ozet": "İkili aramanın zaman karmaşıklığı analiz edilmiş, quick sort algoritmasının pivot seçimi, birleştirme maliyeti, ortalama n log n ve en kötü durum n kare karmaşıklığı anlatılmıştır.",
+      "bas_no": 33,
+      "son_no": 38
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "Böl ve Fethet (Divide and Conquer)",
+      "tanim": "Problemi daha küçük aynı türden alt problemlere ayırıp özyinelemeli çözen ve çözümleri birleştirerek asıl problemin çözümünü oluşturan algoritma tasarım yöntemi."
+    },
+    {
+      "terim": "Taban Durum",
+      "tanim": "Alt problemin yeterince küçük olduğu, özyinelemenin durdurulup doğrudan çözüldüğü durum."
+    },
+    {
+      "terim": "Özyinelemeli Bağıntı (Recurrence)",
+      "tanim": "Bir algoritmanın çalışma zamanını kendisinin daha küçük girdilerdeki çalışma zamanı türünden ifade eden denklem."
+    },
+    {
+      "terim": "Master Teoremi",
+      "tanim": "T(n) = aT(n/b) + f(n) biçimindeki özyinelemeli bağıntıları kritik üs ile f(n) fonksiyonunu karşılaştırarak üç durumda çözmeye yarayan teorem."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "Fikir üç adım. Birincisi böl: problemi daha küçük, aynı türden alt problemlere ayır.",
+      "neden": "'problem' terimi derste 8 kez geçti",
+      "skor": 0.36,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.2
+      },
+      "segment_no": 2,
+      "zaman": "00:12"
+    },
+    {
+      "metin": "Üçüncüsü birleştir: alt problemlerin çözümlerini birleştirip asıl problemin çözümünü oluştur. Bu üç adımı yazın, bu sınavda kesin çıkar.",
+      "neden": "Hoca 'sınavda çıkar' dedi; 'birleştirme' terimi derste 11 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.85,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 4,
+      "zaman": "00:26"
+    },
+    {
+      "metin": "Şimdi master teoremi. Bunun altını çizin arkadaşlar, vize sorusu olarak sorarım. Her sene çıkıyor.",
+      "neden": "Hoca 'sınavda çıkar', 'altını çizin' dedi; 'teoremi' terimi derste 5 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.925,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 1.0,
+        "llm": 0.95
+      },
+      "segment_no": 20,
+      "zaman": "03:06"
+    },
+    {
+      "metin": "Teoremi anlatmak için n üzeri log b tabanında a değerini hesaplııyoruz. Buna kritik üs diyelim. Bunu f(n) ile karşılaştırıyoruz.",
+      "neden": "Hoca 'kritik' dedi; 'üzeri' terimi derste 7 kez geçti",
+      "skor": 0.61,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.1
+      },
+      "segment_no": 22,
+      "zaman": "03:31"
+    },
+    {
+      "metin": "Dikkat, master teoremi her denkleme uymaz. Mesela alt problemler eşit boyutta değilse ya da f(n) bu durumların arasında kalıyorsa kullanamazsınız.",
+      "neden": "Hoca 'dikkat' dedi; 'problem' terimi derste 8 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.79,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.7
+      },
+      "segment_no": 32,
+      "zaman": "05:20"
+    },
+    {
+      "metin": "Bağıntıları master teoremiyle çözüyoruz, üç durumu bilin. Haftaya dinamik programlama, görüşürüz arkadaşlar.",
+      "neden": "'teoremi' terimi derste 5 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 38,
+      "zaman": "06:25"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Böl ve fethet yönteminin üç adımı nedir?",
+      "cevap": "Böl (problemi daha küçük alt problemlere ayır), fethet (alt problemlere özyinelemeli çözüm getir) ve birleştir (alt problemlerin çözümlerini birleştirip asıl çözümü oluştur).",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Merge sort algoritmasının birleştirme adımı hangi zaman karmaşıklığında yapılır?",
+      "cevap": "Doğrusal zamanda, yani O(n).",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Quick sort algoritmasında en kötü durumda zaman karmaşıklığı nedir?",
+      "cevap": "Pivot hep en küçük ya da en büyük gelirse en kötü durumda karmaşıklık n karedir.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Master Teoremi alt problemler eşit boyutta olmadığında da doğrudan kullanılabilir. (Doğru/Yanlış)",
+      "cevap": "Yanlış (Derste belirtildiği üzere alt problemler eşit boyutta değilse Master Teoremi kullanılamaz).",
+      "tur": "dogru_yanlis"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T12:20:02+03:00"
+}

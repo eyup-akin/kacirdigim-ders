@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import subprocess
 import tempfile
+import threading
 
 import httpx
 from dotenv import load_dotenv
@@ -15,21 +16,43 @@ class STTHatasi(RuntimeError):
     pass
 
 
+def _form(model: str) -> dict:
+    """STT_DIL boşsa language gönderilmez; Whisper dili kendisi algılar."""
+    form = {"model": model, "response_format": "verbose_json"}
+    dil = (os.getenv("STT_DIL") or "").strip()
+    if dil:
+        form["language"] = dil
+    return form
+
+
+SON_SUNUCU = threading.local()
+
+
+def _sunucu_adi(url: str) -> str:
+    return "Whisper (yerel GPU)" if ":8011" in url else ("Whisper (Oracle sunucu)" if ":8010" in url else f"Whisper ({url})")
+
+
 def _gonder(veri: bytes, dosya_adi: str, mime: str) -> dict:
-    url = os.getenv("STT_URL", "http://127.0.0.1:8010/v1/audio/transcriptions")
+    """Önce STT_URL, bağlantı hatası/5xx olursa STT_YEDEK_URL. Kullanılan sunucu SON_SUNUCU.ad'da."""
+    load_dotenv(override=True)  # .env değişikliği yeniden başlatmadan geçerli olsun
     model = os.getenv("STT_MODEL", "")
-    try:
-        r = httpx.post(
-            url,
-            files={"file": (dosya_adi, veri, mime)},
-            data={"model": model, "language": "tr", "response_format": "verbose_json"},
-            timeout=600,
-        )
-    except httpx.HTTPError as e:
-        raise STTHatasi(f"Ses tanıma sunucusuna ulaşılamadı (tünel açık mı?): {e}") from e
-    if r.status_code >= 400:
-        raise STTHatasi(f"Ses tanıma hatası {r.status_code}: {r.text[:300]}")
-    return r.json()
+    adresler = [u.strip() for u in (os.getenv("STT_URL", "http://127.0.0.1:8010/v1/audio/transcriptions"),
+                                    os.getenv("STT_YEDEK_URL", "")) if u and u.strip()]
+    son: STTHatasi | None = None
+    for url in dict.fromkeys(adresler):
+        try:
+            r = httpx.post(url, files={"file": (dosya_adi, veri, mime)}, data=_form(model), timeout=600)
+        except httpx.HTTPError as e:
+            son = STTHatasi(f"Ses tanıma sunucusuna ulaşılamadı ({_sunucu_adi(url)}): {e}")
+            continue
+        if r.status_code >= 500:
+            son = STTHatasi(f"Ses tanıma hatası {r.status_code} ({_sunucu_adi(url)}): {r.text[:200]}")
+            continue
+        if r.status_code >= 400:
+            raise STTHatasi(f"Ses tanıma hatası {r.status_code}: {r.text[:300]}")
+        SON_SUNUCU.ad = _sunucu_adi(url)
+        return r.json()
+    raise son or STTHatasi("Ses tanıma adresi tanımlı değil")
 
 
 def _wav_cevir(veri: bytes, uzanti: str) -> bytes:
@@ -68,6 +91,11 @@ def _segmentler(js: dict) -> list[dict]:
 
 def yaziya_dok(veri: bytes, dosya_adi: str = "ses.webm", mime: str = "application/octet-stream") -> list[dict]:
     """Ses baytlarını metin segmentlerine çevirir: [{bas, son, metin}]."""
+    return yaziya_dok_dil(veri, dosya_adi, mime)[0]
+
+
+def yaziya_dok_dil(veri: bytes, dosya_adi: str = "ses.webm", mime: str = "application/octet-stream") -> tuple[list[dict], str]:
+    """yaziya_dok gibi; ek olarak Whisper'ın algıladığı dili döndürür (ör. "tr", "en", bilinmiyorsa "")."""
     if not veri:
         raise STTHatasi("Boş ses dosyası geldi")
     uzanti = os.path.splitext(dosya_adi or "")[1].lower()
@@ -84,4 +112,5 @@ def yaziya_dok(veri: bytes, dosya_adi: str = "ses.webm", mime: str = "applicatio
                 js = _gonder(wav, "ses.wav", "audio/wav")
             finally:
                 del wav
-    return _segmentler(js or {})
+    js = js or {}
+    return _segmentler(js), str(js.get("language") or "").strip().lower()

@@ -1,0 +1,941 @@
+{
+  "ders_id": "isletim-sistemleri",
+  "hafta": 3,
+  "baslik": "Kilitlenme (Deadlock) ve Baş Etme Yöntemleri",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "Öğrenci 1",
+      "eklenme": "2026-11-28T12:24:04+03:00",
+      "sure_sn": 401.6,
+      "segmentler": [
+        {
+          "bas": 51.2,
+          "son": 54.2,
+          "metin": "Şimdi çok önemli bir yere geliyoruz."
+        },
+        {
+          "bas": 54.7,
+          "son": 61.800000000000004,
+          "metin": "Kilitlenmenin oluşması için dört koşulun aynı anda sağlanması gerekir. Bunlar Coffman koşulları."
+        },
+        {
+          "bas": 63.0,
+          "son": 75.7,
+          "metin": "Dikkat, bu çok önemli. Bu dört koşul sınavda kesin çıkar, altını çizin arkadaşlar. Her birinin adını ve anlamını bilmeniz lazım."
+        },
+        {
+          "bas": 75.9,
+          "son": 84.60000000000001,
+          "metin": "Birincisi karşılıklı dışlama, mutual [anlaşılmıyor] yalnızca bir süreç tarafından kullanılabilir."
+        },
+        {
+          "bas": 85.0,
+          "son": 96.7,
+          "metin": "İkincisi tut ve bekle, hold and wait. Bir süreç en az bir kaynağı tutarken, başka kaynaklar için de bekliyor."
+        },
+        {
+          "bas": 97.4,
+          "son": 107.4,
+          "metin": "Üçüncüsü kesintisizlik, yani preemption yok. Bir sürecin elindeki kaynak ondan zorla alınamaz, süreç kendi isteğiyle bırakır."
+        },
+        {
+          "bas": 108.10000000000001,
+          "son": 117.8,
+          "metin": "Dördüncüsü dairesel bekleme, circular wait. Süreçler bir çember oluşturuyor; her süreç, çemberdeki sonrakinin tuttuğu kaynağı bekliyor."
+        },
+        {
+          "bas": 118.4,
+          "son": 123.8,
+          "metin": "Dört koşulun hepsi birden gerekli. Birini bozarsanız kilitlenme olmaz."
+        },
+        {
+          "bas": 124.10000000000001,
+          "son": 128.39999999999998,
+          "metin": "Bu cümle sınavın anahtarı, vize sorusu olarak sorarım."
+        },
+        {
+          "bas": 128.5,
+          "son": 133.39999999999998,
+          "metin": "Kilitlenmeyi modellemek için kaynak tahsis grafiği kullanıyoruz."
+        },
+        {
+          "bas": 134.5,
+          "son": 143.2,
+          "metin": "Süreçler daire, kaynaklar kare. Kaynaktan sürece ok, tahsis; süreçten kaynağa ok, istek."
+        },
+        {
+          "bas": 144.1,
+          "son": 153.79999999999998,
+          "metin": "Grafikte döngü yoksa kilitlenme yoktur. Döngü varsa ve her kaynaktan tek örnek varsa kilitlenme vardır."
+        },
+        {
+          "bas": 154.7,
+          "son": 161.1,
+          "metin": "Birden fazla örnek varsa döngü sadece kilitlenme ihtimali demek."
+        },
+        {
+          "bas": 214.29999999999998,
+          "son": 227.79999999999998,
+          "metin": "Kesintisizliği bozmak için bir kaynak alınamıyorsa süreç elindekileri de bırakır. Bellek ve işlemci saklayıcıları gibi durumu kaydedilebilen kaynaklarda işe yarar."
+        },
+        {
+          "bas": 228.0,
+          "son": 237.7,
+          "metin": "[anlaşılmıyor]"
+        },
+        {
+          "bas": 238.1,
+          "son": 242.0,
+          "metin": "Çember oluşamaz. En pratik yöntem bu."
+        },
+        {
+          "bas": 243.1,
+          "son": 253.2,
+          "metin": "Şimdi kaçınma. Önlemeden farkı şu: kaynakları serbestçe veriyoruz ama her istekte sistemin güvenli durumda kalıp kalmayacağına bakıyoruz."
+        },
+        {
+          "bas": 254.29999999999998,
+          "son": 268.4,
+          "metin": "Güvenli durum: öyle bir süreç sırası var ki, her süreç kendi azami ihtiyacını o sıradan karşılayıp bitirebiliyor. Güvenli durum kilitlenmeyi dışlar."
+        },
+        {
+          "bas": 268.8,
+          "son": 278.09999999999997,
+          "metin": "Güvensiz durum kilitlenme demek değildir, kilitlenme ihtimali demektir. Bu ayrımı yazın, çok karıştırılıyor."
+        },
+        {
+          "bas": 279.3,
+          "son": 284.9,
+          "metin": "Kaçınma için [anlaşılmıyor] var. Dijkstra'nın fikri."
+        },
+        {
+          "bas": 285.5,
+          "son": 291.5,
+          "metin": "Banka, müşterilere kredi verirken hepsinin ihtiyacını karşılayabilecek durumda kalmak ister."
+        },
+        {
+          "bas": 292.4,
+          "son": 299.9,
+          "metin": "Algoritma için dört yapı tutuyoruz. Mevcut, yani available vektörü. Maks matrisi, süreçlerin azami ihtiyacı."
+        },
+        {
+          "bas": 300.3,
+          "son": 305.8,
+          "metin": "Tahsis matrisi, şu an elindekiler. İhtiyaç matrisi, maks eksi tahsis."
+        },
+        {
+          "bas": 307.0,
+          "son": 318.3,
+          "metin": "Güvenlik algoritması: ihtiyacı mevcut kaynaklarla karşılanabilen bir süreç bul, onu bitirmiş say, kaynaklarını mevcuda ekle. Tüm süreçler bitebiliyorsa durum güvenli."
+        },
+        {
+          "bas": 318.5,
+          "son": 325.5,
+          "metin": "Örnek: beş süreç, mevcut üç birim. P1'in ihtiyacı iki, mevcuttan karşılanıyor."
+        },
+        {
+          "bas": 325.9,
+          "son": 334.3,
+          "metin": "P1 biter, mevcut tahsisi [anlaşılmıyor] ihtiyacı karşılanır, böyle sürüyor."
+        },
+        {
+          "bas": 335.4,
+          "son": 339.9,
+          "metin": "Bütün süreçleri bir sıraya dizebildiysek bu güvenli sıradır."
+        },
+        {
+          "bas": 340.59999999999997,
+          "son": 348.4,
+          "metin": "Sınavda sayılar verip güvenli sıra bulun diye soracağım. Elle yapmayı çalışın."
+        },
+        {
+          "bas": 348.5,
+          "son": 360.2,
+          "metin": "Bir istek geldiğinde algoritma önce isteği geçici olarak veriyor, sonra güvenlik algoritmasını çalıştırıyor. Güvensizse isteği geri alıp süreci bekletiyor."
+        },
+        {
+          "bas": 360.4,
+          "son": 370.3,
+          "metin": "Son olarak tespit ve kurtarma. Burada hiçbir şey önlemiyoruz, kilitlenmeyi tespit algoritmasıyla periyodik olarak arıyoruz."
+        },
+        {
+          "bas": 371.4,
+          "son": 375.4,
+          "metin": "Tek örnekli kaynaklarda bekleme grafiğinde döngü ararız."
+        },
+        {
+          "bas": 375.59999999999997,
+          "son": 387.9,
+          "metin": "Kilitlenme bulununca kurtarma: ya kilitli süreçlerden birini ya da hepsini sonlandırırız ya da kaynakları zorla alırız. Kurban seçerken maliyete bakıyoruz."
+        },
+        {
+          "bas": 389.0,
+          "son": 396.5,
+          "metin": "Özetle: dört Coffman koşulu, önleme koşulu bozar, kaçınma güvenli durumu korur, tespit sonradan bulur."
+        },
+        {
+          "bas": 397.3,
+          "son": 401.59999999999997,
+          "metin": "Haftaya bellek yönetimi. İyi çalışın arkadaşlar."
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "kaynak": "Öğrenci 2",
+      "eklenme": "2026-11-28T12:27:50+03:00",
+      "sure_sn": 360.7,
+      "segmentler": [
+        {
+          "bas": 1.8,
+          "son": 11.0,
+          "metin": "Arkadaşlar günaydın, geçen hafta semaforlarda sıranın önemli olduğunu söylemiştim. Bugün tam onun sonucunu konuşuyoruz: kilitlenme."
+        },
+        {
+          "bas": 11.2,
+          "son": 14.2,
+          "metin": "Kilitlenme, yani deadlock."
+        },
+        {
+          "bas": 14.6,
+          "son": 25.099999999999998,
+          "metin": "Bir grup süreç var ve her biri, gruptaki başka bir sürecin tutmakta olduğu kaynağı bekliyor. Kimse ilerleyemiyor."
+        },
+        {
+          "bas": 26.3,
+          "son": 35.6,
+          "metin": "Basit bir örnek: iki süreç, iki kaynak. Süreç bir kaynak A'yı tutuyor ve B'yi istiyor."
+        },
+        {
+          "bas": 35.7,
+          "son": 42.300000000000004,
+          "metin": "Süreç iki B'yi tutuyor ve A'yı istiyor. İkisi de sonsuza kadar bekler."
+        },
+        {
+          "bas": 43.400000000000006,
+          "son": 51.2,
+          "metin": "Bu bir yol kavşağındaki trafik sıkışmasına benzer. Herkes başkasının çekilmesini bekliyor ve kimse çekilmiyor."
+        },
+        {
+          "bas": 51.7,
+          "son": 54.7,
+          "metin": "Şimdi çok önemli bir yere geliyoruz."
+        },
+        {
+          "bas": 55.2,
+          "son": 62.300000000000004,
+          "metin": "Kilitlenmenin oluşması için dört koşulun aynı anda sağlanması gerekir. Bunlar Coffman koşulları."
+        },
+        {
+          "bas": 63.5,
+          "son": 76.2,
+          "metin": "Dikkat, çok önemli. Bu dört koşul sınavda kesin çıkar, altını çizin. Her birinin adını ve anlamını bilmeniz lazım."
+        },
+        {
+          "bas": 76.4,
+          "son": 85.10000000000001,
+          "metin": "Birincisi karşılıklı dışlama, mutual exclusion. Kaynak aynı anda yalnızca bir süreç tarafından kullanılabilir."
+        },
+        {
+          "bas": 85.5,
+          "son": 97.2,
+          "metin": "İkincisi tut ve bekle, hold and wait. Bir süreç en az bir kaynağı tutarken, başka kaynaklar için de bekliyor."
+        },
+        {
+          "bas": 97.9,
+          "son": 107.9,
+          "metin": "Üçüncüsü kesintisizlik, yani preemption yok. Bir sürecin elindeki kaynak ondan zorla alınamaz, süreç kendi isteğiyle bırakır."
+        },
+        {
+          "bas": 108.60000000000001,
+          "son": 118.3,
+          "metin": "Dördüncüsü dairesel bekleme, circular wait. Süreçler bir çember oluşturuyor; her süreç, çemberdeki sonrakinin tuttuğu kaynağı bekliyor."
+        },
+        {
+          "bas": 118.9,
+          "son": 124.3,
+          "metin": "Dört koşulun hepsi birden gerekli. Birini bozarsanız kilitlenme olmaz."
+        },
+        {
+          "bas": 124.60000000000001,
+          "son": 128.89999999999998,
+          "metin": "Bu cümle anahtar, vize sorusu olarak sorarım."
+        },
+        {
+          "bas": 129.0,
+          "son": 133.89999999999998,
+          "metin": "Kilitlenmeyi modellemek için kaynak tahsis grafiği kullanıyoruz."
+        },
+        {
+          "bas": 135.0,
+          "son": 143.7,
+          "metin": "Süreçler daire, kaynaklar kare. Kaynaktan sürece ok, tahsis; süreçten kaynağa ok, istek."
+        },
+        {
+          "bas": 144.6,
+          "son": 154.29999999999998,
+          "metin": "Grafikte döngü yoksa kilitlenme yoktur. Döngü varsa ve her kaynaktan tek örnek varsa kilitlenme vardır."
+        },
+        {
+          "bas": 155.2,
+          "son": 161.6,
+          "metin": "Birden fazla örnek varsa döngü sadece kilitlenme ihtimali demek."
+        },
+        {
+          "bas": 162.0,
+          "son": 173.1,
+          "metin": "Şimdi kilitlenmeyle başa çıkma yollarına bakalım. Dört yaklaşım var: önleme, kaçınma, tespit ve kurtarma, bir de görmezden gelme."
+        },
+        {
+          "bas": 173.7,
+          "son": 183.7,
+          "metin": "Görmezden gelme, ya da devekuşu algoritması. Unix ve Windows çoğunlukla bunu yapıyor, çünkü kilitlenme nadir ve önlemek pahalı."
+        },
+        {
+          "bas": 184.79999999999998,
+          "son": 197.5,
+          "metin": "Önleme yaklaşımında dört koşuldan birini yapısal olarak bozuyoruz. Karşılıklı dışlamayı genelde bozamayız, çünkü yazıcı gibi bazı kaynaklar doğası gereği paylaşılamaz."
+        },
+        {
+          "bas": 198.39999999999998,
+          "son": 214.6,
+          "metin": "Tut ve beklemeyi bozmak için süreç ya tüm kaynaklarını başta birden ister, ya da yeni kaynak istemeden önce elindekileri bırakır. Dezavantajı düşük kaynak kullanımı ve açlık."
+        },
+        {
+          "bas": 214.79999999999998,
+          "son": 228.29999999999998,
+          "metin": "Kesintisizliği bozmak için bir kaynak alınamıyorsa süreç elindekileri de bırakır. Bellek ve işlemci saklayıcıları gibi durumu kaydedilebilen kaynaklarda işe yarar."
+        },
+        {
+          "bas": 228.5,
+          "son": 238.2,
+          "metin": "Dairesel beklemeyi bozmak için kaynaklara numara veriyoruz ve süreçler kaynakları yalnızca artan sırayla istiyor."
+        },
+        {
+          "bas": 238.6,
+          "son": 242.5,
+          "metin": "Çember oluşamaz. En pratik yöntem bu."
+        },
+        {
+          "bas": 243.6,
+          "son": 253.7,
+          "metin": "Şimdi kaçınma. Önlemeden farkı şu: kaynakları serbestçe veriyoruz ama her istekte sistemin güvenli durumda kalıp kalmayacağına bakıyoruz."
+        },
+        {
+          "bas": 254.79999999999998,
+          "son": 268.9,
+          "metin": "Güvenli durum: öyle bir süreç sırası var ki, her süreç kendi azami ihtiyacını o sıradan karşılayıp bitirebiliyor. Güvenli durum kilitlenmeyi dışlar."
+        },
+        {
+          "bas": 269.3,
+          "son": 278.59999999999997,
+          "metin": "Güvensiz durum kilitlenme demek değildir, kilitlenme ihtimali demektir. Bu ayrımı yazın, çok karıştırılıyor."
+        },
+        {
+          "bas": 279.8,
+          "son": 285.4,
+          "metin": "Kaçınma için bankacı algoritması var. Dijkstra'nın fikri."
+        },
+        {
+          "bas": 286.0,
+          "son": 292.0,
+          "metin": "Banka, müşterilere kredi verirken hepsinin ihtiyacını karşılayabilecek durumda kalmak ister."
+        },
+        {
+          "bas": 292.9,
+          "son": 300.4,
+          "metin": "Algoritma için dört yapı tutuyoruz. Mevcut, yani available vektörü. Maks matrisi, süreçlerin azami ihtiyacı."
+        },
+        {
+          "bas": 300.8,
+          "son": 306.3,
+          "metin": "Tahsis matrisi, şu an elindekiler. İhtiyaç matrisi, maks eksi tahsis."
+        },
+        {
+          "bas": 307.5,
+          "son": 318.8,
+          "metin": "Güvenlik algoritması: ihtiyacı mevcut kaynaklarla karşılanabilen bir süreç bul, onu bitirmiş say, kaynaklarını mevcuda ekle. Tüm süreçler bitebiliyorsa durum güvenli."
+        },
+        {
+          "bas": 319.0,
+          "son": 326.0,
+          "metin": "Örnek: beş süreç, mevcut üç birim. P1'in ihtiyacı iki, mevcuttan karşılanıyor."
+        },
+        {
+          "bas": 326.4,
+          "son": 334.8,
+          "metin": "P1 biter, mevcut tahsisi kadar artar. Sonra P3'ün ihtiyacı karşılanır, böyle sürüyor."
+        },
+        {
+          "bas": 335.9,
+          "son": 340.4,
+          "metin": "Bütün süreçleri bir sıraya dizebildiysek bu güvenli sıradır."
+        },
+        {
+          "bas": 341.09999999999997,
+          "son": 348.9,
+          "metin": "Sınavda sayılar verip güvenli sıra bulun diye soracağım. Elle yapmayı çalışın."
+        },
+        {
+          "bas": 349.0,
+          "son": 360.7,
+          "metin": "Bir istek geldiğinde algoritma önce isteği geçici olarak veriyor, sonra güvenlik algoritmasını çalıştırıyor. Güvensizse isteği geri alıp süreci bekletiyor."
+        }
+      ]
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 1.8,
+      "son": 11.0,
+      "metin": "Arkadaşlar günaydın, geçen hafta semaforlarda sıranın önemli olduğunu söylemiştim. Bugün tam onun sonucunu konuşuyoruz: kilitlenme.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 2,
+      "bas": 11.2,
+      "son": 14.2,
+      "metin": "Kilitlenme, yani deadlock.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 3,
+      "bas": 14.6,
+      "son": 25.1,
+      "metin": "Bir grup süreç var ve her biri, gruptaki başka bir sürecin tutmakta olduğu kaynağı bekliyor. Kimse ilerleyemiyor.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 4,
+      "bas": 26.3,
+      "son": 35.6,
+      "metin": "Basit bir örnek: iki süreç, iki kaynak. Süreç bir kaynak A'yı tutuyor ve B'yi istiyor.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 5,
+      "bas": 35.7,
+      "son": 42.3,
+      "metin": "Süreç iki B'yi tutuyor ve A'yı istiyor. İkisi de sonsuza kadar bekler.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 6,
+      "bas": 43.4,
+      "son": 51.2,
+      "metin": "Bu bir yol kavşağındaki trafik sıkışmasına benzer. Herkes başkasının çekilmesini bekliyor ve kimse çekilmiyor.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 7,
+      "bas": 51.2,
+      "son": 54.2,
+      "metin": "Şimdi çok önemli bir yere geliyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 8,
+      "bas": 54.7,
+      "son": 61.8,
+      "metin": "Kilitlenmenin oluşması için dört koşulun aynı anda sağlanması gerekir. Bunlar Coffman koşulları.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 9,
+      "bas": 63.0,
+      "son": 75.7,
+      "metin": "Dikkat, bu çok önemli. Bu dört koşul sınavda kesin çıkar, altını çizin arkadaşlar. Her birinin adını ve anlamını bilmeniz lazım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.95
+    },
+    {
+      "no": 10,
+      "bas": 75.9,
+      "son": 84.6,
+      "metin": "Birincisi karşılıklı dışlama, mutual exclusion. Kaynak aynı anda yalnızca bir süreç tarafından kullanılabilir.",
+      "kaynak": "k2",
+      "tamamlandi": true,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 11,
+      "bas": 85.0,
+      "son": 96.7,
+      "metin": "İkincisi tut ve bekle, hold and wait. Bir süreç en az bir kaynağı tutarken, başka kaynaklar için de bekliyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 12,
+      "bas": 97.4,
+      "son": 107.4,
+      "metin": "Üçüncüsü kesintisizlik, yani preemption yok. Bir sürecin elindeki kaynak ondan zorla alınamaz, süreç kendi isteğiyle bırakır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 13,
+      "bas": 108.1,
+      "son": 117.8,
+      "metin": "Dördüncüsü dairesel bekleme, circular wait. Süreçler bir çember oluşturuyor; her süreç, çemberdeki sonrakinin tuttuğu kaynağı bekliyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 14,
+      "bas": 118.4,
+      "son": 123.8,
+      "metin": "Dört koşulun hepsi birden gerekli. Birini bozarsanız kilitlenme olmaz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 15,
+      "bas": 124.1,
+      "son": 128.4,
+      "metin": "Bu cümle sınavın anahtarı, vize sorusu olarak sorarım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 16,
+      "bas": 128.5,
+      "son": 133.4,
+      "metin": "Kilitlenmeyi modellemek için kaynak tahsis grafiği kullanıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 17,
+      "bas": 134.5,
+      "son": 143.2,
+      "metin": "Süreçler daire, kaynaklar kare. Kaynaktan sürece ok, tahsis; süreçten kaynağa ok, istek.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 18,
+      "bas": 144.1,
+      "son": 153.8,
+      "metin": "Grafikte döngü yoksa kilitlenme yoktur. Döngü varsa ve her kaynaktan tek örnek varsa kilitlenme vardır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.6
+    },
+    {
+      "no": 19,
+      "bas": 154.7,
+      "son": 161.1,
+      "metin": "Birden fazla örnek varsa döngü sadece kilitlenme ihtimali demek.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 20,
+      "bas": 162.0,
+      "son": 173.1,
+      "metin": "Şimdi kilitlenmeyle başa çıkma yollarına bakalım. Dört yaklaşım var: önleme, kaçınma, tespit ve kurtarma, bir de görmezden gelme.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 21,
+      "bas": 173.7,
+      "son": 183.7,
+      "metin": "Görmezden gelme, ya da devekuşu algoritması. Unix ve Windows çoğunlukla bunu yapıyor, çünkü kilitlenme nadir ve önlemek pahalı.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 22,
+      "bas": 184.8,
+      "son": 197.5,
+      "metin": "Önleme yaklaşımında dört koşuldan birini yapısal olarak bozuyoruz. Karşılıklı dışlamayı genelde bozamayız, çünkü yazıcı gibi bazı kaynaklar doğası gereği paylaşılamaz.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 23,
+      "bas": 198.4,
+      "son": 214.6,
+      "metin": "Tut ve beklemeyi bozmak için süreç ya tüm kaynaklarını başta birden ister, ya da yeni kaynak istemeden önce elindekileri bırakır. Dezavantajı düşük kaynak kullanımı ve açlık.",
+      "kaynak": "k2",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 24,
+      "bas": 214.3,
+      "son": 227.8,
+      "metin": "Kesintisizliği bozmak için bir kaynak alınamıyorsa süreç elindekileri de bırakır. Bellek ve işlemci saklayıcıları gibi durumu kaydedilebilen kaynaklarda işe yarar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 25,
+      "bas": 228.0,
+      "son": 237.7,
+      "metin": "Dairesel beklemeyi bozmak için kaynaklara numara veriyoruz ve süreçler kaynakları yalnızca artan sırayla istiyor.",
+      "kaynak": "k2",
+      "tamamlandi": true,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 26,
+      "bas": 238.1,
+      "son": 242.0,
+      "metin": "Çember oluşamaz. En pratik yöntem bu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 27,
+      "bas": 243.1,
+      "son": 253.2,
+      "metin": "Şimdi kaçınma. Önlemeden farkı şu: kaynakları serbestçe veriyoruz ama her istekte sistemin güvenli durumda kalıp kalmayacağına bakıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 28,
+      "bas": 254.3,
+      "son": 268.4,
+      "metin": "Güvenli durum: öyle bir süreç sırası var ki, her süreç kendi azami ihtiyacını o sıradan karşılayıp bitirebiliyor. Güvenli durum kilitlenmeyi dışlar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 29,
+      "bas": 268.8,
+      "son": 278.1,
+      "metin": "Güvensiz durum kilitlenme demek değildir, kilitlenme ihtimali demektir. Bu ayrımı yazın, çok karıştırılıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.85
+    },
+    {
+      "no": 30,
+      "bas": 279.3,
+      "son": 284.9,
+      "metin": "Kaçınma için bankacı algoritması var. Dijkstra'nın fikri.",
+      "kaynak": "k2",
+      "tamamlandi": true,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 31,
+      "bas": 285.5,
+      "son": 291.5,
+      "metin": "Banka, müşterilere kredi verirken hepsinin ihtiyacını karşılayabilecek durumda kalmak ister.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 32,
+      "bas": 292.4,
+      "son": 299.9,
+      "metin": "Algoritma için dört yapı tutuyoruz. Mevcut, yani available vektörü. Maks matrisi, süreçlerin azami ihtiyacı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 33,
+      "bas": 300.3,
+      "son": 305.8,
+      "metin": "Tahsis matrisi, şu an elindekiler. İhtiyaç matrisi, maks eksi tahsis.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 34,
+      "bas": 307.0,
+      "son": 318.3,
+      "metin": "Güvenlik algoritması: ihtiyacı mevcut kaynaklarla karşılanabilen bir süreç bul, onu bitirmiş say, kaynaklarını mevcuda ekle. Tüm süreçler bitebiliyorsa durum güvenli.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 35,
+      "bas": 318.5,
+      "son": 325.5,
+      "metin": "Örnek: beş süreç, mevcut üç birim. P1'in ihtiyacı iki, mevcuttan karşılanıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 36,
+      "bas": 325.9,
+      "son": 334.3,
+      "metin": "P1 biter, mevcut tahsisi kadar artar. Sonra P3'ün ihtiyacı karşılanır, böyle sürüyor.",
+      "kaynak": "k2",
+      "tamamlandi": true,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 37,
+      "bas": 335.4,
+      "son": 339.9,
+      "metin": "Bütün süreçleri bir sıraya dizebildiysek bu güvenli sıradır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 38,
+      "bas": 340.6,
+      "son": 348.4,
+      "metin": "Sınavda sayılar verip güvenli sıra bulun diye soracağım. Elle yapmayı çalışın.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.95
+    },
+    {
+      "no": 39,
+      "bas": 348.5,
+      "son": 360.2,
+      "metin": "Bir istek geldiğinde algoritma önce isteği geçici olarak veriyor, sonra güvenlik algoritmasını çalıştırıyor. Güvensizse isteği geri alıp süreci bekletiyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 40,
+      "bas": 360.4,
+      "son": 370.3,
+      "metin": "Son olarak tespit ve kurtarma. Burada hiçbir şey önlemiyoruz, kilitlenmeyi tespit algoritmasıyla periyodik olarak arıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 41,
+      "bas": 371.4,
+      "son": 375.4,
+      "metin": "Tek örnekli kaynaklarda bekleme grafiğinde döngü ararız.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 42,
+      "bas": 375.6,
+      "son": 387.9,
+      "metin": "Kilitlenme bulununca kurtarma: ya kilitli süreçlerden birini ya da hepsini sonlandırırız ya da kaynakları zorla alırız. Kurban seçerken maliyete bakıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 43,
+      "bas": 389.0,
+      "son": 396.5,
+      "metin": "Özetle: dört Coffman koşulu, önleme koşulu bozar, kaçınma güvenli durumu korur, tespit sonradan bulur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.5
+    },
+    {
+      "no": 44,
+      "bas": 397.3,
+      "son": 401.6,
+      "metin": "Haftaya bellek yönetimi. İyi çalışın arkadaşlar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    }
+  ],
+  "ozet": "Bu derste kilitlenme (deadlock) kavramı, oluşma şartları ve çözüm yaklaşımları incelenmiştir. Kilitlenmenin gerçekleşmesi için dört Coffman koşulunun (karşılıklı dışlama, tut ve bekle, kesintisizlik, dairesel bekleme) aynı anda sağlanması gerekmektedir. Problemi çözmek için görmezden gelme, kilitlenme önleme, Bankacı algoritması ile kaçınma, tespit ve kurtarma yöntemleri ele alınmıştır. Ayrıca kaynak tahsis grafikleri ve güvenli durum analizleri üzerinde durulmuştur.",
+  "bolumler": [
+    {
+      "baslik": "Kilitlenme Tanımı ve Coffman Koşulları",
+      "ozet": "Kilitlenme kavramı açıklanmış ve kilitlenmenin gerçekleşmesi için gereken dört temel Coffman koşulu detaylandırılmıştır.",
+      "bas_no": 1,
+      "son_no": 15
+    },
+    {
+      "baslik": "Kaynak Tahsis Grafikleri ve Önleme Yöntemleri",
+      "ozet": "Kilitlenmenin grafikle modellenmesi ile kilitlenmeyi önlemek için dört koşuldan birini yapısal olarak bozma yöntemleri anlatılmıştır.",
+      "bas_no": 16,
+      "son_no": 26
+    },
+    {
+      "baslik": "Kilitlenmeden Kaçınma ve Bankacı Algoritması",
+      "ozet": "Güvenli ve güvensiz durum tanımları yapılmış, Dijkstra'nın Bankacı Algoritması ve güvenlik algoritmasının adımları açıklanmıştır.",
+      "bas_no": 27,
+      "son_no": 39
+    },
+    {
+      "baslik": "Kilitlenme Tespiti ve Kurtarma",
+      "ozet": "Kilitlenmenin sonradan periyodik olarak tespiti ve kurban seçilerek sistemin kurtarılması stratejileri işlenmiştir.",
+      "bas_no": 40,
+      "son_no": 44
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "Kilitlenme (Deadlock)",
+      "tanim": "Bir grup sürecin her birinin, gruptaki başka bir sürecin tutmakta olduğu kaynağı beklemesi sebebiyle hiçbirinin ilerleyemediği durum."
+    },
+    {
+      "terim": "Coffman Koşulları",
+      "tanim": "Kilitlenmenin oluşması için aynı anda sağlanması gereken dört koşul: karşılıklı dışlama, tut ve bekle, kesintisizlik ve dairesel bekleme."
+    },
+    {
+      "terim": "Güvenli Durum (Safe State)",
+      "tanim": "Her sürecin kendi azami ihtiyacını belirli bir sırayla karşılayıp tamamlayabildiği ve kilitlenmeyi dışlayan durum."
+    },
+    {
+      "terim": "Bankacı Algoritması",
+      "tanim": "Dijkstra tarafından geliştirilen, her kaynak isteğinde sistemin güvenli durumda kalıp kalmayacağını kontrol ederek kilitlenmeden kaçınan algoritma."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "Arkadaşlar günaydın, geçen hafta semaforlarda sıranın önemli olduğunu söylemiştim. Bugün tam onun sonucunu konuşuyoruz: kilitlenme.",
+      "neden": "Hoca 'önemli' dedi; 'kilitlenme' terimi derste 16 kez geçti",
+      "skor": 0.58,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.0
+      },
+      "segment_no": 1,
+      "zaman": "00:01"
+    },
+    {
+      "metin": "Dikkat, bu çok önemli. Bu dört koşul sınavda kesin çıkar, altını çizin arkadaşlar. Her birinin adını ve anlamını bilmeniz lazım.",
+      "neden": "Hoca 'önemli', 'dikkat', 'sınavda çıkar', 'altını çizin' dedi; 'dört' terimi derste 7 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.985,
+      "sinyaller": {
+        "ipucu": 1.0,
+        "tekrar": 1.0,
+        "llm": 0.95
+      },
+      "segment_no": 9,
+      "zaman": "01:03"
+    },
+    {
+      "metin": "Dört koşulun hepsi birden gerekli. Birini bozarsanız kilitlenme olmaz.",
+      "neden": "'kilitlenme' terimi derste 16 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 14,
+      "zaman": "01:58"
+    },
+    {
+      "metin": "Bu cümle sınavın anahtarı, vize sorusu olarak sorarım.",
+      "neden": "Hoca 'sınavda çıkar' dedi; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.55,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 0.0,
+        "llm": 0.9
+      },
+      "segment_no": 15,
+      "zaman": "02:04"
+    },
+    {
+      "metin": "Güvensiz durum kilitlenme demek değildir, kilitlenme ihtimali demektir. Bu ayrımı yazın, çok karıştırılıyor.",
+      "neden": "'kilitlenme' terimi derste 16 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.555,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.85
+      },
+      "segment_no": 29,
+      "zaman": "04:28"
+    },
+    {
+      "metin": "Sınavda sayılar verip güvenli sıra bulun diye soracağım. Elle yapmayı çalışın.",
+      "neden": "Hoca 'sınavda çıkar' dedi; 'güvenli' terimi derste 9 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.865,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.95
+      },
+      "segment_no": 38,
+      "zaman": "05:40"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Kilitlenmenin oluşması için aynı anda sağlanması gereken Coffman koşulları nelerdir?",
+      "cevap": "Karşılıklı dışlama (mutual exclusion), tut ve bekle (hold and wait), kesintisizlik (preemption yok) ve dairesel bekleme (circular wait).",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Güvensiz durum (unsafe state) doğrudan kilitlenme anlamına mı gelir?",
+      "cevap": "Hayır, güvensiz durum doğrudan kilitlenme demek değildir; kilitlenme ihtimali olduğu anlamına gelir.",
+      "tur": "dogru_yanlis"
+    },
+    {
+      "soru": "Bankacı algoritmasında süreçlerin ihtiyaç matrisi nasıl hesaplanır?",
+      "cevap": "İhtiyaç matrisi, Maks matrisinden Tahsis matrisi çıkarılarak (Maks - Tahsis) hesaplanır.",
+      "tur": "klasik"
+    }
+  ],
+  "tamamlamalar": [
+    {
+      "segment_no": 10,
+      "aciklama": "Kayıt k1'deki anlaşılmayan 'mutual [anlaşılmıyor]' ifadesi k2 kaydından 'mutual exclusion' olarak tamamlandı."
+    },
+    {
+      "segment_no": 25,
+      "aciklama": "Kayıt k1'deki eksik ve anlaşılmayan segment, k2 kaydından dairesel beklemeyi bozma yöntemi açıklamasıyla tamamlandı."
+    },
+    {
+      "segment_no": 30,
+      "aciklama": "Kayıt k1'de anlaşılmayan algoritma ismi k2 kaydından 'bankacı algoritması' olarak tamamlandı."
+    },
+    {
+      "segment_no": 36,
+      "aciklama": "Kayıt k1'deki kesik ifade k2 kaydından 'mevcut tahsisi kadar artar. Sonra P3'ün ihtiyacı karşılanır' şeklinde tamamlandı."
+    }
+  ],
+  "guncellendi": "2026-11-28T12:28:55+03:00"
+}

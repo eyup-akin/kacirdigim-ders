@@ -1,0 +1,684 @@
+{
+  "ders_id": "isletim-sistemleri",
+  "hafta": 2,
+  "baslik": "Yarış Durumu, Kritik Bölge ve Semaforlar",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "Öğrenci 1",
+      "eklenme": "2026-11-28T12:21:55+03:00",
+      "sure_sn": 338.8,
+      "segmentler": [
+        {
+          "bas": 0.6,
+          "son": 9.9,
+          "metin": "Merhaba arkadaşlar, geçen hafta thread'lerin ortak veriyi paylaştığını söylemiştik. Bugün bunun doğurduğu problemi konuşacağız."
+        },
+        {
+          "bas": 11.1,
+          "son": 14.7,
+          "metin": "Şimdi tahtaya basit bir örnek yazıyorum."
+        },
+        {
+          "bas": 15.8,
+          "son": 24.3,
+          "metin": "İki thread var, ikisi de ortak bir sayaç değişkenini bir artırıyor. Sayaç artı artı."
+        },
+        {
+          "bas": 25.1,
+          "son": 36.6,
+          "metin": "Bu tek satır gibi görünüyor ama makine dilinde üç adım: değeri saklayıcıya oku, bir artır, geri yaz."
+        },
+        {
+          "bas": 36.9,
+          "son": 46.8,
+          "metin": "Şimdi bakın, birinci thread okudu, beş gördü. Tam o sırada bağlam değişti ve ikinci thread de beşi okudu."
+        },
+        {
+          "bas": 47.1,
+          "son": 50.1,
+          "metin": "İkisi de artırıp altı yazdı."
+        },
+        {
+          "bas": 50.7,
+          "son": 56.0,
+          "metin": "Oysa iki artırma yapıldı, sonuç yedi olmalıydı. Bir artış kayboldu."
+        },
+        {
+          "bas": 56.2,
+          "son": 64.4,
+          "metin": "Buna yarış durumu diyoruz, İngilizcesi race condition. Sonuç, thread'lerin hangi sırayla çalıştığına bağlı oluyor."
+        },
+        {
+          "bas": 64.9,
+          "son": 76.3,
+          "metin": "Bu çok önemli arkadaşlar, yarış durumunun tanımını bilmeniz lazım. Bu sınavda kesin çıkar, vize sorusu olarak sorarım."
+        },
+        {
+          "bas": 76.4,
+          "son": 85.4,
+          "metin": "Çözüm için önce kritik bölge kavramını tanımlayalım. Kritik bölge, ortak veriye eriştiğiniz kod parçasıdır."
+        },
+        {
+          "bas": 86.5,
+          "son": 97.5,
+          "metin": "Kural şu: bir anda yalnızca bir thread kritik bölgede olabilir. Buna karşılıklı dışlama, yani mutual exclusion diyoruz."
+        },
+        {
+          "bas": 97.8,
+          "son": 104.4,
+          "metin": "Bir çözümün doğru sayılması için üç şartı sağlaması gerekir. Birincisi karşılıklı dışlama."
+        },
+        {
+          "bas": 104.9,
+          "son": 112.3,
+          "metin": "İkincisi ilerleme: kritik bölgede kimse yoksa ve girmek isteyenler varsa, seçim sonsuza kadar ertelenmemeli."
+        },
+        {
+          "bas": 113.5,
+          "son": 124.6,
+          "metin": "Üçüncüsü sınırlı bekleme: bir thread girmek istedikten sonra, başkaları onun önüne sınırsız kez geçmemeli. Yani açlık olmayacak."
+        },
+        {
+          "bas": 125.6,
+          "son": 134.6,
+          "metin": "Bu üç şartı yazın: karşılıklı dışlama, ilerleme, sınırlı bekleme. Altını çizin, sınavda mutlaka isterim."
+        },
+        {
+          "bas": 135.8,
+          "son": 140.6,
+          "metin": "Şimdi çözüm araçlarına geliyoruz. Dijkstra bir semafor önerdi."
+        },
+        {
+          "bas": 140.7,
+          "son": 147.2,
+          "metin": "Semafor, tamsayı değeri olan ve iki atomik işlemle erişilen bir değişkendir."
+        },
+        {
+          "bas": 147.8,
+          "son": 159.6,
+          "metin": "İki işlem var: wait, yani P işlemi; signal, yani V işlemi. Hollandacadan geliyorlar, o yüzden P ve V."
+        },
+        {
+          "bas": 159.7,
+          "son": 170.4,
+          "metin": "Wait işlemi semaforun değerini bir azaltır. Eğer değer negatife düşecekse thread bekleme kuyruğuna girip bloke olur."
+        },
+        {
+          "bas": 170.9,
+          "son": 177.8,
+          "metin": "Signal işlemi değeri bir artırır ve eğer bekleyen biri varsa onlardan birini uyandırır."
+        },
+        {
+          "bas": 178.6,
+          "son": 189.4,
+          "metin": "Bu işlemlerin atomik olması gerekir. Yani wait'in ortasında bölünme olamaz, yoksa semaforun kendisi yarış durumuna girer."
+        },
+        {
+          "bas": 190.2,
+          "son": 201.2,
+          "metin": "İki tür semafor var. Sayma semaforu, herhangi bir tamsayı değeri alabilir ve sınırlı sayıda kaynağı temsil eder."
+        },
+        {
+          "bas": 201.8,
+          "son": 212.6,
+          "metin": "İkili semafor sadece sıfır ya da bir olur. Bunu kilit gibi kullanabilirsiniz, o zaman ona mutex da diyoruz."
+        },
+        {
+          "bas": 212.7,
+          "son": 218.7,
+          "metin": "Kritik bölgeyi korumak için semaforu bir ile başlatıyorsunuz."
+        },
+        {
+          "bas": 219.4,
+          "son": 222.9,
+          "metin": "Girişte wait, çıkışta signal çağırıyorsunuz. Bu kadar."
+        },
+        {
+          "bas": 223.2,
+          "son": 233.1,
+          "metin": "Şimdi klasik bir problem: üretici tüketici problemi. Bir üretici var, öğeleri üretip sınırlı bir tampona koyuyor."
+        },
+        {
+          "bas": 234.0,
+          "son": 244.4,
+          "metin": "Bir de tüketici var, tampondan öğeleri alıp kullanıyor. Tampon dolduysa üretici beklemeli, boşsa tüketici beklemeli."
+        },
+        {
+          "bas": 245.0,
+          "son": 252.0,
+          "metin": "Bunun için üç semafor kullanıyoruz. Mutex, tampona erişimi korur, değeri bir."
+        },
+        {
+          "bas": 252.9,
+          "son": 264.7,
+          "metin": "Boş, tamponda kaç boş yer var onu sayar; başlangıçta tampon boyutu kadar. Dolu da kaç öğe var onu sayar; başlangıçta sıfır."
+        },
+        {
+          "bas": 265.9,
+          "son": 276.1,
+          "metin": "Üretici şunu yapıyor: önce boş üzerinde wait, sonra mutex üzerinde wait, öğeyi koy, mutex'e signal, dolu'ya signal."
+        },
+        {
+          "bas": 277.3,
+          "son": 286.3,
+          "metin": "Tüketici tersini yapıyor: dolu'da wait, mutex'te wait, öğeyi al, mutex'e signal, boş'a signal."
+        },
+        {
+          "bas": 287.3,
+          "son": 292.7,
+          "metin": "Burada çok kritik bir nokta var, dikkat edin. Sıra önemli."
+        },
+        {
+          "bas": 293.3,
+          "son": 299.5,
+          "metin": "Eğer üretici önce mutex'i alıp sonra boş'ta beklerse ne olur?"
+        },
+        {
+          "bas": 299.9,
+          "son": 309.7,
+          "metin": "Tampon doluysa üretici mutex'i tutarak bekler, tüketici de mutex'e giremez, kimse boş yer açamaz. Sistem kilitlenir."
+        },
+        {
+          "bas": 310.1,
+          "son": 319.0,
+          "metin": "İşte bu sebeple wait sırasına dikkat edin. Bunu gelecek hafta kilitlenme konusunda detaylı göreceğiz."
+        },
+        {
+          "bas": 319.9,
+          "son": 326.0,
+          "metin": "Bu soru vizede çıkar, sırayı yanlış yazanın puanı kırılır."
+        },
+        {
+          "bas": 327.0,
+          "son": 338.8,
+          "metin": "Özetleyelim: yarış durumu sorun, kritik bölge alan, semafor araç, üretici tüketici de klasik örnek. Haftaya kilitlenmede görüşürüz arkadaşlar."
+        }
+      ]
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 0.6,
+      "son": 9.9,
+      "metin": "Merhaba arkadaşlar, geçen hafta thread'lerin ortak veriyi paylaştığını söylemiştik. Bugün bunun doğurduğu problemi konuşacağız.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 2,
+      "bas": 11.1,
+      "son": 14.7,
+      "metin": "Şimdi tahtaya basit bir örnek yazıyorum.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 3,
+      "bas": 15.8,
+      "son": 24.3,
+      "metin": "İki thread var, ikisi de ortak bir sayaç değişkenini bir artırıyor. Sayaç artı artı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 4,
+      "bas": 25.1,
+      "son": 36.6,
+      "metin": "Bu tek satır gibi görünüyor ama makine dilinde üç adım: değeri saklayıcıya oku, bir artır, geri yaz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 5,
+      "bas": 36.9,
+      "son": 46.8,
+      "metin": "Şimdi bakın, birinci thread okudu, beş gördü. Tam o sırada bağlam değişti ve ikinci thread de beşi okudu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 6,
+      "bas": 47.1,
+      "son": 50.1,
+      "metin": "İkisi de artırıp altı yazdı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 7,
+      "bas": 50.7,
+      "son": 56.0,
+      "metin": "Oysa iki artırma yapıldı, sonuç yedi olmalıydı. Bir artış kayboldu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 8,
+      "bas": 56.2,
+      "son": 64.4,
+      "metin": "Buna yarış durumu diyoruz, İngilizcesi race condition. Sonuç, thread'lerin hangi sırayla çalıştığına bağlı oluyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 9,
+      "bas": 64.9,
+      "son": 76.3,
+      "metin": "Bu çok önemli arkadaşlar, yarış durumunun tanımını bilmeniz lazım. Bu sınavda kesin çıkar, vize sorusu olarak sorarım.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 10,
+      "bas": 76.4,
+      "son": 85.4,
+      "metin": "Çözüm için önce kritik bölge kavramını tanımlayalım. Kritik bölge, ortak veriye eriştiğiniz kod parçasıdır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 11,
+      "bas": 86.5,
+      "son": 97.5,
+      "metin": "Kural şu: bir anda yalnızca bir thread kritik bölgede olabilir. Buna karşılıklı dışlama, yani mutual exclusion diyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 12,
+      "bas": 97.8,
+      "son": 104.4,
+      "metin": "Bir çözümün doğru sayılması için üç şartı sağlaması gerekir. Birincisi karşılıklı dışlama.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 13,
+      "bas": 104.9,
+      "son": 112.3,
+      "metin": "İkincisi ilerleme: kritik bölgede kimse yoksa ve girmek isteyenler varsa, seçim sonsuza kadar ertelenmemeli.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 14,
+      "bas": 113.5,
+      "son": 124.6,
+      "metin": "Üçüncüsü sınırlı bekleme: bir thread girmek istedikten sonra, başkaları onun önüne sınırsız kez geçmemeli. Yani açlık olmayacak.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 15,
+      "bas": 125.6,
+      "son": 134.6,
+      "metin": "Bu üç şartı yazın: karşılıklı dışlama, ilerleme, sınırlı bekleme. Altını çizin, sınavda mutlaka isterim.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 16,
+      "bas": 135.8,
+      "son": 140.6,
+      "metin": "Şimdi çözüm araçlarına geliyoruz. Dijkstra bir semafor önerdi.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 17,
+      "bas": 140.7,
+      "son": 147.2,
+      "metin": "Semafor, tamsayı değeri olan ve iki atomik işlemle erişilen bir değişkendir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 18,
+      "bas": 147.8,
+      "son": 159.6,
+      "metin": "İki işlem var: wait, yani P işlemi; signal, yani V işlemi. Hollandacadan geliyorlar, o yüzden P ve V.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 19,
+      "bas": 159.7,
+      "son": 170.4,
+      "metin": "Wait işlemi semaforun değerini bir azaltır. Eğer değer negatife düşecekse thread bekleme kuyruğuna girip bloke olur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 20,
+      "bas": 170.9,
+      "son": 177.8,
+      "metin": "Signal işlemi değeri bir artırır ve eğer bekleyen biri varsa onlardan birini uyandırır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 21,
+      "bas": 178.6,
+      "son": 189.4,
+      "metin": "Bu işlemlerin atomik olması gerekir. Yani wait'in ortasında bölünme olamaz, yoksa semaforun kendisi yarış durumuna girer.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 22,
+      "bas": 190.2,
+      "son": 201.2,
+      "metin": "İki tür semafor var. Sayma semaforu, herhangi bir tamsayı değeri alabilir ve sınırlı sayıda kaynağı temsil eder.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 23,
+      "bas": 201.8,
+      "son": 212.6,
+      "metin": "İkili semafor sadece sıfır ya da bir olur. Bunu kilit gibi kullanabilirsiniz, o zaman ona mutex da diyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 24,
+      "bas": 212.7,
+      "son": 218.7,
+      "metin": "Kritik bölgeyi korumak için semaforu bir ile başlatıyorsunuz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 25,
+      "bas": 219.4,
+      "son": 222.9,
+      "metin": "Girişte wait, çıkışta signal çağırıyorsunuz. Bu kadar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 26,
+      "bas": 223.2,
+      "son": 233.1,
+      "metin": "Şimdi klasik bir problem: üretici tüketici problemi. Bir üretici var, öğeleri üretip sınırlı bir tampona koyuyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 27,
+      "bas": 234.0,
+      "son": 244.4,
+      "metin": "Bir de tüketici var, tampondan öğeleri alıp kullanıyor. Tampon dolduysa üretici beklemeli, boşsa tüketici beklemeli.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 28,
+      "bas": 245.0,
+      "son": 252.0,
+      "metin": "Bunun için üç semafor kullanıyoruz. Mutex, tampona erişimi korur, değeri bir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 29,
+      "bas": 252.9,
+      "son": 264.7,
+      "metin": "Boş, tamponda kaç boş yer var onu sayar; başlangıçta tampon boyutu kadar. Dolu da kaç öğe var onu sayar; başlangıçta sıfır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 30,
+      "bas": 265.9,
+      "son": 276.1,
+      "metin": "Üretici şunu yapıyor: önce boş üzerinde wait, sonra mutex üzerinde wait, öğeyi koy, mutex'e signal, dolu'ya signal.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 31,
+      "bas": 277.3,
+      "son": 286.3,
+      "metin": "Tüketici tersini yapıyor: dolu'da wait, mutex'te wait, öğeyi al, mutex'e signal, boş'a signal.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 32,
+      "bas": 287.3,
+      "son": 292.7,
+      "metin": "Burada çok kritik bir nokta var, dikkat edin. Sıra önemli.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.5
+    },
+    {
+      "no": 33,
+      "bas": 293.3,
+      "son": 299.5,
+      "metin": "Eğer üretici önce mutex'i alıp sonra boş'ta beklerse ne olur?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 34,
+      "bas": 299.9,
+      "son": 309.7,
+      "metin": "Tampon doluysa üretici mutex'i tutarak bekler, tüketici de mutex'e giremez, kimse boş yer açamaz. Sistem kilitlenir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.4
+    },
+    {
+      "no": 35,
+      "bas": 310.1,
+      "son": 319.0,
+      "metin": "İşte bu sebeple wait sırasına dikkat edin. Bunu gelecek hafta kilitlenme konusunda detaylı göreceğiz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.3
+    },
+    {
+      "no": 36,
+      "bas": 319.9,
+      "son": 326.0,
+      "metin": "Bu soru vizede çıkar, sırayı yanlış yazanın puanı kırılır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 37,
+      "bas": 327.0,
+      "son": 338.8,
+      "metin": "Özetleyelim: yarış durumu sorun, kritik bölge alan, semafor araç, üretici tüketici de klasik örnek. Haftaya kilitlenmede görüşürüz arkadaşlar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    }
+  ],
+  "ozet": "Bu derste thread'lerin ortak veri paylaşması durumunda ortaya çıkan yarış durumu (race condition) ve bunu engellemek için kullanılan kritik bölge kuralları anlatılmıştır. Geçerli bir senkronizasyon çözümünün karşılıklı dışlama, ilerleme ve sınırlı bekleme şartlarını karşılaması gerektiği vurgulanmıştır. Ayrıca senkronizasyon aracı olarak semaforlar, sayma ve ikili semafor (mutex) türleri ile üretici-tüketici problemindeki wait ve signal sıralamasının önemi incelenmiştir.",
+  "bolumler": [
+    {
+      "baslik": "Yarış Durumu ve Kritik Bölge Şartları",
+      "ozet": "Ortak veriye erişimdeki yarış durumu örneklendirilmiş, kritik bölge tanımı yapılmış ve çözümler için üç temel şart (karşılıklı dışlama, ilerleme, sınırlı bekleme) açıklanmıştır.",
+      "bas_no": 1,
+      "son_no": 15
+    },
+    {
+      "baslik": "Semafor Kavramı ve İşlemleri",
+      "ozet": "Dijkstra'nın önerdiği semafor değişkeni, atomik wait ve signal işlemleri ile sayma semaforu ve ikili semafor (mutex) kavramları işlenmiştir.",
+      "bas_no": 16,
+      "son_no": 25
+    },
+    {
+      "baslik": "Üretici-Tüketici Problemi ve Kilitlenme Riski",
+      "ozet": "Sınırlı tampon üzerinde üretici-tüketici problemi çözülmüş, semaforların (mutex, boş, dolu) wait işlemlerindeki sıranın sistem kilitlenmesini önlemedeki kritik rolü gösterilmiştir.",
+      "bas_no": 26,
+      "son_no": 37
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "Yarış Durumu (Race Condition)",
+      "tanim": "Çıktının thread'lerin hangi sırayla çalıştığına bağlı olarak değişmesi ve veride hatalı sonuç oluşması durumu."
+    },
+    {
+      "terim": "Kritik Bölge",
+      "tanim": "Ortak veriye erişilen ve aynı anda yalnızca tek bir thread'in çalışabileceği kod parçası."
+    },
+    {
+      "terim": "Karşılıklı Dışlama (Mutual Exclusion)",
+      "tanim": "Bir anda yalnızca bir thread'in kritik bölgede bulunabilmesi kuralı."
+    },
+    {
+      "terim": "İlerleme (Progress)",
+      "tanim": "Kritik bölgede kimse yoksa ve girmek isteyenler varsa, girecek thread seçiminin sonsuza kadar ertelenmemesi kuralı."
+    },
+    {
+      "terim": "Sınırlı Bekleme (Bounded Waiting)",
+      "tanim": "Bir thread girmek istedikten sonra diğer thread'lerin onun önüne sınırsız kez geçememesi kuralı."
+    },
+    {
+      "terim": "Semafor",
+      "tanim": "Tamsayı değeri olan ve yalnızca atomik wait (P) ve signal (V) işlemleriyle erişilen senkronizasyon değişkeni."
+    },
+    {
+      "terim": "İkili Semafor (Mutex)",
+      "tanim": "Yalnızca sıfır ya da bir değerini alabilen, kilit gibi kullanılan semafor türü."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "Bu çok önemli arkadaşlar, yarış durumunun tanımını bilmeniz lazım. Bu sınavda kesin çıkar, vize sorusu olarak sorarım.",
+      "neden": "Hoca 'önemli', 'sınavda çıkar' dedi; 'yarış' terimi derste 4 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.835,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 0.75,
+        "llm": 0.9
+      },
+      "segment_no": 9,
+      "zaman": "01:04"
+    },
+    {
+      "metin": "Çözüm için önce kritik bölge kavramını tanımlayalım. Kritik bölge, ortak veriye eriştiğiniz kod parçasıdır.",
+      "neden": "Hoca 'kritik' dedi; 'kritik' terimi derste 7 kez geçti",
+      "skor": 0.67,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.3
+      },
+      "segment_no": 10,
+      "zaman": "01:16"
+    },
+    {
+      "metin": "Kural şu: bir anda yalnızca bir thread kritik bölgede olabilir. Buna karşılıklı dışlama, yani mutual exclusion diyoruz.",
+      "neden": "Hoca 'kritik' dedi; 'thread' terimi derste 8 kez geçti",
+      "skor": 0.7,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.4
+      },
+      "segment_no": 11,
+      "zaman": "01:26"
+    },
+    {
+      "metin": "İkincisi ilerleme: kritik bölgede kimse yoksa ve girmek isteyenler varsa, seçim sonsuza kadar ertelenmemeli.",
+      "neden": "Hoca 'kritik' dedi; 'kritik' terimi derste 7 kez geçti",
+      "skor": 0.67,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.3
+      },
+      "segment_no": 13,
+      "zaman": "01:44"
+    },
+    {
+      "metin": "Bu üç şartı yazın: karşılıklı dışlama, ilerleme, sınırlı bekleme. Altını çizin, sınavda mutlaka isterim.",
+      "neden": "Hoca 'sınav', 'altını çizin', 'mutlaka' dedi; 'bekleme' terimi derste 5 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.97,
+      "sinyaller": {
+        "ipucu": 1.0,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 15,
+      "zaman": "02:05"
+    },
+    {
+      "metin": "Burada çok kritik bir nokta var, dikkat edin. Sıra önemli.",
+      "neden": "Hoca 'önemli', 'dikkat', 'kritik' dedi; 'kritik' terimi derste 7 kez geçti",
+      "skor": 0.85,
+      "sinyaller": {
+        "ipucu": 1.0,
+        "tekrar": 1.0,
+        "llm": 0.5
+      },
+      "segment_no": 32,
+      "zaman": "04:47"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Yarış durumu (race condition) nedir?",
+      "cevap": "Çalışma sonucunun thread'lerin çalışma sırasına bağlı olması ve ortak veride hatalı sonuçlara (örneğin bir artışın kaybolmasına) yol açması durumudur.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Kritik bölge çözümlerinin sağlaması gereken 3 temel şart nedir?",
+      "cevap": "Karşılıklı dışlama (mutual exclusion), ilerleme (progress) ve sınırlı bekleme (bounded waiting).",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Üretici-tüketici probleminde üretici wait işlemlerini yanlış sırayla (önce mutex, sonra boş) çağırırsa ne olur?",
+      "cevap": "Tampon doluysa üretici mutex'i elinde tutarak bekler, tüketici mutex'e giremediği için yer açamaz ve sistem kilitlenir.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Semafor üzerindeki wait (P) ve signal (V) işlemlerinin atomik olması neden gereklidir?",
+      "cevap": "İşlemlerin ortasında bölünme olmaması için gereklidir; aksi takdirde semaforun kendisi yarış durumuna girer.",
+      "tur": "klasik"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T12:23:59+03:00"
+}

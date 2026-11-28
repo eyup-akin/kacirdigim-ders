@@ -1,0 +1,706 @@
+{
+  "ders_id": "isletim-sistemleri",
+  "hafta": 1,
+  "baslik": "Süreçler, Süreç Durumları ve İş Parçacıkları (Thread)",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "Öğrenci 1",
+      "eklenme": "2026-11-28T12:21:10+03:00",
+      "sure_sn": 386.1,
+      "segmentler": [
+        {
+          "bas": 1.5,
+          "son": 10.7,
+          "metin": "Günaydın arkadaşlar, hadi başlayalım, herkes yerine otursun. Bugün işletim sistemlerinin en temel kavramından, yani süreçten başlıyoruz."
+        },
+        {
+          "bas": 11.3,
+          "son": 25.7,
+          "metin": "Şimdi bakın, program diskte duran pasif bir dosyadır. Süreç ise o programın çalışmakta olan hâlidir, yani belleğe yüklenmiş ve işlemciyi kullanan örneği."
+        },
+        {
+          "bas": 26.3,
+          "son": 34.4,
+          "metin": "Tahtaya yazıyorum: program pasif, süreç aktif. Bunu karıştıran çok oluyor, dikkat edin."
+        },
+        {
+          "bas": 34.6,
+          "son": 48.5,
+          "metin": "Aynı programı iki kere çalıştırırsanız ortada tek program ama iki ayrı süreç vardır, değil mi? Her birinin kendi belleği ve kendi durumu var."
+        },
+        {
+          "bas": 49.2,
+          "son": 59.3,
+          "metin": "Bir süreç bellekte dört bölümden oluşur. Kod bölümü, veri bölümü, yığın yani stack ve öbek yani heap."
+        },
+        {
+          "bas": 59.9,
+          "son": 71.9,
+          "metin": "Stack'te fonksiyon çağrılarının yerel değişkenleri ve dönüş adresleri durur. Heap'te ise çalışma zamanında dinamik olarak ayırdığınız bellek bulunur."
+        },
+        {
+          "bas": 72.4,
+          "son": 82.3,
+          "metin": "Şimdi sürecin durumlarına geçelim. Bunun altını çizin, çünkü bu sınavda kesin çıkar: süreç durumları ve geçişleri."
+        },
+        {
+          "bas": 82.9,
+          "son": 93.2,
+          "metin": "Beş durum var: yeni, hazır, çalışıyor, bekliyor ve sonlanmış. İngilizcesi new, ready, running, waiting, terminated."
+        },
+        {
+          "bas": 94.3,
+          "son": 106.4,
+          "metin": "Hazır durumundaki süreç işlemciyi bekliyor, yani sadece sıra ona gelsin istiyor. Bekleyen süreç ise bir G/Ç olayını, mesela diskten okumayı bekliyor."
+        },
+        {
+          "bas": 107.0,
+          "son": 112.2,
+          "metin": "Bu ikisini karıştırmayın arkadaşlar. Hazır, işlemci bekler; bekliyor, olay bekler."
+        },
+        {
+          "bas": 113.0,
+          "son": 118.4,
+          "metin": "Bunu bir daha söylüyorum, hazır ile bekliyor aynı şey değil."
+        },
+        {
+          "bas": 119.5,
+          "son": 129.5,
+          "metin": "Çalışıyor durumundan hazıra nasıl geçer? Zamanlayıcı kesmesi geldiğinde, yani süreç kendi zaman diliminin sonuna ulaştığında."
+        },
+        {
+          "bas": 130.1,
+          "son": 135.4,
+          "metin": "Çalışıyordan bekliyora ne zaman geçer? Süreç bir G/Ç isteği yaptığında."
+        },
+        {
+          "bas": 135.7,
+          "son": 140.7,
+          "metin": "Bekliyordan da doğrudan çalışıyora geçemez, önce hazıra döner."
+        },
+        {
+          "bas": 140.8,
+          "son": 151.6,
+          "metin": "Bu son cümleyi yazın: bekleyen süreç G/Ç bitince hazır kuyruğuna girer, çalışmaya doğrudan geçmez. Vize sorusu olarak sorarım bunu."
+        },
+        {
+          "bas": 151.9,
+          "son": 161.6,
+          "metin": "Şimdi işletim sistemi bu süreçleri nasıl takip ediyor? Süreç kontrol bloğu, kısaca PCB denen bir veri yapısıyla."
+        },
+        {
+          "bas": 162.1,
+          "son": 172.9,
+          "metin": "PCB'nin içinde süreç numarası, süreç durumu, program sayacı, işlemci saklayıcılarının değerleri, bellek bilgileri ve açık dosyalar gibi şeyler bulunur."
+        },
+        {
+          "bas": 173.9,
+          "son": 185.1,
+          "metin": "Bağlam değiştirme, yani context switch dediğimiz şey, işlemci bir süreçten diğerine geçerken eski sürecin PCB'sine durumu kaydedip yenisinin durumunu yüklemektir."
+        },
+        {
+          "bas": 185.7,
+          "son": 195.3,
+          "metin": "Bağlam değiştirme saf bir ek yüktür arkadaşlar. O sırada hiçbir kullanıcı işi yapılmıyor, sistem sadece geçiş yapıyor."
+        },
+        {
+          "bas": 196.4,
+          "son": 205.9,
+          "metin": "Bu yüzden çok sık bağlam değiştirirseniz sistem yavaşlar. Zaman dilimini çok küçük seçmenin bedeli budur."
+        },
+        {
+          "bas": 206.3,
+          "son": 212.8,
+          "metin": "Tamam, süreçleri anladık. Şimdi iş parçacıklarına, yani thread'lere geçiyoruz."
+        },
+        {
+          "bas": 214.0,
+          "son": 223.4,
+          "metin": "Thread, bir sürecin içindeki hafif yürütme birimidir. Aynı süreçteki thread'ler kod, veri ve açık dosyaları paylaşır."
+        },
+        {
+          "bas": 223.8,
+          "son": 236.6,
+          "metin": "Ama her thread'in kendi program sayacı, kendi saklayıcıları ve kendi stack'i vardır. Şunu aklınıza kazıyın: stack paylaşılmaz, heap paylaşılır."
+        },
+        {
+          "bas": 237.3,
+          "son": 246.5,
+          "metin": "Bu çok önemli bir ayrım. Dikkat, bu çok önemli. Yığın thread'e özel, öbek ise süreç içinde ortak."
+        },
+        {
+          "bas": 246.7,
+          "son": 257.8,
+          "metin": "Peki neden thread kullanıyoruz? Birincisi, yanıt verme süresi. Bir thread bloke olsa bile diğerleri çalışmaya devam eder."
+        },
+        {
+          "bas": 258.1,
+          "son": 266.8,
+          "metin": "İkincisi kaynak paylaşımı. Thread oluşturmak süreç oluşturmaktan çok daha ucuz, çünkü bellek kopyalamıyorsunuz."
+        },
+        {
+          "bas": 266.9,
+          "son": 273.6,
+          "metin": "Üçüncüsü ekonomi, dördüncüsü de çok çekirdekli işlemcilerde gerçek paralellikten yararlanmak."
+        },
+        {
+          "bas": 274.4,
+          "son": 283.5,
+          "metin": "Şimdi iki kavramı ayıralım: eşzamanlılık ve paralellik. Tek çekirdekte eşzamanlılık olabilir ama paralellik olmaz."
+        },
+        {
+          "bas": 284.6,
+          "son": 296.7,
+          "metin": "Eşzamanlılık, birden fazla işin ilerlemesi; paralellik ise aynı anda gerçekten çalışması. Bu ayrım sınavda kesin çıkar, altını çizin."
+        },
+        {
+          "bas": 297.8,
+          "son": 308.5,
+          "metin": "Thread modelleri de var: kullanıcı seviyesi thread ve çekirdek seviyesi thread. Kullanıcı thread'lerini çekirdek bilmez, kütüphane yönetir."
+        },
+        {
+          "bas": 309.1,
+          "son": 320.0,
+          "metin": "Kullanıcı seviyesinde bir thread sistem çağrısıyla bloke olursa, çekirdek bütün süreci bloke eder. Bu klasik bir dezavantaj."
+        },
+        {
+          "bas": 320.5,
+          "son": 330.5,
+          "metin": "Çekirdek thread'lerinde ise her thread ayrı zamanlanabilir, o yüzden bu sorun yok ama oluşturması biraz daha pahalı."
+        },
+        {
+          "bas": 330.7,
+          "son": 339.6,
+          "metin": "Bire bir, çoktan bire ve çoktan çoğa modelleri var. Linux ve Windows bire bir kullanıyor, hatırlayın."
+        },
+        {
+          "bas": 340.2,
+          "son": 350.8,
+          "metin": "Bir de fork dediğimiz sistem çağrısı var, Unix'te süreç oluşturur. Fork çağrısından sonra iki süreç olur, ebeveyn ve çocuk."
+        },
+        {
+          "bas": 351.8,
+          "son": 362.4,
+          "metin": "Fork, çocuk süreçte sıfır, ebeveynde ise çocuğun numarasını döndürür. Bu küçük detay hep soruluyor, not alın."
+        },
+        {
+          "bas": 362.5,
+          "son": 373.1,
+          "metin": "Ders sonunda küçük bir özet yapalım. Süreç, çalışan program; PCB onun kimliği; thread ise süreç içindeki hafif birim."
+        },
+        {
+          "bas": 373.6,
+          "son": 382.5,
+          "metin": "Gelecek hafta bu thread'ler aynı veriye aynı anda erişince ne olur, onu konuşacağız."
+        },
+        {
+          "bas": 383.1,
+          "son": 386.1,
+          "metin": "Semaforlar. İyi çalışmalar arkadaşlar."
+        }
+      ]
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 1.5,
+      "son": 10.7,
+      "metin": "Günaydın arkadaşlar, hadi başlayalım, herkes yerine otursun. Bugün işletim sistemlerinin en temel kavramından, yani süreçten başlıyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 2,
+      "bas": 11.3,
+      "son": 25.7,
+      "metin": "Şimdi bakın, program diskte duran pasif bir dosyadır. Süreç ise o programın çalışmakta olan hâlidir, yani belleğe yüklenmiş ve işlemciyi kullanan örneği.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 3,
+      "bas": 26.3,
+      "son": 34.4,
+      "metin": "Tahtaya yazıyorum: program pasif, süreç aktif. Bunu karıştıran çok oluyor, dikkat edin.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 4,
+      "bas": 34.6,
+      "son": 48.5,
+      "metin": "Aynı programı iki kere çalıştırırsanız ortada tek program ama iki ayrı süreç vardır, değil mi? Her birinin kendi belleği ve kendi durumu var.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 5,
+      "bas": 49.2,
+      "son": 59.3,
+      "metin": "Bir süreç bellekte dört bölümden oluşur. Kod bölümü, veri bölümü, yığın yani stack ve öbek yani heap.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 6,
+      "bas": 59.9,
+      "son": 71.9,
+      "metin": "Stack'te fonksiyon çağrılarının yerel değişkenleri ve dönüş adresleri durur. Heap'te ise çalışma zamanında dinamik olarak ayırdığınız bellek bulunur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 7,
+      "bas": 72.4,
+      "son": 82.3,
+      "metin": "Şimdi sürecin durumlarına geçelim. Bunun altını çizin, çünkü bu sınavda kesin çıkar: süreç durumları ve geçişleri.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 8,
+      "bas": 82.9,
+      "son": 93.2,
+      "metin": "Beş durum var: yeni, hazır, çalışıyor, bekliyor ve sonlanmış. İngilizcesi new, ready, running, waiting, terminated.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 9,
+      "bas": 94.3,
+      "son": 106.4,
+      "metin": "Hazır durumundaki süreç işlemciyi bekliyor, yani sadece sıra ona gelsin istiyor. Bekleyen süreç ise bir G/Ç olayını, mesela diskten okumayı bekliyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 10,
+      "bas": 107.0,
+      "son": 112.2,
+      "metin": "Bu ikisini karıştırmayın arkadaşlar. Hazır, işlemci bekler; bekliyor, olay bekler.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 11,
+      "bas": 113.0,
+      "son": 118.4,
+      "metin": "Bunu bir daha söylüyorum, hazır ile bekliyor aynı şey değil.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.6
+    },
+    {
+      "no": 12,
+      "bas": 119.5,
+      "son": 129.5,
+      "metin": "Çalışıyor durumundan hazıra nasıl geçer? Zamanlayıcı kesmesi geldiğinde, yani süreç kendi zaman diliminin sonuna ulaştığında.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 13,
+      "bas": 130.1,
+      "son": 135.4,
+      "metin": "Çalışıyordan bekliyora ne zaman geçer? Süreç bir G/Ç isteği yaptığında.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 14,
+      "bas": 135.7,
+      "son": 140.7,
+      "metin": "Bekliyordan da doğrudan çalışıyora geçemez, önce hazıra döner.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.6
+    },
+    {
+      "no": 15,
+      "bas": 140.8,
+      "son": 151.6,
+      "metin": "Bu son cümleyi yazın: bekleyen süreç G/Ç bitince hazır kuyruğuna girer, çalışmaya doğrudan geçmez. Vize sorusu olarak sorarım bunu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 1.0
+    },
+    {
+      "no": 16,
+      "bas": 151.9,
+      "son": 161.6,
+      "metin": "Şimdi işletim sistemi bu süreçleri nasıl takip ediyor? Süreç kontrol bloğu, kısaca PCB denen bir veri yapısıyla.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 17,
+      "bas": 162.1,
+      "son": 172.9,
+      "metin": "PCB'nin içinde süreç numarası, süreç durumu, program sayacı, işlemci saklayıcılarının değerleri, bellek bilgileri ve açık dosyalar gibi şeyler bulunur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 18,
+      "bas": 173.9,
+      "son": 185.1,
+      "metin": "Bağlam değiştirme, yani context switch dediğimiz şey, işlemci bir süreçten diğerine geçerken eski sürecin PCB'sine durumu kaydedip yenisinin durumunu yüklemektir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 19,
+      "bas": 185.7,
+      "son": 195.3,
+      "metin": "Bağlam değiştirme saf bir ek yüktür arkadaşlar. O sırada hiçbir kullanıcı işi yapılmıyor, sistem sadece geçiş yapıyor.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 20,
+      "bas": 196.4,
+      "son": 205.9,
+      "metin": "Bu yüzden çok sık bağlam değiştirirseniz sistem yavaşlar. Zaman dilimini çok küçük seçmenin bedeli budur.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 21,
+      "bas": 206.3,
+      "son": 212.8,
+      "metin": "Tamam, süreçleri anladık. Şimdi iş parçacıklarına, yani thread'lere geçiyoruz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 22,
+      "bas": 214.0,
+      "son": 223.4,
+      "metin": "Thread, bir sürecin içindeki hafif yürütme birimidir. Aynı süreçteki thread'ler kod, veri ve açık dosyaları paylaşır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 23,
+      "bas": 223.8,
+      "son": 236.6,
+      "metin": "Ama her thread'in kendi program sayacı, kendi saklayıcıları ve kendi stack'i vardır. Şunu aklınıza kazıyın: stack paylaşılmaz, heap paylaşılır.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 24,
+      "bas": 237.3,
+      "son": 246.5,
+      "metin": "Bu çok önemli bir ayrım. Dikkat, bu çok önemli. Yığın thread'e özel, öbek ise süreç içinde ortak.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 25,
+      "bas": 246.7,
+      "son": 257.8,
+      "metin": "Peki neden thread kullanıyoruz? Birincisi, yanıt verme süresi. Bir thread bloke olsa bile diğerleri çalışmaya devam eder.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 26,
+      "bas": 258.1,
+      "son": 266.8,
+      "metin": "İkincisi kaynak paylaşımı. Thread oluşturmak süreç oluşturmaktan çok daha ucuz, çünkü bellek kopyalamıyorsunuz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 27,
+      "bas": 266.9,
+      "son": 273.6,
+      "metin": "Üçüncüsü ekonomi, dördüncüsü de çok çekirdekli işlemcilerde gerçek paralellikten yararlanmak.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 28,
+      "bas": 274.4,
+      "son": 283.5,
+      "metin": "Şimdi iki kavramı ayıralım: eşzamanlılık ve paralellik. Tek çekirdekte eşzamanlılık olabilir ama paralellik olmaz.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 29,
+      "bas": 284.6,
+      "son": 296.7,
+      "metin": "Eşzamanlılık, birden fazla işin ilerlemesi; paralellik ise aynı anda gerçekten çalışması. Bu ayrım sınavda kesin çıkar, altını çizin.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 30,
+      "bas": 297.8,
+      "son": 308.5,
+      "metin": "Thread modelleri de var: kullanıcı seviyesi thread ve çekirdek seviyesi thread. Kullanıcı thread'lerini çekirdek bilmez, kütüphane yönetir.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 31,
+      "bas": 309.1,
+      "son": 320.0,
+      "metin": "Kullanıcı seviyesinde bir thread sistem çağrısıyla bloke olursa, çekirdek bütün süreci bloke eder. Bu klasik bir dezavantaj.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 32,
+      "bas": 320.5,
+      "son": 330.5,
+      "metin": "Çekirdek thread'lerinde ise her thread ayrı zamanlanabilir, o yüzden bu sorun yok ama oluşturması biraz daha pahalı.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 33,
+      "bas": 330.7,
+      "son": 339.6,
+      "metin": "Bire bir, çoktan bire ve çoktan çoğa modelleri var. Linux ve Windows bire bir kullanıyor, hatırlayın.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 34,
+      "bas": 340.2,
+      "son": 350.8,
+      "metin": "Bir de fork dediğimiz sistem çağrısı var, Unix'te süreç oluşturur. Fork çağrısından sonra iki süreç olur, ebeveyn ve çocuk.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 35,
+      "bas": 351.8,
+      "son": 362.4,
+      "metin": "Fork, çocuk süreçte sıfır, ebeveynde ise çocuğun numarasını döndürür. Bu küçük detay hep soruluyor, not alın.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 36,
+      "bas": 362.5,
+      "son": 373.1,
+      "metin": "Ders sonunda küçük bir özet yapalım. Süreç, çalışan program; PCB onun kimliği; thread ise süreç içindeki hafif birim.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.2
+    },
+    {
+      "no": 37,
+      "bas": 373.6,
+      "son": 382.5,
+      "metin": "Gelecek hafta bu thread'ler aynı veriye aynı anda erişince ne olur, onu konuşacağız.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    },
+    {
+      "no": 38,
+      "bas": 383.1,
+      "son": 386.1,
+      "metin": "Semaforlar. İyi çalışmalar arkadaşlar.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.1
+    }
+  ],
+  "ozet": "Bu derste işletim sistemlerindeki süreç (process) ve iş parçacığı (thread) temel kavramları işlenmiştir. Programın diskteki pasif bir dosya, sürecin ise bellekte çalışan aktif bir örnek olduğu belirtilmiş ve süreçlerin beş durumu ile geçiş kuralları açıklanmıştır. Süreç Kontrol Bloğu (PCB) ve bağlam değiştirme (context switch) mantığı aktarıldıktan sonra, thread yapısı, stack-heap paylaşımı farkları, eşzamanlılık ile paralellik arasındaki ayrım ve Unix'teki fork sistem çağrısı ele alınmıştır.",
+  "bolumler": [
+    {
+      "baslik": "Süreç Kavramı ve Bellek Yapısı",
+      "ozet": "Program ile süreç arasındaki temel fark anlatılmış, bir sürecin bellekte kod, veri, stack ve heap olmak üzere dört bölümden oluştuğu ifade edilmiştir.",
+      "bas_no": 1,
+      "son_no": 6
+    },
+    {
+      "baslik": "Süreç Durumları ve Geçişler",
+      "ozet": "Sürecin yeni, hazır, çalışıyor, bekliyor ve sonlanmış durumları açıklanmış; hazır ve bekliyor durumları arasındaki farklar ile kesme ve G/Ç sonrası durum geçişleri detaylandırılmıştır.",
+      "bas_no": 7,
+      "son_no": 15
+    },
+    {
+      "baslik": "Süreç Kontrol Bloğu (PCB) ve Bağlam Değiştirme",
+      "ozet": "İşletim sisteminin süreçleri izlemek için PCB yapısını kullandığı belirtilmiş, bağlam değiştirmenin getirdiği ek yük ve zaman dilimi seçimi tartışılmıştır.",
+      "bas_no": 16,
+      "son_no": 20
+    },
+    {
+      "baslik": "İş Parçacıkları (Thread), Eşzamanlılık ve Paralellik",
+      "ozet": "Thread kavramı, stack'in thread'e özel ancak heap'in ortak olması kuralı, thread kullanmanın avantajları, eşzamanlılık-paralellik farkı ve kullanıcı/çekirdek seviyesi thread modelleri incelenmiştir.",
+      "bas_no": 21,
+      "son_no": 33
+    },
+    {
+      "baslik": "Fork Sistem Çağrısı ve Kapanış",
+      "ozet": "Unix sistemlerinde süreç oluşturan fork sistem çağrısının ebeveyn ve çocuk süreçteki dönüş değerleri açıklanmış ve haftalık ders özeti tamamlanmıştır.",
+      "bas_no": 34,
+      "son_no": 38
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "Süreç (Process)",
+      "tanim": "Diskte duran pasif bir programın belleğe yüklenmiş ve işlemciyi kullanan çalışmakta olan aktif örneğidir."
+    },
+    {
+      "terim": "Süreç Kontrol Bloğu (PCB)",
+      "tanim": "İşletim sisteminin süreci takip edebilmesini sağlayan; süreç numarası, durumu, program sayacı, saklayıcı değerleri ve bellek bilgilerini barındıran veri yapısıdır."
+    },
+    {
+      "terim": "Bağlam Değiştirme (Context Switch)",
+      "tanim": "İşlemci bir süreçten diğerine geçerken eski sürecin PCB'sine durumu kaydedip yeni sürecin durumunu PCB'den yükleme işlemidir."
+    },
+    {
+      "terim": "İş Parçacığı (Thread)",
+      "tanim": "Bir sürecin içindeki hafif yürütme birimidir."
+    },
+    {
+      "terim": "Eşzamanlılık (Concurrency)",
+      "tanim": "Birden fazla işin zaman içinde ilerlemesi durumudur."
+    },
+    {
+      "terim": "Paralellik (Parallelism)",
+      "tanim": "Birden fazla işin aynı anda gerçekten çalışması durumudur."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "Tahtaya yazıyorum: program pasif, süreç aktif. Bunu karıştıran çok oluyor, dikkat edin.",
+      "neden": "Hoca 'dikkat' dedi; 'süreç' terimi derste 19 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.79,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.7
+      },
+      "segment_no": 3,
+      "zaman": "00:26"
+    },
+    {
+      "metin": "Şimdi sürecin durumlarına geçelim. Bunun altını çizin, çünkü bu sınavda kesin çıkar: süreç durumları ve geçişleri.",
+      "neden": "Hoca 'sınavda çıkar', 'altını çizin' dedi; 'süreç' terimi derste 19 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.91,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 7,
+      "zaman": "01:12"
+    },
+    {
+      "metin": "Bu son cümleyi yazın: bekleyen süreç G/Ç bitince hazır kuyruğuna girer, çalışmaya doğrudan geçmez. Vize sorusu olarak sorarım bunu.",
+      "neden": "Hoca 'sınavda çıkar' dedi; 'süreç' terimi derste 19 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.88,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 1.0
+      },
+      "segment_no": 15,
+      "zaman": "02:20"
+    },
+    {
+      "metin": "Bu çok önemli bir ayrım. Dikkat, bu çok önemli. Yığın thread'e özel, öbek ise süreç içinde ortak.",
+      "neden": "Hoca 'önemli', 'dikkat' dedi; 'süreç' terimi derste 19 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.91,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 24,
+      "zaman": "03:57"
+    },
+    {
+      "metin": "Eşzamanlılık, birden fazla işin ilerlemesi; paralellik ise aynı anda gerçekten çalışması. Bu ayrım sınavda kesin çıkar, altını çizin.",
+      "neden": "Hoca 'sınavda çıkar', 'altını çizin' dedi; 'aynı' terimi derste 6 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.91,
+      "sinyaller": {
+        "ipucu": 0.85,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 29,
+      "zaman": "04:44"
+    },
+    {
+      "metin": "Fork, çocuk süreçte sıfır, ebeveynde ise çocuğun numarasını döndürür. Bu küçük detay hep soruluyor, not alın.",
+      "neden": "Hoca 'not alın' dedi; 'süreçten' terimi derste 4 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.775,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 0.75,
+        "llm": 0.9
+      },
+      "segment_no": 35,
+      "zaman": "05:51"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "G/Ç işlemi (örneğin diskten okuma) tamamlanan bekleyen bir süreç, bu işlem bittikten sonra doğrudan çalışıyor (running) durumuna geçebilir mi? Neden?",
+      "cevap": "Geçemez. Bekleyen süreç G/Ç işlemi tamamlanınca doğrudan çalışıyor durumuna geçmez, öncelikle hazır (ready) kuyruğuna girer ve işlemci sırası bekler.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Bir süreç içerisindeki thread'lerin paylaştığı ve paylaşmadığı bellek alanları hakkında ne söylenebilir?",
+      "cevap": "Thread'ler kod, veri ve öbek (heap) alanlarını süreç içerisinde ortak paylaşır; ancak her thread'in kendi yığını (stack), kendi program sayacı ve saklayıcıları bulunur.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Unix sistemlerinde fork sistem çağrısı çağrıldıktan sonra ebeveyn ve çocuk süreçlerde sırasıyla hangi değerler döner?",
+      "cevap": "Fork çağrısı çocuk süreç içerisinde 0 (sıfır) değerini döndürürken, ebeveyn süreç içerisinde çocuğun süreç numarasını döndürür.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Tek çekirdekli bir işlemci sisteminde eşzamanlılık (concurrency) sağlanabilir fakat paralellik (parallelism) sağlanamaz.",
+      "cevap": "Doğru. Dersteki açıklamaya göre tek çekirdekte işlerin ilerlemesi anlamında eşzamanlılık olabilir ancak aynı anda gerçekten çalışma anlamında paralellik olamaz.",
+      "tur": "dogru_yanlis"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T12:21:50+03:00"
+}

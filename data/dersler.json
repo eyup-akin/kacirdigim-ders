@@ -1,0 +1,20 @@
+[
+  {
+    "id": "isletim-sistemleri",
+    "ad": "İşletim Sistemleri",
+    "hoca": "Dr. Öğr. Üyesi A. Yılmaz",
+    "renk": "#f97316"
+  },
+  {
+    "id": "veritabani",
+    "ad": "Veritabanı Yönetim Sistemleri",
+    "hoca": "Doç. Dr. M. Kaya",
+    "renk": "#3b82f6"
+  },
+  {
+    "id": "algoritmalar",
+    "ad": "Algoritmalar",
+    "hoca": "Prof. Dr. S. Demir",
+    "renk": "#22c55e"
+  }
+]
