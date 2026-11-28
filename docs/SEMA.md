@@ -84,3 +84,51 @@ Frontend `frontend/` altında statik dosyalar; backend bunları `/` adresinden s
 ## Ortam (.env)
 `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBED_MODEL`, `STT_URL`, `STT_MODEL`.
 STT için önce tünel: `ssh -f -N -L 8010:172.18.0.3:8000 akin@92.5.124.250`.
+
+---
+
+## v2 eklemeleri (12:40) — uzun ders, iş kuyruğu, tahta fotoğrafı
+
+### Uzun ders: arka plan işi
+`POST /api/dersler/{ders_id}/haftalar/{hafta}/kayit` artık **hemen** döner (bekletmez):
+```json
+{"is_id": "a1b2c3", "durum": "kuyrukta"}
+```
+Backend sesi ffmpeg ile ~5 dk'lık parçalara böler (yalnız geçici dizinde), parçaları sırayla Whisper'a gönderir, zaman damgalarını kaydırarak birleştirir, **her parça yazıya dökülünce o parçanın sesini siler**, sonunda tüm geçici dosyaları siler. Sonra analiz, vurgu, indeks.
+
+`GET /api/isler/{is_id}`:
+```json
+{"is_id": "a1b2c3", "durum": "yazıya_dokuluyor",
+ "ilerleme": 0.4,
+ "adimlar": ["Ses alındı (48 MB, geçici)", "5 parçaya bölündü", "Parça 1/5 yazıya döküldü, sesi silindi", "..."],
+ "ses_silindi": false,
+ "hata": null,
+ "hafta": null}
+```
+- `durum`: `kuyrukta` → `yazıya_dokuluyor` → `analiz` → `tamam` | `hata`
+- `ilerleme`: 0–1. Yazıya dökme 0–0.7, analiz 0.7–0.95, kayıt 1.0.
+- `ses_silindi: true` yalnız tüm ses parçaları silinince.
+- `tamam` olunca `hafta` tam hafta JSON'u.
+- Frontend 2 sn'de bir sorgular.
+
+`GET /api/isler` → son işlerin listesi (en yeni üstte).
+
+### Tahta fotoğrafı
+`POST /api/dersler/{ders_id}/haftalar/{hafta}/foto` (multipart `foto`, `kaynak`) → `{"is_id": ...}` (aynı iş kuyruğu).
+Gemini görsel modeli tahtayı okur: yazılar, formüller, şema açıklaması. Hafta JSON'una:
+```json
+"tahta": [{"id": "t1", "kaynak": "Öğrenci 2", "eklenme": "...", "dosya": "/medya/<ders_id>/hafta-03/t1.jpg",
+           "baslik": "Bankacı algoritması örneği", "metin": "Tahtadaki yazılar/formüller (Markdown)",
+           "aciklama": "Şemanın ne anlattığı, derste hangi konuyla ilgili olduğu",
+           "ilgili_segment_no": 18}]
+```
+- Fotoğraf `data/medya/` altında saklanır (tahta fotoğrafı kişisel veri değildir; yüz varsa kullanıcı sorumlu — arayüzde uyarı).
+- `GET /medya/...` statik sunulur.
+- Tahta içeriği arama indeksine de eklenir.
+- Hafta sonradan yeniden analiz edilirse `tahta` korunur.
+
+### Demo sıfırlama
+`DELETE /api/dersler/{ders_id}/haftalar/{hafta}` → hafta dosyası, medyası ve indeks parçaları silinir.
+
+### PDF
+Backend'de yok; frontend tarafında (yazdırma CSS'i + "PDF indir" butonu, `window.print()` ya da istemci tarafı kütüphane).
