@@ -1,0 +1,6 @@
+{"id": "algoritmalar", "ad": "Algoritmalar", "hoca": "Prof. Dr. Örnek Hoca", "renk": "#10b981",
+ "haftalar": [
+  {"hafta": 1, "baslik": "Asimptotik Analiz", "ozet": "Büyük O, Omega ve Theta gösterimleri.", "kayit_sayisi": 2},
+  {"hafta": 2, "baslik": "Sıralama Algoritmaları", "ozet": "Merge sort, quick sort ve karmaşıklıkları.", "kayit_sayisi": 3},
+  {"hafta": 3, "baslik": "Graf Algoritmaları", "ozet": "BFS, DFS ve Dijkstra en kısa yol algoritması.", "kayit_sayisi": 1}
+ ]}

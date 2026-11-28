@@ -1,0 +1,8 @@
+{"tahmin_ders": {"id": "isletim-sistemleri", "ad": "İşletim Sistemleri", "guven": 0.87},
+ "ozet": "Kilitlenme, kilitlenmenin dört koşulundan (karşılıklı dışlama, tut ve bekle, kesintisizlik, döngüsel bekleme) en az biri ortadan kaldırılarak önlenir. Örneğin kaynaklara sıra numarası vermek döngüsel beklemeyi engeller. Kaçınma için Banker algoritması kullanılır. Konu İşletim Sistemleri 3. haftada işlendi; Veritabanı 3. haftada da işlem kilitlenmesi olarak geçiyor.",
+ "haftalar": [
+  {"ders_id": "isletim-sistemleri", "hafta": 3, "baslik": "Kilitlenme (Deadlock)", "alinti": "Kilitlenmeyi önlemek için bu dört koşuldan en az birini ortadan kaldırmamız yeterli.", "skor": 0.91, "segment_no": 8},
+  {"ders_id": "isletim-sistemleri", "hafta": 3, "baslik": "Kilitlenme (Deadlock)", "alinti": "Kaynaklara bir sıra numarası verip süreçlerin kaynakları yalnızca artan sırada istemesini sağlarsak döngüsel bekleme oluşamaz.", "skor": 0.86, "segment_no": 9},
+  {"ders_id": "veritabani", "hafta": 3, "baslik": "İşlemler ve Eşzamanlılık", "alinti": "İki işlem birbirinin kilidini beklerse veritabanında da kilitlenme olur; zaman aşımı ile çözülür.", "skor": 0.64, "segment_no": 12},
+  {"ders_id": "isletim-sistemleri", "hafta": 2, "baslik": "CPU Zamanlama", "alinti": "Açlık ile kilitlenmeyi karıştırmayın; açlıkta süreç ilerleyebilir ama sırası gelmez.", "skor": 0.48, "segment_no": 20}
+ ]}

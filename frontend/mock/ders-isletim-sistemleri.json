@@ -1,0 +1,6 @@
+{"id": "isletim-sistemleri", "ad": "İşletim Sistemleri", "hoca": "Dr. Öğr. Üyesi Örnek Hoca", "renk": "#f97316",
+ "haftalar": [
+  {"hafta": 1, "baslik": "Süreçler ve İş Parçacıkları", "ozet": "Süreç kavramı, süreç durumları, PCB ve iş parçacıklarının süreçlerden farkı anlatıldı.", "kayit_sayisi": 2},
+  {"hafta": 2, "baslik": "CPU Zamanlama", "ozet": "FCFS, SJF, Round Robin ve öncelik tabanlı zamanlama algoritmaları örneklerle karşılaştırıldı.", "kayit_sayisi": 3},
+  {"hafta": 3, "baslik": "Kilitlenme (Deadlock)", "ozet": "Kilitlenmenin dört koşulu, önleme, kaçınma (Banker algoritması) ve tespit yöntemleri işlendi.", "kayit_sayisi": 2}
+ ]}

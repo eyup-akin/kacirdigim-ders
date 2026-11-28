@@ -1,0 +1,60 @@
+{
+  "ders_id": "isletim-sistemleri",
+  "hafta": 3,
+  "baslik": "Kilitlenme (Deadlock)",
+  "kayitlar": [
+    {"id": "k1", "kaynak": "Öğrenci 1", "eklenme": "2026-11-28T12:30:00+03:00", "sure_sn": 182.4, "segmentler": [{"bas": 0.0, "son": 6.1, "metin": "Arkadaşlar bugün kilitlenme konusuna giriyoruz."}]},
+    {"id": "k2", "kaynak": "Öğrenci 2", "eklenme": "2026-11-28T12:34:00+03:00", "sure_sn": 175.0, "segmentler": [{"bas": 0.0, "son": 5.0, "metin": "Bugün kilitlenme konusu."}]}
+  ],
+  "birlesik_metin": [
+    {"no": 1, "bas": 0.0, "son": 6.1, "metin": "Arkadaşlar bugün kilitlenme, yani deadlock konusuna giriyoruz.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 2, "bas": 6.1, "son": 14.8, "metin": "Kilitlenme, iki ya da daha fazla sürecin birbirinin tuttuğu kaynağı sonsuza kadar beklemesidir.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 3, "bas": 14.8, "son": 24.0, "metin": "Bir kilitlenmenin oluşması için dört koşulun aynı anda sağlanması gerekir. Bunu iyi not edin, sınavda mutlaka çıkar.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 4, "bas": 24.0, "son": 31.5, "metin": "Birincisi karşılıklı dışlama: kaynak aynı anda yalnızca bir süreç tarafından kullanılabilir.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 5, "bas": 31.5, "son": 39.2, "metin": "İkincisi tut ve bekle: süreç bir kaynağı tutarken başka bir kaynağı bekler.", "kaynak": "k2", "tamamlandi": true},
+    {"no": 6, "bas": 39.2, "son": 46.0, "metin": "Üçüncüsü kesintisizlik: kaynak süreçten zorla geri alınamaz.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 7, "bas": 46.0, "son": 54.7, "metin": "Dördüncüsü döngüsel bekleme: süreçler bir halka şeklinde birbirini bekler.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 8, "bas": 54.7, "son": 66.3, "metin": "Kilitlenmeyi önlemek için bu dört koşuldan en az birini ortadan kaldırmamız yeterli. Tekrar ediyorum, en az birini.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 9, "bas": 66.3, "son": 78.0, "metin": "Örneğin kaynaklara bir sıra numarası verip süreçlerin kaynakları yalnızca artan sırada istemesini sağlarsak döngüsel bekleme oluşamaz.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 10, "bas": 78.0, "son": 90.5, "metin": "Kaçınma yaklaşımında ise sistem her istekte güvenli durumda kalıp kalmayacağını kontrol eder. Burada Banker algoritması kullanılır.", "kaynak": "k2", "tamamlandi": true},
+    {"no": 11, "bas": 90.5, "son": 104.0, "metin": "Banker algoritmasında Max, Allocation ve Need matrisleri var. Need eşittir Max eksi Allocation. Bu formül çok önemli, vize sorusu olarak düşünün.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 12, "bas": 104.0, "son": 118.2, "metin": "Güvenli dizi bulunabiliyorsa sistem güvenli durumdadır. Güvensiz durum her zaman kilitlenme demek değildir ama kilitlenme riski vardır.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 13, "bas": 118.2, "son": 131.0, "metin": "Tespit yaklaşımında kilitlenmenin olmasına izin verilir, kaynak atama grafında döngü aranır.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 14, "bas": 131.0, "son": 145.6, "metin": "Kurtarma için ya süreçlerden biri sonlandırılır ya da kaynak zorla geri alınır. Hangi sürecin kurban seçileceği ayrı bir problemdir.", "kaynak": "k2", "tamamlandi": true},
+    {"no": 15, "bas": 145.6, "son": 158.0, "metin": "Pratikte Windows ve Linux gibi sistemler çoğunlukla kilitlenmeyi görmezden gelir; buna devekuşu yaklaşımı denir.", "kaynak": "k1", "tamamlandi": false},
+    {"no": 16, "bas": 158.0, "son": 171.0, "metin": "Önümüzdeki hafta bellek yönetimine geçeceğiz. Banker algoritmasından bir örnek çözmeden gelmeyin.", "kaynak": "k1", "tamamlandi": false}
+  ],
+  "ozet": "Kilitlenme, süreçlerin birbirinin tuttuğu kaynağı sonsuza kadar beklemesidir. Oluşması için karşılıklı dışlama, tut ve bekle, kesintisizlik ve döngüsel bekleme koşullarının dördü birden sağlanmalıdır. Önleme bu koşullardan birini kırar; kaçınma Banker algoritmasıyla güvenli durumu korur; tespit ise kaynak atama grafında döngü arar. Pratikte çoğu işletim sistemi devekuşu yaklaşımını kullanır.",
+  "bolumler": [
+    {"baslik": "Tanım ve dört koşul", "ozet": "Kilitlenmenin tanımı ve Coffman koşulları.", "bas_no": 1, "son_no": 7},
+    {"baslik": "Önleme", "ozet": "Koşullardan birini kırmak; kaynak sıralaması.", "bas_no": 8, "son_no": 9},
+    {"baslik": "Kaçınma: Banker algoritması", "ozet": "Güvenli durum, Max/Allocation/Need.", "bas_no": 10, "son_no": 12},
+    {"baslik": "Tespit ve kurtarma", "ozet": "Atama grafı, kurban seçimi, devekuşu yaklaşımı.", "bas_no": 13, "son_no": 16}
+  ],
+  "kavramlar": [
+    {"terim": "Kilitlenme (Deadlock)", "tanim": "Süreçlerin birbirinin tuttuğu kaynağı sonsuza dek beklemesi."},
+    {"terim": "Karşılıklı dışlama", "tanim": "Bir kaynağı aynı anda tek sürecin kullanabilmesi."},
+    {"terim": "Döngüsel bekleme", "tanim": "Süreçlerin halka şeklinde birbirini beklemesi."},
+    {"terim": "Banker algoritması", "tanim": "Her istekte sistemin güvenli durumda kalıp kalmayacağını kontrol eden kaçınma algoritması."},
+    {"terim": "Güvenli durum", "tanim": "Tüm süreçlerin bitebileceği bir sıranın (güvenli dizi) bulunduğu durum."},
+    {"terim": "Devekuşu yaklaşımı", "tanim": "Kilitlenme problemini görmezden gelmek."}
+  ],
+  "vurgular": [
+    {"metin": "Bir kilitlenmenin oluşması için dört koşulun aynı anda sağlanması gerekir.", "neden": "Hoca 'sınavda mutlaka çıkar' dedi; dört koşul ders boyunca 5 kez anıldı.", "skor": 0.94, "sinyaller": {"ipucu": 1.0, "tekrar": 0.8, "llm": 0.95}, "segment_no": 3, "zaman": "00:14"},
+    {"metin": "Need = Max − Allocation", "neden": "Hoca 'vize sorusu olarak düşünün' dedi; formül iki kez tekrarlandı.", "skor": 0.89, "sinyaller": {"ipucu": 0.9, "tekrar": 0.6, "llm": 0.9}, "segment_no": 11, "zaman": "01:30"},
+    {"metin": "Kilitlenmeyi önlemek için dört koşuldan en az birini kaldırmak yeterli.", "neden": "Hoca 'tekrar ediyorum' diyerek vurguladı.", "skor": 0.78, "sinyaller": {"ipucu": 0.7, "tekrar": 0.7, "llm": 0.85}, "segment_no": 8, "zaman": "00:54"},
+    {"metin": "Banker algoritmasından bir örnek çözmeden gelmeyin.", "neden": "Ödev niteliğinde uyarı; sınav öncesi pratik önerildi.", "skor": 0.61, "sinyaller": {"ipucu": 0.6, "tekrar": 0.4, "llm": 0.7}, "segment_no": 16, "zaman": "02:38"}
+  ],
+  "sorular": [
+    {"soru": "Kilitlenmenin oluşması için gereken dört koşul nedir?", "cevap": "Karşılıklı dışlama, tut ve bekle, kesintisizlik, döngüsel bekleme.", "tur": "klasik"},
+    {"soru": "Banker algoritmasında Need matrisi nasıl hesaplanır?", "cevap": "Need = Max − Allocation.", "tur": "klasik"},
+    {"soru": "Güvensiz durum her zaman kilitlenme midir?", "cevap": "Hayır. Güvensiz durum kilitlenme riski taşır ama kilitlenme olduğu anlamına gelmez.", "tur": "doğru-yanlış"},
+    {"soru": "Kaynaklara sıra numarası vermek hangi koşulu kırar?", "cevap": "Döngüsel beklemeyi.", "tur": "klasik"}
+  ],
+  "tamamlamalar": [
+    {"segment_no": 5, "aciklama": "Kayıt 1'de gürültü vardı, Kayıt 2'den tamamlandı"},
+    {"segment_no": 10, "aciklama": "Kayıt 1'de bu kısım kesik, Kayıt 2'den tamamlandı"},
+    {"segment_no": 14, "aciklama": "Kayıt 1'de anlaşılmıyordu, Kayıt 2'den tamamlandı"}
+  ],
+  "guncellendi": "2026-11-28T12:31:00+03:00"
+}

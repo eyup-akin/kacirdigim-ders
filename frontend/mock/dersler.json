@@ -1,0 +1,5 @@
+[
+  {"id": "isletim-sistemleri", "ad": "İşletim Sistemleri", "hoca": "Dr. Öğr. Üyesi Örnek Hoca", "renk": "#f97316", "hafta_sayisi": 3},
+  {"id": "veritabani", "ad": "Veritabanı Yönetim Sistemleri", "hoca": "Doç. Dr. Örnek Hoca", "renk": "#3b82f6", "hafta_sayisi": 3},
+  {"id": "algoritmalar", "ad": "Algoritmalar", "hoca": "Prof. Dr. Örnek Hoca", "renk": "#10b981", "hafta_sayisi": 3}
+]

@@ -1,0 +1,6 @@
+{"id": "veritabani", "ad": "Veritabanı Yönetim Sistemleri", "hoca": "Doç. Dr. Örnek Hoca", "renk": "#3b82f6",
+ "haftalar": [
+  {"hafta": 1, "baslik": "İlişkisel Model", "ozet": "Tablo, anahtar ve ilişki kavramları; birincil ve yabancı anahtar.", "kayit_sayisi": 1},
+  {"hafta": 2, "baslik": "Normalizasyon", "ozet": "1NF, 2NF, 3NF ve BCNF; fonksiyonel bağımlılıklar.", "kayit_sayisi": 2},
+  {"hafta": 3, "baslik": "İşlemler ve Eşzamanlılık", "ozet": "ACID, kilit tabanlı eşzamanlılık denetimi ve veritabanında kilitlenme.", "kayit_sayisi": 2}
+ ]}
