@@ -8,3 +8,4 @@ tmp/
 *.webm
 *.m4a
 *.aac
+gpu-stt/.venv/
