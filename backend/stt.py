@@ -29,7 +29,7 @@ SON_SUNUCU = threading.local()
 
 
 def _sunucu_adi(url: str) -> str:
-    return "Whisper (yerel GPU)" if ":8011" in url else ("Whisper (Oracle sunucu)" if ":8010" in url else f"Whisper ({url})")
+    return "Whisper (yerel GPU)" if (":8011" in url or "trycloudflare.com" in url) else ("Whisper (Oracle sunucu)" if ":8010" in url else f"Whisper ({url})")
 
 
 def _gonder(veri: bytes, dosya_adi: str, mime: str) -> dict:

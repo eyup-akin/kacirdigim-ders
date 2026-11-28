@@ -20,6 +20,19 @@ MODEL = os.environ.get("GPU_STT_MODEL", "deepdml/faster-whisper-large-v3-turbo-c
 model = WhisperModel(MODEL, device="cuda", compute_type="float16")
 kilit = threading.Lock()  # tek GPU, istekleri sırala
 app = FastAPI(title="Yerel GPU Whisper")
+GIZLI = os.environ.get("GPU_STT_GIZLI", "")
+
+
+@app.middleware("http")
+async def tunel_korumasi(istek, sonraki):
+    """Cloudflare tünelinden gelen istek yalnız gizli yol önekiyle kabul edilir; yerel istekler serbest."""
+    from fastapi.responses import PlainTextResponse
+    if "cf-connecting-ip" in istek.headers:
+        on = f"/{GIZLI}"
+        if not GIZLI or not istek.url.path.startswith(on + "/"):
+            return PlainTextResponse("bulunamadı", status_code=404)
+        istek.scope["path"] = istek.url.path[len(on):]
+    return await sonraki(istek)
 
 
 @app.get("/saglik")
