@@ -154,7 +154,10 @@ async function viewHafta(dersId, no, q) {
       <span class="pill gray">🎧 ${(h.kayitlar || []).length} kayıttan birleştirildi: ${(h.kayitlar || []).map((k) => esc(k.kaynak)).join(", ")}</span>
       ${tamSayi ? `<span class="pill blue">🧩 ${tamSayi} parça başka kayıttan tamamlandı</span>` : ""}
       <span class="pill green">🔒 Ses saklanmadı</span>
+      ${h.dil === "en" ? `<span class="pill blue">🇬🇧 İngilizce dersten Türkçe not</span>` : ""}
+      <button class="btn no-print" id="pdf-btn" style="margin-left:auto">📄 PDF indir</button>
     </div>
+    <div class="only-print faint" style="margin-top:6px">${esc(dersAd(dersId))} · ${no}. hafta · Kaçırdığım Ders</div>
     <div class="tabs"><button class="tab on" data-tab="not">📝 Ders notu</button><button class="tab" data-tab="metin">📜 Tam metin</button></div>
 
     <div data-pane="not">
@@ -177,6 +180,18 @@ async function viewHafta(dersId, no, q) {
       ${(h.kavramlar || []).length ? `<h2 class="section-title">🧠 Kavramlar</h2>
       <div class="kavram-grid">${h.kavramlar.map((k) => `<div class="card kavram"><h4>${esc(k.terim)}</h4><p>${esc(k.tanim)}</p></div>`).join("")}</div>` : ""}
 
+      ${(h.tahta || []).length ? `<h2 class="section-title" id="tahta-bolum">🖼️ Tahta <small>${h.tahta.length} fotoğraf · Gemini okudu</small></h2>
+      <div class="tahta-grid">${h.tahta.map((t) => `
+        <div class="card tahta">
+          ${t.dosya ? `<img src="${esc(API + t.dosya)}" alt="${esc(t.baslik || "Tahta fotoğrafı")}" loading="lazy" data-buyut onerror="this.remove()">` : ""}
+          <div class="ic">
+            <div class="row between"><h4>${esc(t.baslik || "Tahta")}</h4><span class="faint" style="font-size:.85rem">${esc(t.kaynak || "")}</span></div>
+            ${t.metin ? `<div class="okunan">${esc(t.metin)}</div>` : ""}
+            ${t.aciklama ? `<p class="muted" style="margin:0">${esc(t.aciklama)}</p>` : ""}
+            ${t.ilgili_segment_no ? `<div class="git no-print" data-goto="${t.ilgili_segment_no}" style="margin-top:10px">⏱ ${segZaman(t.ilgili_segment_no)} · Hocanın anlattığı yere git →</div>` : ""}
+          </div>
+        </div>`).join("")}</div>` : ""}
+
       ${(h.sorular || []).length ? `<h2 class="section-title">✍️ Kendini sına <small>cevabı görmek için tıkla</small></h2>
       <div style="display:grid;gap:12px">${h.sorular.map((s, i) => `
         <div class="card soru"><div class="s"><span>${i + 1}. ${esc(s.soru)}</span><span class="hint">${s.tur ? esc(s.tur) + " · " : ""}cevabı göster ▾</span></div>
@@ -184,6 +199,7 @@ async function viewHafta(dersId, no, q) {
     </div>
 
     <div data-pane="metin" hidden>
+      <h2 class="section-title only-print">📜 Tam metin</h2>
       <div class="card" style="margin-top:14px">
         <div class="legend"><span><i style="background:#fff;border:1px solid var(--line)"></i>Kayıt 1'den</span>
           <span><i style="background:var(--blue-soft);border:1px solid var(--blue)"></i>Başka kayıttan tamamlandı</span>
@@ -214,7 +230,18 @@ async function viewHafta(dersId, no, q) {
   app.querySelectorAll(".tab").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
   app.querySelectorAll("[data-goto]").forEach((c) => c.onclick = () => gotoSeg(+c.dataset.goto));
   app.querySelectorAll(".soru").forEach((c) => c.onclick = () => c.classList.toggle("open"));
+  app.querySelectorAll("[data-buyut]").forEach((im) => im.onclick = () => {
+    const lb = document.createElement("div"); lb.className = "lightbox"; lb.innerHTML = `<img src="${im.src}" alt="">`;
+    lb.onclick = () => lb.remove(); document.body.appendChild(lb);
+  });
+  $("#pdf-btn").onclick = () => {
+    const eski = document.title;
+    document.title = `${dersAd(dersId)} - ${no}. hafta - ${h.baslik || ""}`;
+    window.print();
+    setTimeout(() => (document.title = eski), 500);
+  };
   if (q.get("seg")) setTimeout(() => gotoSeg(+q.get("seg")), 150);
+  else if (q.get("bolum") === "tahta") setTimeout(() => $("#tahta-bolum")?.scrollIntoView({ behavior: "smooth" }), 150);
 }
 
 // ---------- Arama ----------
@@ -270,18 +297,29 @@ function stopRecording() {
   clearInterval(rec.timer); rec = null;
 }
 
-const ADIMLAR = [
-  { id: "gonder", ikon: "📤", ad: "Sunucumuza gönderiliyor", alt: "Kayıt şifreli bağlantıyla kendi sunucumuza iletiliyor." },
-  { id: "whisper", ikon: "🎧", ad: "Yazıya dökülüyor", alt: "Whisper, kendi sunucumuzda (Oracle). Ses üçüncü tarafa gitmez." },
-  { id: "sil", ikon: "🗑️", ad: "Ses kaydı silindi", alt: "Metin çıkar çıkmaz ses dosyası kalıcı olarak silinir.", kvkk: true },
-  { id: "gemini", ikon: "✨", ad: "Gemini analiz ediyor", alt: "Diğer kayıtlarla birleştiriliyor, eksikler tamamlanıyor, vurgular çıkarılıyor." },
-  { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Ders notu güncellendi." },
-];
+const ADIMLAR = {
+  ses: [
+    { id: "gonder", ikon: "📤", ad: "Sunucumuza gönderiliyor", alt: "Kayıt şifreli bağlantıyla kendi sunucumuza iletiliyor." },
+    { id: "whisper", ikon: "🎧", ad: "Yazıya dökülüyor", alt: "Whisper, kendi sunucumuzda (Oracle). Uzun dersler ~5 dk'lık parçalara bölünür." },
+    { id: "sil", ikon: "🗑️", ad: "Ses kaydı silindi", alt: "Her parça yazıya dökülünce o parçanın sesi silinir; sonunda hiç ses kalmaz.", kvkk: true },
+    { id: "gemini", ikon: "✨", ad: "Gemini analiz ediyor", alt: "Diğer kayıtlarla birleştiriliyor, eksikler tamamlanıyor, vurgular çıkarılıyor." },
+    { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Ders notu güncellendi." },
+  ],
+  foto: [
+    { id: "gonder", ikon: "📤", ad: "Fotoğraf gönderiliyor", alt: "Tahta fotoğrafı kendi sunucumuza iletiliyor." },
+    { id: "gemini", ikon: "👁️", ad: "Gemini tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor." },
+    { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Tahta notu haftaya eklendi." },
+  ],
+};
+const timelineHTML = (tur) => ADIMLAR[tur].map((a) => `
+  <li data-adim="${a.id}" class="${a.kvkk ? "kvkk" : ""}"><div class="dot">${a.ikon}</div>
+  <div><h4>${a.ad}<span class="st"></span></h4><p>${a.alt}</p>
+  ${a.kvkk ? `<div class="kvkk-banner">🔒 KVKK: tüm ses parçaları silindi, sunucuda yalnızca metin kaldı.</div>` : ""}</div></li>`).join("");
 
 async function viewYukle(q) {
   const ds = await dersler();
   const secili = q.get("ders") || (ds.find((d) => d.id === "veritabani") || ds[0])?.id;
-  let blob = null, dosyaAd = "", mode = "canli";
+  let blob = null, dosyaAd = "", mode = q.get("mod") === "foto" ? "foto" : "canli";
 
   app.innerHTML = `<div class="fade-in">
     <div class="crumb"><a href="#/">Dersler</a> / Kayıt yükle</div>
@@ -294,7 +332,7 @@ async function viewYukle(q) {
           <div class="field"><label>Hafta</label><select id="f-hafta">${Array.from({ length: 14 }, (_, i) => `<option value="${i + 1}">${i + 1}. hafta</option>`).join("")}</select></div>
         </div>
         <div class="field"><label>Kaynak adı</label><input id="f-kaynak" value="Öğrenci ${Math.floor(Math.random() * 3) + 1}" placeholder="Öğrenci 1"></div>
-        <div class="seg-ctrl"><button class="on" data-mode="canli">🔴 Canlı kayıt</button><button data-mode="dosya">📁 Dosya seç</button></div>
+        <div class="seg-ctrl three"><button data-mode="canli">🔴 Canlı kayıt</button><button data-mode="dosya">📁 Ses dosyası</button><button data-mode="foto">📷 Tahta fotoğrafı</button></div>
         <div id="mode-canli" class="rec-box">
           <button class="rec-btn" id="rec-btn" title="Kaydı başlat/durdur">🎙️</button>
           <div class="rec-time" id="rec-time">00:00</div>
@@ -302,42 +340,54 @@ async function viewYukle(q) {
           <audio id="rec-audio" controls hidden></audio>
         </div>
         <div id="mode-dosya" hidden>
-          <label class="drop" id="drop"><input type="file" id="f-dosya" accept="audio/*,video/webm,.m4a,.mp3,.wav,.ogg,.webm" hidden>
-            <div style="font-size:2.2rem">📁</div><b>Ses dosyası seç ya da buraya sürükle</b><div class="faint">mp3, m4a, wav, webm, ogg</div></label>
+          <label class="drop" id="drop"><input type="file" id="f-dosya" accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.ogg,.webm,.mp4,.aac,.flac" hidden>
+            <div style="font-size:2.2rem">📁</div><b>Ses dosyası seç ya da buraya sürükle</b><div class="faint">mp3, m4a, wav, webm, ogg, mp4 · 80 dakikalık ders bile olur</div></label>
           <div class="file-ok" id="file-ok"></div>
+        </div>
+        <div id="mode-foto" hidden>
+          <label class="drop" id="drop-foto"><input type="file" id="f-foto" accept="image/*" capture="environment" hidden>
+            <div style="font-size:2.2rem">📷</div><b>Tahtanın fotoğrafını çek ya da seç</b><div class="faint">Gemini yazıları, formülleri ve şemayı okur</div></label>
+          <img id="foto-onizle" class="foto-onizle" hidden alt="Tahta fotoğrafı önizleme">
+          <div class="uyari">⚠️ Yüz içeren fotoğraf yüklemeyin; yalnızca tahtayı çekin.</div>
         </div>
         <button class="btn btn-primary btn-lg" id="gonder" style="width:100%;justify-content:center;margin-top:18px" disabled>Gönder ve analiz et →</button>
       </div>
       <div class="card">
-        <div class="row between" style="margin-bottom:18px"><h3 style="margin:0">İşlem adımları</h3><span class="zaman" id="gecen"></span></div>
-        <ol class="timeline" id="tl">${ADIMLAR.map((a) => `
-          <li data-adim="${a.id}" class="${a.kvkk ? "kvkk" : ""}"><div class="dot">${a.ikon}</div>
-          <div><h4>${a.ad}<span class="st"></span></h4><p>${a.alt}</p>
-          ${a.kvkk ? `<div class="kvkk-banner">🔒 KVKK: ses kaydı sunucuda tutulmadı, yalnızca metin kaldı.</div>` : ""}</div></li>`).join("")}</ol>
+        <div class="row between" style="margin-bottom:12px"><h3 style="margin:0">İşlem adımları</h3><span class="zaman" id="gecen"></span></div>
+        <div class="progress" id="progress" hidden><i id="progress-i"></i><span id="progress-t">%0</span></div>
+        <ol class="timeline" id="tl">${timelineHTML(mode === "foto" ? "foto" : "ses")}</ol>
+        <div id="canli-log"></div>
         <div id="sonuc"></div>
       </div>
     </div></div>`;
 
-  // Hafta varsayılanı: seçili dersin bir sonraki boş haftası (demo hızı için)
+  // Hafta varsayılanı: seçili dersin bir sonraki boş haftası (demo hızı için). Foto için son hafta.
   const bosHafta = async () => {
     try {
       const d = await getJSON(`/api/dersler/${encodeURIComponent($("#f-ders").value)}`);
       const max = Math.max(0, ...(d.haftalar || []).map((h) => h.hafta));
-      $("#f-hafta").value = String(Math.min(14, max + 1));
+      $("#f-hafta").value = String(Math.max(1, Math.min(14, mode === "foto" ? max : max + 1)));
     } catch {}
   };
   $("#f-ders").onchange = bosHafta;
   bosHafta();
   const gonderBtn = $("#gonder");
   const setBlob = (b, ad) => { blob = b; dosyaAd = ad; gonderBtn.disabled = !b; };
-  app.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => {
-    mode = b.dataset.mode;
-    app.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x === b));
-    $("#mode-canli").hidden = mode !== "canli"; $("#mode-dosya").hidden = mode !== "dosya";
+  const modSec = (m) => {
+    const fotoyaGecis = (m === "foto") !== (mode === "foto");
+    mode = m;
+    app.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x.dataset.mode === m));
+    ["canli", "dosya", "foto"].forEach((k) => ($(`#mode-${k}`).hidden = k !== m));
     stopRecording(); setBlob(null, "");
     $("#rec-audio").hidden = true; $("#file-ok").textContent = ""; $("#rec-time").textContent = "00:00";
-    $("#rec-btn").classList.remove("on"); $("#rec-hint").textContent = "Kayda başlamak için dokun";
-  });
+    $("#rec-btn").classList.remove("on"); $("#rec-btn").textContent = "🎙️"; $("#rec-hint").textContent = "Kayda başlamak için dokun";
+    $("#foto-onizle").hidden = true;
+    $("#tl").innerHTML = timelineHTML(m === "foto" ? "foto" : "ses");
+    gonderBtn.textContent = m === "foto" ? "Fotoğrafı gönder →" : "Gönder ve analiz et →";
+    if (fotoyaGecis) bosHafta();
+  };
+  app.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => modSec(b.dataset.mode));
+  modSec(mode);
 
   // Canlı kayıt
   $("#rec-btn").onclick = async () => {
@@ -367,7 +417,7 @@ async function viewYukle(q) {
     }
   };
 
-  // Dosya
+  // Ses dosyası
   const dosyaSec = (f) => { if (!f) return; setBlob(f, f.name); $("#file-ok").textContent = `✓ ${f.name} (${(f.size / 1048576).toFixed(1)} MB)`; };
   $("#f-dosya").onchange = (e) => dosyaSec(e.target.files[0]);
   const drop = $("#drop");
@@ -375,7 +425,20 @@ async function viewYukle(q) {
   drop.ondragleave = () => drop.classList.remove("over");
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); dosyaSec(e.dataTransfer.files[0]); };
 
+  // Tahta fotoğrafı
+  const fotoSec = (f) => {
+    if (!f) return;
+    setBlob(f, f.name || "tahta.jpg");
+    const im = $("#foto-onizle"); im.src = URL.createObjectURL(f); im.hidden = false;
+  };
+  $("#f-foto").onchange = (e) => fotoSec(e.target.files[0]);
+  const dropF = $("#drop-foto");
+  dropF.ondragover = (e) => { e.preventDefault(); dropF.classList.add("over"); };
+  dropF.ondragleave = () => dropF.classList.remove("over");
+  dropF.ondrop = (e) => { e.preventDefault(); dropF.classList.remove("over"); fotoSec(e.dataTransfer.files[0]); };
+
   gonderBtn.onclick = () => gonder({
+    tur: mode === "foto" ? "foto" : "ses",
     dersId: $("#f-ders").value, hafta: +$("#f-hafta").value,
     kaynak: $("#f-kaynak").value.trim() || "Öğrenci", blob, dosyaAd,
   });
@@ -386,6 +449,7 @@ function adim(id, durum, not) {
   li.className = (li.classList.contains("kvkk") ? "kvkk " : "") + durum;
   li.querySelector(".st").textContent = not ?? (durum === "done" ? "✓" : durum === "active" ? "sürüyor…" : durum === "err" ? "hata" : "");
 }
+const adimDurum = (id) => $(`#tl [data-adim="${id}"]`)?.className || "";
 
 function postKayit(url, fd, onUpload) {
   return new Promise((resolve, reject) => {
@@ -394,7 +458,7 @@ function postKayit(url, fd, onUpload) {
     x.upload.onprogress = (e) => e.lengthComputable && onUpload(e.loaded / e.total);
     x.upload.onload = () => onUpload(1);
     x.onload = () => {
-      if (x.status >= 200 && x.status < 300) { try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(e); } }
+      if (x.status >= 200 && x.status < 300) { try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(new Error("Sunucudan beklenmeyen yanıt geldi.")); } }
       else reject(new Error(x.status >= 500 ? `Sunucu şu an yanıt veremedi (${x.status}). Birkaç saniye sonra tekrar dene.` : `${x.status}: ${x.responseText.slice(0, 300)}`));
     };
     x.onerror = () => reject(new Error("Sunucuya ulaşılamadı"));
@@ -405,68 +469,137 @@ function postKayit(url, fd, onUpload) {
 function adimMetni(a) {
   if (typeof a === "string") return esc(a);
   if (a && typeof a === "object") {
-    const ad = a.ad || a.adim || a.metin || a.ad_tr || a.isim || JSON.stringify(a);
+    const ad = a.ad || a.adim || a.metin || JSON.stringify(a);
     const sure = a.sure_sn ?? a.sure ?? a.sn;
     return `${esc(ad)}${a.durum ? ` <span class="faint">· ${esc(a.durum)}</span>` : ""}${sure != null ? ` <span class="zaman">${(+sure).toFixed(1)} sn</span>` : ""}`;
   }
   return esc(a);
 }
+const silSatiri = (a) => /silin|silindi/i.test(typeof a === "string" ? a : JSON.stringify(a));
+function logCiz(adimlar, bitti) {
+  const el = $("#canli-log"); if (!el) return;
+  if (!adimlar?.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="log"><div class="faint" style="font-weight:700;font-size:.85rem;margin-bottom:6px">SUNUCUDAN CANLI</div>
+    ${adimlar.map((a, i) => {
+      const son = !bitti && i === adimlar.length - 1;
+      return `<div class="log-row ${silSatiri(a) ? "kv" : ""} ${son ? "son" : ""}"><span class="tick">${silSatiri(a) ? "🗑️" : son ? "⏳" : "✓"}</span>${adimMetni(a)}</div>`;
+    }).join("")}</div>`;
+  const log = el.querySelector(".log"); log.scrollTop = log.scrollHeight;
+}
+function ilerlemeCiz(oran) {
+  const p = $("#progress"); if (!p) return;
+  p.hidden = false; const v = Math.max(0, Math.min(1, oran || 0));
+  $("#progress-i").style.width = (v * 100).toFixed(1) + "%"; $("#progress-t").textContent = "%" + pct(v);
+}
 
-async function gonder({ dersId, hafta, kaynak, blob, dosyaAd }) {
+// İş durumunu zaman çizelgesine yansıt (SEMA v2: kuyrukta → yazıya_dokuluyor → analiz → tamam | hata)
+function isiYansit(is, tur) {
+  const d = is.durum || "";
+  // ses yüklemesinde yükleme (0–5%) + sunucu ilerlemesi
+  ilerlemeCiz(0.05 + 0.95 * (is.ilerleme || 0));
+  const silinen = (is.adimlar || []).filter((a) => /sesi silindi/i.test(typeof a === "string" ? a : "")).length;
+  const parcaM = (is.adimlar || []).map((a) => String(a).match(/(\d+)\s*parçaya/i)).find(Boolean);
+  const toplamParca = parcaM ? +parcaM[1] : null;
+  if (tur === "ses") {
+    if (d === "kuyrukta") adim("whisper", "active", "kuyrukta…");
+    else if (d === "yazıya_dokuluyor" || d === "yaziya_dokuluyor") {
+      adim("whisper", "active", `%${pct(Math.min(1, (is.ilerleme || 0) / 0.7))}`);
+      if (silinen && !is.ses_silindi) adim("sil", "active", `${silinen}${toplamParca ? "/" + toplamParca : ""} parçanın sesi silindi`);
+    } else if (d === "analiz" || d === "tamam") {
+      adim("whisper", "done");
+      if (!adimDurum("gemini").includes("done")) adim("gemini", d === "tamam" ? "done" : "active");
+    }
+    if (is.ses_silindi) adim("sil", "done", "✓ tüm ses silindi");
+  } else {
+    if (d === "tamam") adim("gemini", "done"); else adim("gemini", "active", d === "kuyrukta" ? "kuyrukta…" : "okunuyor…");
+  }
+  logCiz(is.adimlar, d === "tamam" || d === "hata");
+}
+
+async function isTakip(isId, tur) {
+  let hataSay = 0;
+  while (true) {
+    let is;
+    try {
+      is = MOCK ? mockIs(isId) : await getJSON(`/api/isler/${encodeURIComponent(isId)}`);
+      hataSay = 0;
+    } catch (e) {
+      if (++hataSay >= 8) throw new Error("İş durumu alınamıyor: " + e.message);
+      await sleep(2000); continue;
+    }
+    isiYansit(is, tur);
+    if (is.durum === "tamam") return is;
+    if (is.durum === "hata") throw new Error(is.hata || "İşlem sırasında hata oluştu.");
+    await sleep(2000);
+  }
+}
+
+// Sahte mod için iş simülasyonu
+const _mockIsler = {};
+function mockIs(id) {
+  const j = _mockIsler[id]; const t = (Date.now() - j.bas) / 1000;
+  if (j.tur === "foto") {
+    return t < 3 ? { durum: "analiz", ilerleme: .5, adimlar: ["Fotoğraf alındı", "Gemini görsel model tahtayı okuyor"] }
+      : { durum: "tamam", ilerleme: 1, adimlar: ["Fotoğraf alındı", "Tahta okundu: 'Bankacı algoritması örneği'", "Arama indeksine eklendi", "Kaydedildi"], hafta: { ders_id: j.dersId, hafta: j.hafta } };
+  }
+  const P = 4, adimlar = ["Ses alındı (48 MB, geçici)", `${P} parçaya bölündü`];
+  const n = Math.min(P, Math.floor(t / 1.5));
+  for (let i = 1; i <= n; i++) adimlar.push(`Parça ${i}/${P} yazıya döküldü, sesi silindi`);
+  if (n < P) return { durum: "yazıya_dokuluyor", ilerleme: 0.7 * n / P, adimlar, ses_silindi: false };
+  adimlar.push("Tüm geçici dosyalar silindi");
+  if (t < P * 1.5 + 3) return { durum: "analiz", ilerleme: .8, adimlar: [...adimlar, "Gemini birleştiriyor ve analiz ediyor"], ses_silindi: true };
+  return { durum: "tamam", ilerleme: 1, ses_silindi: true, adimlar: [...adimlar, "Gemini analizi tamamlandı", "Vurgu skoru hesaplandı (4 vurgu)", "Arama indeksi güncellendi", "Kaydedildi"], hafta: { ders_id: j.dersId, hafta: j.hafta } };
+}
+
+async function gonder({ tur, dersId, hafta, kaynak, blob, dosyaAd }) {
   if (!blob) return;
   $("#gonder").disabled = true; $("#form-card").style.opacity = .6; $("#form-card").style.pointerEvents = "none";
-  $("#sonuc").innerHTML = "";
-  ADIMLAR.forEach((a) => adim(a.id, ""));
+  $("#sonuc").innerHTML = ""; $("#canli-log").innerHTML = "";
+  $("#tl").innerHTML = timelineHTML(tur);
+  ilerlemeCiz(0);
   if (innerWidth < 800) $("#tl").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
-  const t0 = Date.now(); let aktifBas = Date.now();
-  const saat = setInterval(() => {
-    $("#gecen").textContent = "⏱ " + mmss((Date.now() - t0) / 1000);
-    const a = $("#tl li.active .st"); if (a) a.textContent = `sürüyor… ${Math.floor((Date.now() - aktifBas) / 1000)} sn`;
-  }, 500);
-  const aktif = (id) => { aktifBas = Date.now(); adim(id, "active"); };
-  aktif("gonder");
+  const t0 = Date.now();
+  const saat = setInterval(() => ($("#gecen").textContent = "⏱ " + mmss((Date.now() - t0) / 1000)), 500);
+  adim("gonder", "active");
 
-  let sonuc;
   try {
-    // Sunucu tek yanıt döner: beklerken tahmini sırayla ilerle. "Ses silindi" yalnız sunucu onaylayınca ✓ olur.
-    let tahminTimer = null;
-    const tahminiIlerle = () => {
-      const plan = [[11000, () => { adim("whisper", "done"); adim("sil", "active", "doğrulanıyor…"); }],
-                    [14000, () => aktif("gemini")]];
-      const bas = Date.now();
-      tahminTimer = setInterval(() => {
-        while (plan.length && Date.now() - bas >= plan[0][0]) plan.shift()[1]();
-        if (!plan.length) clearInterval(tahminTimer);
-      }, 300);
-    };
+    let is;
     if (MOCK) {
-      for (let p = 0; p <= 1; p += .25) { adim("gonder", "active", `%${pct(p)}`); await sleep(300); }
-      adim("gonder", "done"); aktif("whisper"); await sleep(2500);
-      adim("whisper", "done"); adim("sil", "active", "doğrulanıyor…"); await sleep(800); aktif("gemini"); await sleep(2500);
-      sonuc = { ses_silindi: true, adimlar: ["Ses alındı (612 KB, yalnız bellekte)", "Whisper metne çevirdi (42 segment)", "Ses silindi", "Gemini analizi tamamlandı", "Vurgu skoru hesaplandı (4 vurgu)", "Arama indeksi güncellendi", "Kaydedildi"], hafta: { ders_id: dersId, hafta } };
+      for (let p = 0; p <= 1; p += .25) { adim("gonder", "active", `%${pct(p)}`); ilerlemeCiz(.05 * p); await sleep(250); }
+      adim("gonder", "done");
+      const id = "mock" + Date.now(); _mockIsler[id] = { bas: Date.now(), tur, dersId, hafta };
+      is = await isTakip(id, tur);
     } else {
-      const fd = new FormData(); fd.append("ses", blob, dosyaAd || "kayit.webm"); fd.append("kaynak", kaynak);
-      let yuklendi = false;
-      const p = postKayit(`${API}/api/dersler/${encodeURIComponent(dersId)}/haftalar/${hafta}/kayit`, fd, (oran) => {
-        if (yuklendi) return;
-        if (oran >= 1) { yuklendi = true; adim("gonder", "done"); aktif("whisper"); tahminiIlerle(); }
-        else adim("gonder", "active", `%${pct(oran)}`);
+      const fd = new FormData();
+      fd.append(tur === "foto" ? "foto" : "ses", blob, dosyaAd || (tur === "foto" ? "tahta.jpg" : "kayit.webm"));
+      fd.append("kaynak", kaynak);
+      const yol = `${API}/api/dersler/${encodeURIComponent(dersId)}/haftalar/${hafta}/${tur === "foto" ? "foto" : "kayit"}`;
+      const yanit = await postKayit(yol, fd, (oran) => {
+        if (oran >= 1) adim("gonder", "done"); else adim("gonder", "active", `%${pct(oran)}`);
+        ilerlemeCiz(.05 * oran);
       });
-      try { sonuc = await p; } finally { clearInterval(tahminTimer); }
-      if (!yuklendi) { adim("gonder", "done"); }
+      adim("gonder", "done");
+      if (yanit.is_id) {
+        if (tur === "ses") adim("whisper", "active", "kuyrukta…"); else adim("gemini", "active", "kuyrukta…");
+        is = await isTakip(yanit.is_id, tur);
+      } else {
+        is = { durum: "tamam", ilerleme: 1, ...yanit }; // eski (v1) eşzamanlı yanıt
+      }
     }
-    adim("whisper", "done"); await sleep(300);
-    if (sonuc.ses_silindi) { adim("sil", "done", "✓ sunucu onayladı"); } else { adim("sil", "err", "onay gelmedi"); }
-    await sleep(500); adim("gemini", "done"); await sleep(300); adim("hazir", "done");
+    // Son durum
+    isiYansit({ ...is, durum: "tamam" }, tur);
+    if (tur === "ses") {
+      adim("whisper", "done");
+      if (is.ses_silindi) adim("sil", "done", "✓ tüm ses silindi"); else adim("sil", "err", "onay gelmedi");
+    }
+    adim("gemini", "done"); adim("hazir", "done"); ilerlemeCiz(1);
     clearInterval(saat);
-    const h = sonuc.hafta || {};
+    const h = is.hafta || {};
     $("#sonuc").innerHTML = `<div class="ready fade-in">
-      ${(sonuc.adimlar || []).length ? `<div class="log"><div class="faint" style="font-weight:700;font-size:.85rem;margin-bottom:6px">SUNUCUNUN BİLDİRDİĞİ ADIMLAR</div>
-        ${sonuc.adimlar.map((a) => `<div class="log-row ${/sil/i.test(typeof a === "string" ? a : JSON.stringify(a)) ? "kv" : ""}"><span class="tick">${/sil/i.test(typeof a === "string" ? a : JSON.stringify(a)) ? "🗑️" : "✓"}</span>${adimMetni(a)}</div>`).join("")}</div>` : ""}
-      <a class="btn btn-primary btn-lg" href="#/ders/${encodeURIComponent(h.ders_id || dersId)}/hafta/${h.hafta || hafta}">📝 Ders notunu aç →</a>
-      ${h.kayitlar ? `<div class="muted" style="margin-top:10px">Bu hafta artık ${h.kayitlar.length} kayıttan birleştiriliyor.</div>` : ""}</div>`;
+      <a class="btn btn-primary btn-lg" href="#/ders/${encodeURIComponent(h.ders_id || dersId)}/hafta/${h.hafta || hafta}${tur === "foto" ? "?bolum=tahta" : ""}">${tur === "foto" ? "🖼️ Tahta notunu gör →" : "📝 Ders notunu aç →"}</a>
+      ${h.kayitlar && tur === "ses" ? `<div class="muted" style="margin-top:10px">Bu hafta artık ${h.kayitlar.length} kayıttan birleştiriliyor.</div>` : ""}</div>`;
     _dersler = null;
-    toast("✅ Ders notu hazır");
+    toast(tur === "foto" ? "✅ Tahta okundu" : "✅ Ders notu hazır");
   } catch (e) {
     clearInterval(saat);
     const a = $("#tl li.active"); if (a) adim(a.dataset.adim, "err");
