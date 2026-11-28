@@ -1,0 +1,3075 @@
+{
+  "ders_id": "algoritmalar",
+  "hafta": 4,
+  "baslik": "Hafta 4: Sıralama Algoritmaları ve Ekleme Sıralaması",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "MIT OCW 6.006 (CC BY-NC-SA)",
+      "eklenme": "2026-11-28T13:02:46+03:00",
+      "sure_sn": 720.0,
+      "segmentler": [
+        {
+          "bas": 0.0,
+          "son": 2.44,
+          "metin": "The following content is provided under a Creative"
+        },
+        {
+          "bas": 2.44,
+          "son": 3.88,
+          "metin": "Commons license."
+        },
+        {
+          "bas": 3.88,
+          "son": 6.28,
+          "metin": "Your support will help MIT OpenCourseWare"
+        },
+        {
+          "bas": 6.28,
+          "son": 10.56,
+          "metin": "continue to offer high quality educational resources for free."
+        },
+        {
+          "bas": 10.56,
+          "son": 13.28,
+          "metin": "To make a donation or view additional materials"
+        },
+        {
+          "bas": 13.28,
+          "son": 17.22,
+          "metin": "from hundreds of MIT courses, visit MIT OpenCourseWare"
+        },
+        {
+          "bas": 17.22,
+          "son": 23.2,
+          "metin": "at ocw.mit.edu."
+        },
+        {
+          "bas": 23.2,
+          "son": 26.98,
+          "metin": "So today's lecture is on sorting."
+        },
+        {
+          "bas": 26.98,
+          "son": 31.26,
+          "metin": "We'll be talking about specific sorting algorithms today."
+        },
+        {
+          "bas": 31.26,
+          "son": 34.54,
+          "metin": "I want to start by motivating why we're"
+        },
+        {
+          "bas": 34.54,
+          "son": 39.18,
+          "metin": "interested in sorting, which should be fairly easy."
+        },
+        {
+          "bas": 39.18,
+          "son": 43.48,
+          "metin": "And then I want to discuss a particular sorting algorithm"
+        },
+        {
+          "bas": 43.48,
+          "son": 45.38,
+          "metin": "that's called insertion sort."
+        },
+        {
+          "bas": 45.38,
+          "son": 48.9,
+          "metin": "That's probably the simplest sorting algorithm you can write."
+        },
+        {
+          "bas": 48.9,
+          "son": 51.9,
+          "metin": "It's five lines of code."
+        },
+        {
+          "bas": 51.9,
+          "son": 54.42,
+          "metin": "It's not the best sorting algorithm that's out there."
+        },
+        {
+          "bas": 54.42,
+          "son": 56.4,
+          "metin": "And so we'll try and improve it."
+        },
+        {
+          "bas": 56.4,
+          "son": 59.9,
+          "metin": "And we'll also talk about merge sort, which"
+        },
+        {
+          "bas": 59.9,
+          "son": 62.72,
+          "metin": "is a divide and conquer algorithm."
+        },
+        {
+          "bas": 62.72,
+          "son": 66.62,
+          "metin": "And that's going to motivate the last thing"
+        },
+        {
+          "bas": 66.62,
+          "son": 70.16,
+          "metin": "that I want to spend time on, which is recurrences"
+        },
+        {
+          "bas": 70.16,
+          "son": 72.06,
+          "metin": "and how you solve recurrences."
+        },
+        {
+          "bas": 72.06,
+          "son": 74.18,
+          "metin": "And typically, the recurrences that we'll"
+        },
+        {
+          "bas": 74.18,
+          "son": 78.92,
+          "metin": "be looking at in 006 are going to come from divide and conquer"
+        },
+        {
+          "bas": 78.92,
+          "son": 80.74,
+          "metin": "problems, like merge sort."
+        },
+        {
+          "bas": 80.74,
+          "son": 84.14,
+          "metin": "But you'll see this over and over."
+        },
+        {
+          "bas": 84.14,
+          "son": 89.84,
+          "metin": "So let's talk about why we're interested in sorting."
+        },
+        {
+          "bas": 89.84,
+          "son": 94.27,
+          "metin": "Now, there's some fairly obvious applications,"
+        },
+        {
+          "bas": 94.27,
+          "son": 97.39,
+          "metin": "like if you want to maintain a phone book,"
+        },
+        {
+          "bas": 97.39,
+          "son": 101.9,
+          "metin": "you've got a bunch of names and numbers corresponding"
+        },
+        {
+          "bas": 101.9,
+          "son": 104.16,
+          "metin": "to a telephone directory."
+        },
+        {
+          "bas": 104.16,
+          "son": 105.84,
+          "metin": "And you want to keep them in sorted order,"
+        },
+        {
+          "bas": 105.84,
+          "son": 107.66,
+          "metin": "so it's easy to search."
+        },
+        {
+          "bas": 107.66,
+          "son": 111.4,
+          "metin": "MP3 organizers, spreadsheets, et cetera."
+        },
+        {
+          "bas": 111.4,
+          "son": 114.48,
+          "metin": "So there's lots of obvious applications."
+        },
+        {
+          "bas": 114.48,
+          "son": 125.05,
+          "metin": "There's also some interesting problems that become easy once"
+        },
+        {
+          "bas": 125.05,
+          "son": 133.72,
+          "metin": "items are sorted."
+        },
+        {
+          "bas": 133.72,
+          "son": 143.65,
+          "metin": "One example of that is finding a median, for example."
+        },
+        {
+          "bas": 143.65,
+          "son": 150.4,
+          "metin": "So let's say that you have a bunch of items in an array,"
+        },
+        {
+          "bas": 150.4,
+          "son": 154.72,
+          "metin": "a 0 through n."
+        },
+        {
+          "bas": 154.72,
+          "son": 157.7,
+          "metin": "And a 0 through n contains n numbers,"
+        },
+        {
+          "bas": 157.7,
+          "son": 164.76,
+          "metin": "and they're not sorted."
+        },
+        {
+          "bas": 164.76,
+          "son": 171.08,
+          "metin": "When you sort, you turn this into b 0 through n, where"
+        },
+        {
+          "bas": 171.08,
+          "son": 174.06,
+          "metin": "if it's just numbers, then you may sort them in increasing"
+        },
+        {
+          "bas": 174.06,
+          "son": 175.58,
+          "metin": "order or decreasing order."
+        },
+        {
+          "bas": 175.58,
+          "son": 178.88,
+          "metin": "Let's just call it increasing order for now."
+        },
+        {
+          "bas": 178.88,
+          "son": 181.58,
+          "metin": "Or if they're records and they're not numbers,"
+        },
+        {
+          "bas": 181.58,
+          "son": 184.44,
+          "metin": "then you have to provide a comparison function"
+        },
+        {
+          "bas": 184.44,
+          "son": 187.98,
+          "metin": "to determine which record is smaller than another record."
+        },
+        {
+          "bas": 187.98,
+          "son": 189.48,
+          "metin": "And that's another input that you"
+        },
+        {
+          "bas": 189.48,
+          "son": 192.9,
+          "metin": "have to have in order to do the sorting."
+        },
+        {
+          "bas": 192.9,
+          "son": 195.24,
+          "metin": "So it doesn't really matter what the items are,"
+        },
+        {
+          "bas": 195.24,
+          "son": 197.4,
+          "metin": "as long as you have the comparison function."
+        },
+        {
+          "bas": 197.4,
+          "son": 199.86,
+          "metin": "Think of it as less than or equal to."
+        },
+        {
+          "bas": 199.86,
+          "son": 204.0,
+          "metin": "And if you have that, and it's straightforward, obviously,"
+        },
+        {
+          "bas": 204.0,
+          "son": 207.0,
+          "metin": "to check that 3 is less than 4, et cetera."
+        },
+        {
+          "bas": 207.0,
+          "son": 209.58,
+          "metin": "But it may be a little more complicated"
+        },
+        {
+          "bas": 209.58,
+          "son": 212.92,
+          "metin": "for more sophisticated sorting applications."
+        },
+        {
+          "bas": 212.92,
+          "son": 214.88,
+          "metin": "But the bottom line is that if you"
+        },
+        {
+          "bas": 214.88,
+          "son": 217.92,
+          "metin": "have your algorithm that takes the comparison function"
+        },
+        {
+          "bas": 217.92,
+          "son": 220.88,
+          "metin": "as an input, you're going to be able to go,"
+        },
+        {
+          "bas": 220.88,
+          "son": 225.04,
+          "metin": "after a certain amount of time, get b 0 n."
+        },
+        {
+          "bas": 225.04,
+          "son": 228.62,
+          "metin": "Now, if you wanted to find the median of the set of numbers"
+        },
+        {
+          "bas": 228.62,
+          "son": 231.46,
+          "metin": "that were originally in the array a,"
+        },
+        {
+          "bas": 231.46,
+          "son": 234.84,
+          "metin": "what would you do once you have the sorted array b?"
+        },
+        {
+          "bas": 234.84,
+          "son": 238.62,
+          "metin": "Yep."
+        },
+        {
+          "bas": 238.62,
+          "son": 239.96,
+          "metin": "Oh, absolutely."
+        },
+        {
+          "bas": 239.96,
+          "son": 245.04,
+          "metin": "But this is sort of a side effect"
+        },
+        {
+          "bas": 245.04,
+          "son": 248.26,
+          "metin": "of having a sorted list."
+        },
+        {
+          "bas": 248.26,
+          "son": 250.12,
+          "metin": "If you happen to have a sorted list,"
+        },
+        {
+          "bas": 250.12,
+          "son": 255.54,
+          "metin": "there's many ways that you could imagine building up"
+        },
+        {
+          "bas": 255.54,
+          "son": 256.28,
+          "metin": "a sorted list."
+        },
+        {
+          "bas": 256.28,
+          "son": 259.7,
+          "metin": "One way is you have something that's completely unsorted,"
+        },
+        {
+          "bas": 259.7,
+          "son": 262.54,
+          "metin": "and you run insertion sort or merge sort."
+        },
+        {
+          "bas": 262.54,
+          "son": 264.66,
+          "metin": "Another way would be to maintain a sorted list"
+        },
+        {
+          "bas": 264.66,
+          "son": 267.18,
+          "metin": "as you're getting items put into the list."
+        },
+        {
+          "bas": 267.18,
+          "son": 267.74,
+          "metin": "OK?"
+        },
+        {
+          "bas": 267.74,
+          "son": 269.58,
+          "metin": "So if you happen to have a sorted list,"
+        },
+        {
+          "bas": 269.58,
+          "son": 272.54,
+          "metin": "and you need to have the sorted list for some reason,"
+        },
+        {
+          "bas": 272.54,
+          "son": 276.66,
+          "metin": "the point I'm making here is that finding the median is easy."
+        },
+        {
+          "bas": 276.66,
+          "son": 277.16,
+          "metin": "OK?"
+        },
+        {
+          "bas": 277.16,
+          "son": 281.74,
+          "metin": "And it's easy because all you have to do is to go look at,"
+        },
+        {
+          "bas": 281.74,
+          "son": 284.7,
+          "metin": "depending on whether n is odd or even,"
+        },
+        {
+          "bas": 284.7,
+          "son": 286.94,
+          "metin": "look at b of n over 2."
+        },
+        {
+          "bas": 286.94,
+          "son": 287.54,
+          "metin": "Right?"
+        },
+        {
+          "bas": 287.54,
+          "son": 288.88,
+          "metin": "That would give you the median."
+        },
+        {
+          "bas": 288.88,
+          "son": 293.76,
+          "metin": "Because you'd have a bunch of numbers that are less than that"
+        },
+        {
+          "bas": 293.76,
+          "son": 296.76,
+          "metin": "and an equal set of numbers that are greater than that,"
+        },
+        {
+          "bas": 296.76,
+          "son": 298.52,
+          "metin": "which is the definition of median."
+        },
+        {
+          "bas": 298.52,
+          "son": 299.7,
+          "metin": "All right?"
+        },
+        {
+          "bas": 299.7,
+          "son": 300.02,
+          "metin": "So"
+        },
+        {
+          "bas": 300.03,
+          "son": 304.99,
+          "metin": "So this is not necessarily the best way, as you pointed out,"
+        },
+        {
+          "bas": 304.99,
+          "son": 306.33,
+          "metin": "of finding the median."
+        },
+        {
+          "bas": 306.33,
+          "son": 311.27,
+          "metin": "But it's constant time if you have a sorted list."
+        },
+        {
+          "bas": 311.27,
+          "son": 314.59,
+          "metin": "That's the point I wanted to make."
+        },
+        {
+          "bas": 314.59,
+          "son": 316.65,
+          "metin": "There are other things that you could do."
+        },
+        {
+          "bas": 316.65,
+          "son": 320.75,
+          "metin": "And this came up in Eric's lecture,"
+        },
+        {
+          "bas": 320.75,
+          "son": 324.63,
+          "metin": "which is the notion of binary search."
+        },
+        {
+          "bas": 324.63,
+          "son": 328.61,
+          "metin": "Finding an element in an array, a specific element."
+        },
+        {
+          "bas": 328.61,
+          "son": 334.03,
+          "metin": "You have a list of items, again, a0 through n."
+        },
+        {
+          "bas": 334.03,
+          "son": 343.53,
+          "metin": "And you're looking for a specific number or item."
+        },
+        {
+          "bas": 343.53,
+          "son": 346.57,
+          "metin": "You could obviously scan the array."
+        },
+        {
+          "bas": 346.57,
+          "son": 350.19,
+          "metin": "And that would take you linear time to find this item."
+        },
+        {
+          "bas": 350.19,
+          "son": 352.99,
+          "metin": "If the array happened to be sorted,"
+        },
+        {
+          "bas": 352.99,
+          "son": 358.47,
+          "metin": "then you can find this in logarithmic time"
+        },
+        {
+          "bas": 358.47,
+          "son": 361.79,
+          "metin": "using what's called binary search."
+        },
+        {
+          "bas": 361.79,
+          "son": 365.83,
+          "metin": "And binary search, let's say you're looking for a specific item."
+        },
+        {
+          "bas": 365.83,
+          "son": 368.21,
+          "metin": "Let's call it k."
+        },
+        {
+          "bas": 368.21,
+          "son": 371.09,
+          "metin": "Binary search, roughly speaking, would"
+        },
+        {
+          "bas": 371.09,
+          "son": 380.13,
+          "metin": "work like you go compare k to, again, b of n over 2."
+        },
+        {
+          "bas": 380.13,
+          "son": 383.71,
+          "metin": "And decide, given that b is sorted,"
+        },
+        {
+          "bas": 383.71,
+          "son": 388.29,
+          "metin": "you get to look at one half of the array."
+        },
+        {
+          "bas": 388.29,
+          "son": 393.75,
+          "metin": "If b of n over 2 is not exactly k, then I, well, if it's exactly k,"
+        },
+        {
+          "bas": 393.75,
+          "son": 394.31,
+          "metin": "you're done."
+        },
+        {
+          "bas": 394.31,
+          "son": 396.69,
+          "metin": "Otherwise, you look at the left half."
+        },
+        {
+          "bas": 396.69,
+          "son": 399.59,
+          "metin": "You do your divide and conquer paradigm."
+        },
+        {
+          "bas": 399.59,
+          "son": 401.93,
+          "metin": "And you can do this in logarithmic time."
+        },
+        {
+          "bas": 401.93,
+          "son": 402.71,
+          "metin": "All right?"
+        },
+        {
+          "bas": 402.71,
+          "son": 406.75,
+          "metin": "So keep this in mind, because binary search is going to come up"
+        },
+        {
+          "bas": 406.75,
+          "son": 410.55,
+          "metin": "in today's lecture and, again, in other lectures."
+        },
+        {
+          "bas": 410.55,
+          "son": 414.67,
+          "metin": "It's really a great paradigm of divide and conquer, probably"
+        },
+        {
+          "bas": 414.67,
+          "son": 415.75,
+          "metin": "the simplest."
+        },
+        {
+          "bas": 415.75,
+          "son": 420.93,
+          "metin": "And it essentially takes something that's linear, a linear search,"
+        },
+        {
+          "bas": 420.93,
+          "son": 423.63,
+          "metin": "and turns it into logarithmic search."
+        },
+        {
+          "bas": 423.63,
+          "son": 426.43,
+          "metin": "So those are a couple of problems"
+        },
+        {
+          "bas": 426.43,
+          "son": 430.83,
+          "metin": "that become easy if you have a sorted list."
+        },
+        {
+          "bas": 430.83,
+          "son": 442.51,
+          "metin": "And there's some not so obvious applications of sorting."
+        },
+        {
+          "bas": 442.51,
+          "son": 445.03,
+          "metin": "For example, data compression."
+        },
+        {
+          "bas": 445.03,
+          "son": 448.23,
+          "metin": "If you wanted to compress a file, one of the things"
+        },
+        {
+          "bas": 448.23,
+          "son": 452.29,
+          "metin": "that you could do is to, and it's just a set of items,"
+        },
+        {
+          "bas": 452.29,
+          "son": 455.19,
+          "metin": "you could sort the items."
+        },
+        {
+          "bas": 455.19,
+          "son": 457.71,
+          "metin": "And that automatically finds duplicates."
+        },
+        {
+          "bas": 457.71,
+          "son": 462.79,
+          "metin": "And you could say, if I have 100 items that are all identical,"
+        },
+        {
+          "bas": 462.79,
+          "son": 467.75,
+          "metin": "I'm going to compress the file by representing the item once,"
+        },
+        {
+          "bas": 467.75,
+          "son": 469.19,
+          "metin": "and then having a number associated"
+        },
+        {
+          "bas": 469.19,
+          "son": 471.75,
+          "metin": "with the frequency of that item,"
+        },
+        {
+          "bas": 471.75,
+          "son": 474.27,
+          "metin": "similar to what document distance does."
+        },
+        {
+          "bas": 474.27,
+          "son": 477.63,
+          "metin": "Document distance can be viewed as a way"
+        },
+        {
+          "bas": 477.63,
+          "son": 479.63,
+          "metin": "of compressing your initial input."
+        },
+        {
+          "bas": 479.63,
+          "son": 482.35,
+          "metin": "Obviously, you lose the works of Shakespeare,"
+        },
+        {
+          "bas": 482.35,
+          "son": 485.07,
+          "metin": "or whatever it was, and it becomes a bunch of words"
+        },
+        {
+          "bas": 485.07,
+          "son": 486.47,
+          "metin": "and frequencies."
+        },
+        {
+          "bas": 486.47,
+          "son": 492.67,
+          "metin": "But it is something that compresses the input,"
+        },
+        {
+          "bas": 492.67,
+          "son": 495.31,
+          "metin": "and gives you a different representation."
+        },
+        {
+          "bas": 495.31,
+          "son": 502.94,
+          "metin": "And so people use sorting as a subroutine in data compression."
+        },
+        {
+          "bas": 502.94,
+          "son": 507.19,
+          "metin": "Computer graphics uses sorting."
+        },
+        {
+          "bas": 507.19,
+          "son": 511.79,
+          "metin": "Most of the time, when you render scenes in computer graphics,"
+        },
+        {
+          "bas": 511.79,
+          "son": 514.39,
+          "metin": "you have many layers corresponding to the scenes."
+        },
+        {
+          "bas": 514.39,
+          "son": 519.39,
+          "metin": "It turns out that in computer graphics, most of the time,"
+        },
+        {
+          "bas": 519.39,
+          "son": 521.95,
+          "metin": "you're actually rendering front to back."
+        },
+        {
+          "bas": 521.95,
+          "son": 526.87,
+          "metin": "Because when you have a big opaque object in front,"
+        },
+        {
+          "bas": 526.87,
+          "son": 528.99,
+          "metin": "you want to render that first."
+        },
+        {
+          "bas": 528.99,
+          "son": 531.87,
+          "metin": "So you don't have to worry about everything that's occluded"
+        },
+        {
+          "bas": 531.87,
+          "son": 533.99,
+          "metin": "by this big opaque object."
+        },
+        {
+          "bas": 533.99,
+          "son": 536.47,
+          "metin": "And that makes things more efficient."
+        },
+        {
+          "bas": 536.47,
+          "son": 539.27,
+          "metin": "And so you keep things sorted front to back most of the time"
+        },
+        {
+          "bas": 539.27,
+          "son": 541.07,
+          "metin": "in computer graphics rendering."
+        },
+        {
+          "bas": 541.07,
+          "son": 543.75,
+          "metin": "But some of the time, if you're worried about transparency,"
+        },
+        {
+          "bas": 543.75,
+          "son": 545.55,
+          "metin": "you have to render things back to front."
+        },
+        {
+          "bas": 545.55,
+          "son": 549.71,
+          "metin": "So typically, you have sorted lists corresponding to the"
+        },
+        {
+          "bas": 549.71,
+          "son": 552.39,
+          "metin": "different objects in both orders, both increasing order"
+        },
+        {
+          "bas": 552.39,
+          "son": 553.59,
+          "metin": "and decreasing order."
+        },
+        {
+          "bas": 553.59,
+          "son": 555.07,
+          "metin": "And you're maintaining that."
+        },
+        {
+          "bas": 555.07,
+          "son": 560.95,
+          "metin": "So sorting is a real important subroutine in pretty much any"
+        },
+        {
+          "bas": 560.95,
+          "son": 562.99,
+          "metin": "sophisticated application you look at."
+        },
+        {
+          "bas": 562.99,
+          "son": 567.11,
+          "metin": "So it's worthwhile to look at the variety of sorting algorithms"
+        },
+        {
+          "bas": 567.11,
+          "son": 568.23,
+          "metin": "that are out there."
+        },
+        {
+          "bas": 568.23,
+          "son": 570.35,
+          "metin": "And we're going to do some simple ones today."
+        },
+        {
+          "bas": 570.35,
+          "son": 574.23,
+          "metin": "But if you go and look at Wikipedia and do a Google search,"
+        },
+        {
+          "bas": 574.23,
+          "son": 577.83,
+          "metin": "there's all sorts of sorts, like cocktail sort and bitonic"
+        },
+        {
+          "bas": 577.83,
+          "son": 581.79,
+          "metin": "sort and what have you."
+        },
+        {
+          "bas": 581.79,
+          "son": 585.79,
+          "metin": "And there's reasons why each of these sorting algorithms exist."
+        },
+        {
+          "bas": 585.79,
+          "son": 592.11,
+          "metin": "Because in specific cases, they end up winning on types of inputs"
+        },
+        {
+          "bas": 592.11,
+          "son": 594.15,
+          "metin": "or types of problems."
+        },
+        {
+          "bas": 594.15,
+          "son": 595.55,
+          "metin": "All right?"
+        },
+        {
+          "bas": 595.55,
+          "son": 599.35,
+          "metin": "So let's take a look at our first sorting algorithm."
+        },
+        {
+          "bas": 599.35,
+          "son": 599.99,
+          "metin": "I'm not going to write."
+        },
+        {
+          "bas": 600.01,
+          "son": 603.61,
+          "metin": "code, but it will be in the notes."
+        },
+        {
+          "bas": 603.61,
+          "son": 608.83,
+          "metin": "And it is in your document distance Python files."
+        },
+        {
+          "bas": 608.83,
+          "son": 610.71,
+          "metin": "But I'll just give you pseudocode here"
+        },
+        {
+          "bas": 610.71,
+          "son": 613.69,
+          "metin": "and walk through what insertion sort looks like."
+        },
+        {
+          "bas": 613.69,
+          "son": 618.07,
+          "metin": "Because the purpose of really describing this algorithm to"
+        },
+        {
+          "bas": 618.07,
+          "son": 620.65,
+          "metin": "you is to analyze its complexity."
+        },
+        {
+          "bas": 620.65,
+          "son": 622.77,
+          "metin": "We need to do some counting here with respect to this"
+        },
+        {
+          "bas": 622.77,
+          "son": 627.87,
+          "metin": "algorithm to figure out how fast it's going to run and what"
+        },
+        {
+          "bas": 627.87,
+          "son": 630.21,
+          "metin": "the worst case complexity is."
+        },
+        {
+          "bas": 630.21,
+          "son": 632.63,
+          "metin": "So what is insertion sort?"
+        },
+        {
+          "bas": 632.63,
+          "son": 641.63,
+          "metin": "For i equals 1, 2 through n, given an input to be sorted,"
+        },
+        {
+          "bas": 641.63,
+          "son": 646.55,
+          "metin": "what we're going to do is we're going to insert a of i"
+        },
+        {
+          "bas": 646.55,
+          "son": 648.43,
+          "metin": "in the right position."
+        },
+        {
+          "bas": 648.43,
+          "son": 652.77,
+          "metin": "And we're going to assume that we are sort of midway"
+        },
+        {
+          "bas": 652.77,
+          "son": 659.15,
+          "metin": "through the sorting process where we have sorted a 0"
+        },
+        {
+          "bas": 659.15,
+          "son": 660.83,
+          "metin": "through i minus 1."
+        },
+        {
+          "bas": 660.83,
+          "son": 667.45,
+          "metin": "And we're going to expand this array to have i plus 1 elements."
+        },
+        {
+          "bas": 667.45,
+          "son": 670.59,
+          "metin": "And a of i is going to get inserted into the correct"
+        },
+        {
+          "bas": 670.59,
+          "son": 672.73,
+          "metin": "position."
+        },
+        {
+          "bas": 672.73,
+          "son": 686.34,
+          "metin": "And we're going to do this by pairwise swaps down to the"
+        },
+        {
+          "bas": 686.34,
+          "son": 695.2,
+          "metin": "correct position for the number that is initially in a of i."
+        },
+        {
+          "bas": 695.2,
+          "son": 696.02,
+          "metin": "All right?"
+        },
+        {
+          "bas": 696.02,
+          "son": 702.38,
+          "metin": "So let's go through an example of this."
+        },
+        {
+          "bas": 702.38,
+          "son": 704.8,
+          "metin": "We're going to sort in increasing order."
+        },
+        {
+          "bas": 704.8,
+          "son": 710.4,
+          "metin": "Just have six numbers."
+        },
+        {
+          "bas": 710.4,
+          "son": 715.22,
+          "metin": "And initially, we have 5, 2, 4, 6, 1, 3."
+        },
+        {
+          "bas": 715.22,
+          "son": 716.38,
+          "metin": "And we're going to take a look at this."
+        },
+        {
+          "bas": 716.38,
+          "son": 719.98,
+          "metin": "And you start with the index 1 or the second element."
+        }
+      ],
+      "dil": "en"
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 0.0,
+      "son": 2.44,
+      "metin": "The following content is provided under a Creative",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 2,
+      "bas": 2.44,
+      "son": 3.88,
+      "metin": "Commons license.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 3,
+      "bas": 3.88,
+      "son": 6.28,
+      "metin": "Your support will help MIT OpenCourseWare",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 4,
+      "bas": 6.28,
+      "son": 10.56,
+      "metin": "continue to offer high quality educational resources for free.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 5,
+      "bas": 10.56,
+      "son": 13.28,
+      "metin": "To make a donation or view additional materials",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 6,
+      "bas": 13.28,
+      "son": 17.22,
+      "metin": "from hundreds of MIT courses, visit MIT OpenCourseWare",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 7,
+      "bas": 17.22,
+      "son": 23.2,
+      "metin": "at ocw.mit.edu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 8,
+      "bas": 23.2,
+      "son": 26.98,
+      "metin": "So today's lecture is on sorting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 9,
+      "bas": 26.98,
+      "son": 31.26,
+      "metin": "We'll be talking about specific sorting algorithms today.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 10,
+      "bas": 31.26,
+      "son": 34.54,
+      "metin": "I want to start by motivating why we're",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 11,
+      "bas": 34.54,
+      "son": 39.18,
+      "metin": "interested in sorting, which should be fairly easy.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 12,
+      "bas": 39.18,
+      "son": 43.48,
+      "metin": "And then I want to discuss a particular sorting algorithm",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 13,
+      "bas": 43.48,
+      "son": 45.38,
+      "metin": "that's called insertion sort.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 14,
+      "bas": 45.38,
+      "son": 48.9,
+      "metin": "That's probably the simplest sorting algorithm you can write.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 15,
+      "bas": 48.9,
+      "son": 51.9,
+      "metin": "It's five lines of code.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 16,
+      "bas": 51.9,
+      "son": 54.42,
+      "metin": "It's not the best sorting algorithm that's out there.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 17,
+      "bas": 54.42,
+      "son": 56.4,
+      "metin": "And so we'll try and improve it.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 18,
+      "bas": 56.4,
+      "son": 59.9,
+      "metin": "And we'll also talk about merge sort, which",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 19,
+      "bas": 59.9,
+      "son": 62.72,
+      "metin": "is a divide and conquer algorithm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 20,
+      "bas": 62.72,
+      "son": 66.62,
+      "metin": "And that's going to motivate the last thing",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 21,
+      "bas": 66.62,
+      "son": 70.16,
+      "metin": "that I want to spend time on, which is recurrences",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 22,
+      "bas": 70.16,
+      "son": 72.06,
+      "metin": "and how you solve recurrences.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 23,
+      "bas": 72.06,
+      "son": 74.18,
+      "metin": "And typically, the recurrences that we'll",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 24,
+      "bas": 74.18,
+      "son": 78.92,
+      "metin": "be looking at in 006 are going to come from divide and conquer",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 25,
+      "bas": 78.92,
+      "son": 80.74,
+      "metin": "problems, like merge sort.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 26,
+      "bas": 80.74,
+      "son": 84.14,
+      "metin": "But you'll see this over and over.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 27,
+      "bas": 84.14,
+      "son": 89.84,
+      "metin": "So let's talk about why we're interested in sorting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 28,
+      "bas": 89.84,
+      "son": 94.27,
+      "metin": "Now, there's some fairly obvious applications,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 29,
+      "bas": 94.27,
+      "son": 97.39,
+      "metin": "like if you want to maintain a phone book,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 30,
+      "bas": 97.39,
+      "son": 101.9,
+      "metin": "you've got a bunch of names and numbers corresponding",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 31,
+      "bas": 101.9,
+      "son": 104.16,
+      "metin": "to a telephone directory.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 32,
+      "bas": 104.16,
+      "son": 105.84,
+      "metin": "And you want to keep them in sorted order,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 33,
+      "bas": 105.84,
+      "son": 107.66,
+      "metin": "so it's easy to search.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 34,
+      "bas": 107.66,
+      "son": 111.4,
+      "metin": "MP3 organizers, spreadsheets, et cetera.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 35,
+      "bas": 111.4,
+      "son": 114.48,
+      "metin": "So there's lots of obvious applications.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 36,
+      "bas": 114.48,
+      "son": 125.05,
+      "metin": "There's also some interesting problems that become easy once",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 37,
+      "bas": 125.05,
+      "son": 133.72,
+      "metin": "items are sorted.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 38,
+      "bas": 133.72,
+      "son": 143.65,
+      "metin": "One example of that is finding a median, for example.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 39,
+      "bas": 143.65,
+      "son": 150.4,
+      "metin": "So let's say that you have a bunch of items in an array,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 40,
+      "bas": 150.4,
+      "son": 154.72,
+      "metin": "a 0 through n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 41,
+      "bas": 154.72,
+      "son": 157.7,
+      "metin": "And a 0 through n contains n numbers,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 42,
+      "bas": 157.7,
+      "son": 164.76,
+      "metin": "and they're not sorted.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 43,
+      "bas": 164.76,
+      "son": 171.08,
+      "metin": "When you sort, you turn this into b 0 through n, where",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 44,
+      "bas": 171.08,
+      "son": 174.06,
+      "metin": "if it's just numbers, then you may sort them in increasing",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 45,
+      "bas": 174.06,
+      "son": 175.58,
+      "metin": "order or decreasing order.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 46,
+      "bas": 175.58,
+      "son": 178.88,
+      "metin": "Let's just call it increasing order for now.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 47,
+      "bas": 178.88,
+      "son": 181.58,
+      "metin": "Or if they're records and they're not numbers,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 48,
+      "bas": 181.58,
+      "son": 184.44,
+      "metin": "then you have to provide a comparison function",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 49,
+      "bas": 184.44,
+      "son": 187.98,
+      "metin": "to determine which record is smaller than another record.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 50,
+      "bas": 187.98,
+      "son": 189.48,
+      "metin": "And that's another input that you",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 51,
+      "bas": 189.48,
+      "son": 192.9,
+      "metin": "have to have in order to do the sorting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 52,
+      "bas": 192.9,
+      "son": 195.24,
+      "metin": "So it doesn't really matter what the items are,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 53,
+      "bas": 195.24,
+      "son": 197.4,
+      "metin": "as long as you have the comparison function.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 54,
+      "bas": 197.4,
+      "son": 199.86,
+      "metin": "Think of it as less than or equal to.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 55,
+      "bas": 199.86,
+      "son": 204.0,
+      "metin": "And if you have that, and it's straightforward, obviously,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 56,
+      "bas": 204.0,
+      "son": 207.0,
+      "metin": "to check that 3 is less than 4, et cetera.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 57,
+      "bas": 207.0,
+      "son": 209.58,
+      "metin": "But it may be a little more complicated",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 58,
+      "bas": 209.58,
+      "son": 212.92,
+      "metin": "for more sophisticated sorting applications.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 59,
+      "bas": 212.92,
+      "son": 214.88,
+      "metin": "But the bottom line is that if you",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 60,
+      "bas": 214.88,
+      "son": 217.92,
+      "metin": "have your algorithm that takes the comparison function",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 61,
+      "bas": 217.92,
+      "son": 220.88,
+      "metin": "as an input, you're going to be able to go,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 62,
+      "bas": 220.88,
+      "son": 225.04,
+      "metin": "after a certain amount of time, get b 0 n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 63,
+      "bas": 225.04,
+      "son": 228.62,
+      "metin": "Now, if you wanted to find the median of the set of numbers",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 64,
+      "bas": 228.62,
+      "son": 231.46,
+      "metin": "that were originally in the array a,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 65,
+      "bas": 231.46,
+      "son": 234.84,
+      "metin": "what would you do once you have the sorted array b?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 66,
+      "bas": 234.84,
+      "son": 238.62,
+      "metin": "Yep.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 67,
+      "bas": 238.62,
+      "son": 239.96,
+      "metin": "Oh, absolutely.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 68,
+      "bas": 239.96,
+      "son": 245.04,
+      "metin": "But this is sort of a side effect",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 69,
+      "bas": 245.04,
+      "son": 248.26,
+      "metin": "of having a sorted list.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 70,
+      "bas": 248.26,
+      "son": 250.12,
+      "metin": "If you happen to have a sorted list,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 71,
+      "bas": 250.12,
+      "son": 255.54,
+      "metin": "there's many ways that you could imagine building up",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 72,
+      "bas": 255.54,
+      "son": 256.28,
+      "metin": "a sorted list.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 73,
+      "bas": 256.28,
+      "son": 259.7,
+      "metin": "One way is you have something that's completely unsorted,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 74,
+      "bas": 259.7,
+      "son": 262.54,
+      "metin": "and you run insertion sort or merge sort.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 75,
+      "bas": 262.54,
+      "son": 264.66,
+      "metin": "Another way would be to maintain a sorted list",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 76,
+      "bas": 264.66,
+      "son": 267.18,
+      "metin": "as you're getting items put into the list.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 77,
+      "bas": 267.18,
+      "son": 267.74,
+      "metin": "OK?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 78,
+      "bas": 267.74,
+      "son": 269.58,
+      "metin": "So if you happen to have a sorted list,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 79,
+      "bas": 269.58,
+      "son": 272.54,
+      "metin": "and you need to have the sorted list for some reason,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 80,
+      "bas": 272.54,
+      "son": 276.66,
+      "metin": "the point I'm making here is that finding the median is easy.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 81,
+      "bas": 276.66,
+      "son": 277.16,
+      "metin": "OK?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 82,
+      "bas": 277.16,
+      "son": 281.74,
+      "metin": "And it's easy because all you have to do is to go look at,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 83,
+      "bas": 281.74,
+      "son": 284.7,
+      "metin": "depending on whether n is odd or even,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 84,
+      "bas": 284.7,
+      "son": 286.94,
+      "metin": "look at b of n over 2.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 85,
+      "bas": 286.94,
+      "son": 287.54,
+      "metin": "Right?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 86,
+      "bas": 287.54,
+      "son": 288.88,
+      "metin": "That would give you the median.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 87,
+      "bas": 288.88,
+      "son": 293.76,
+      "metin": "Because you'd have a bunch of numbers that are less than that",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 88,
+      "bas": 293.76,
+      "son": 296.76,
+      "metin": "and an equal set of numbers that are greater than that,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 89,
+      "bas": 296.76,
+      "son": 298.52,
+      "metin": "which is the definition of median.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 90,
+      "bas": 298.52,
+      "son": 299.7,
+      "metin": "All right?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 91,
+      "bas": 299.7,
+      "son": 300.02,
+      "metin": "So",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 92,
+      "bas": 300.03,
+      "son": 304.99,
+      "metin": "So this is not necessarily the best way, as you pointed out,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 93,
+      "bas": 304.99,
+      "son": 306.33,
+      "metin": "of finding the median.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 94,
+      "bas": 306.33,
+      "son": 311.27,
+      "metin": "But it's constant time if you have a sorted list.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 95,
+      "bas": 311.27,
+      "son": 314.59,
+      "metin": "That's the point I wanted to make.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 96,
+      "bas": 314.59,
+      "son": 316.65,
+      "metin": "There are other things that you could do.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 97,
+      "bas": 316.65,
+      "son": 320.75,
+      "metin": "And this came up in Eric's lecture,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 98,
+      "bas": 320.75,
+      "son": 324.63,
+      "metin": "which is the notion of binary search.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 99,
+      "bas": 324.63,
+      "son": 328.61,
+      "metin": "Finding an element in an array, a specific element.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 100,
+      "bas": 328.61,
+      "son": 334.03,
+      "metin": "You have a list of items, again, a0 through n.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 101,
+      "bas": 334.03,
+      "son": 343.53,
+      "metin": "And you're looking for a specific number or item.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 102,
+      "bas": 343.53,
+      "son": 346.57,
+      "metin": "You could obviously scan the array.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 103,
+      "bas": 346.57,
+      "son": 350.19,
+      "metin": "And that would take you linear time to find this item.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 104,
+      "bas": 350.19,
+      "son": 352.99,
+      "metin": "If the array happened to be sorted,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 105,
+      "bas": 352.99,
+      "son": 358.47,
+      "metin": "then you can find this in logarithmic time",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 106,
+      "bas": 358.47,
+      "son": 361.79,
+      "metin": "using what's called binary search.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 107,
+      "bas": 361.79,
+      "son": 365.83,
+      "metin": "And binary search, let's say you're looking for a specific item.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 108,
+      "bas": 365.83,
+      "son": 368.21,
+      "metin": "Let's call it k.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 109,
+      "bas": 368.21,
+      "son": 371.09,
+      "metin": "Binary search, roughly speaking, would",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 110,
+      "bas": 371.09,
+      "son": 380.13,
+      "metin": "work like you go compare k to, again, b of n over 2.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 111,
+      "bas": 380.13,
+      "son": 383.71,
+      "metin": "And decide, given that b is sorted,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 112,
+      "bas": 383.71,
+      "son": 388.29,
+      "metin": "you get to look at one half of the array.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 113,
+      "bas": 388.29,
+      "son": 393.75,
+      "metin": "If b of n over 2 is not exactly k, then I, well, if it's exactly k,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 114,
+      "bas": 393.75,
+      "son": 394.31,
+      "metin": "you're done.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 115,
+      "bas": 394.31,
+      "son": 396.69,
+      "metin": "Otherwise, you look at the left half.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 116,
+      "bas": 396.69,
+      "son": 399.59,
+      "metin": "You do your divide and conquer paradigm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 117,
+      "bas": 399.59,
+      "son": 401.93,
+      "metin": "And you can do this in logarithmic time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 118,
+      "bas": 401.93,
+      "son": 402.71,
+      "metin": "All right?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 119,
+      "bas": 402.71,
+      "son": 406.75,
+      "metin": "So keep this in mind, because binary search is going to come up",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 120,
+      "bas": 406.75,
+      "son": 410.55,
+      "metin": "in today's lecture and, again, in other lectures.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 121,
+      "bas": 410.55,
+      "son": 414.67,
+      "metin": "It's really a great paradigm of divide and conquer, probably",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 122,
+      "bas": 414.67,
+      "son": 415.75,
+      "metin": "the simplest.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 123,
+      "bas": 415.75,
+      "son": 420.93,
+      "metin": "And it essentially takes something that's linear, a linear search,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 124,
+      "bas": 420.93,
+      "son": 423.63,
+      "metin": "and turns it into logarithmic search.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 125,
+      "bas": 423.63,
+      "son": 426.43,
+      "metin": "So those are a couple of problems",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 126,
+      "bas": 426.43,
+      "son": 430.83,
+      "metin": "that become easy if you have a sorted list.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 127,
+      "bas": 430.83,
+      "son": 442.51,
+      "metin": "And there's some not so obvious applications of sorting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 128,
+      "bas": 442.51,
+      "son": 445.03,
+      "metin": "For example, data compression.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 129,
+      "bas": 445.03,
+      "son": 448.23,
+      "metin": "If you wanted to compress a file, one of the things",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 130,
+      "bas": 448.23,
+      "son": 452.29,
+      "metin": "that you could do is to, and it's just a set of items,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 131,
+      "bas": 452.29,
+      "son": 455.19,
+      "metin": "you could sort the items.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 132,
+      "bas": 455.19,
+      "son": 457.71,
+      "metin": "And that automatically finds duplicates.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 133,
+      "bas": 457.71,
+      "son": 462.79,
+      "metin": "And you could say, if I have 100 items that are all identical,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 134,
+      "bas": 462.79,
+      "son": 467.75,
+      "metin": "I'm going to compress the file by representing the item once,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 135,
+      "bas": 467.75,
+      "son": 469.19,
+      "metin": "and then having a number associated",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 136,
+      "bas": 469.19,
+      "son": 471.75,
+      "metin": "with the frequency of that item,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 137,
+      "bas": 471.75,
+      "son": 474.27,
+      "metin": "similar to what document distance does.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 138,
+      "bas": 474.27,
+      "son": 477.63,
+      "metin": "Document distance can be viewed as a way",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 139,
+      "bas": 477.63,
+      "son": 479.63,
+      "metin": "of compressing your initial input.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 140,
+      "bas": 479.63,
+      "son": 482.35,
+      "metin": "Obviously, you lose the works of Shakespeare,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 141,
+      "bas": 482.35,
+      "son": 485.07,
+      "metin": "or whatever it was, and it becomes a bunch of words",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 142,
+      "bas": 485.07,
+      "son": 486.47,
+      "metin": "and frequencies.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 143,
+      "bas": 486.47,
+      "son": 492.67,
+      "metin": "But it is something that compresses the input,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 144,
+      "bas": 492.67,
+      "son": 495.31,
+      "metin": "and gives you a different representation.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 145,
+      "bas": 495.31,
+      "son": 502.94,
+      "metin": "And so people use sorting as a subroutine in data compression.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 146,
+      "bas": 502.94,
+      "son": 507.19,
+      "metin": "Computer graphics uses sorting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 147,
+      "bas": 507.19,
+      "son": 511.79,
+      "metin": "Most of the time, when you render scenes in computer graphics,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 148,
+      "bas": 511.79,
+      "son": 514.39,
+      "metin": "you have many layers corresponding to the scenes.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 149,
+      "bas": 514.39,
+      "son": 519.39,
+      "metin": "It turns out that in computer graphics, most of the time,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 150,
+      "bas": 519.39,
+      "son": 521.95,
+      "metin": "you're actually rendering front to back.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 151,
+      "bas": 521.95,
+      "son": 526.87,
+      "metin": "Because when you have a big opaque object in front,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 152,
+      "bas": 526.87,
+      "son": 528.99,
+      "metin": "you want to render that first.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 153,
+      "bas": 528.99,
+      "son": 531.87,
+      "metin": "So you don't have to worry about everything that's occluded",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 154,
+      "bas": 531.87,
+      "son": 533.99,
+      "metin": "by this big opaque object.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 155,
+      "bas": 533.99,
+      "son": 536.47,
+      "metin": "And that makes things more efficient.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 156,
+      "bas": 536.47,
+      "son": 539.27,
+      "metin": "And so you keep things sorted front to back most of the time",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 157,
+      "bas": 539.27,
+      "son": 541.07,
+      "metin": "in computer graphics rendering.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 158,
+      "bas": 541.07,
+      "son": 543.75,
+      "metin": "But some of the time, if you're worried about transparency,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 159,
+      "bas": 543.75,
+      "son": 545.55,
+      "metin": "you have to render things back to front.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 160,
+      "bas": 545.55,
+      "son": 549.71,
+      "metin": "So typically, you have sorted lists corresponding to the",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 161,
+      "bas": 549.71,
+      "son": 552.39,
+      "metin": "different objects in both orders, both increasing order",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 162,
+      "bas": 552.39,
+      "son": 553.59,
+      "metin": "and decreasing order.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 163,
+      "bas": 553.59,
+      "son": 555.07,
+      "metin": "And you're maintaining that.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 164,
+      "bas": 555.07,
+      "son": 560.95,
+      "metin": "So sorting is a real important subroutine in pretty much any",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 165,
+      "bas": 560.95,
+      "son": 562.99,
+      "metin": "sophisticated application you look at.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 166,
+      "bas": 562.99,
+      "son": 567.11,
+      "metin": "So it's worthwhile to look at the variety of sorting algorithms",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 167,
+      "bas": 567.11,
+      "son": 568.23,
+      "metin": "that are out there.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 168,
+      "bas": 568.23,
+      "son": 570.35,
+      "metin": "And we're going to do some simple ones today.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 169,
+      "bas": 570.35,
+      "son": 574.23,
+      "metin": "But if you go and look at Wikipedia and do a Google search,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 170,
+      "bas": 574.23,
+      "son": 577.83,
+      "metin": "there's all sorts of sorts, like cocktail sort and bitonic",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 171,
+      "bas": 577.83,
+      "son": 581.79,
+      "metin": "sort and what have you.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 172,
+      "bas": 581.79,
+      "son": 585.79,
+      "metin": "And there's reasons why each of these sorting algorithms exist.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 173,
+      "bas": 585.79,
+      "son": 592.11,
+      "metin": "Because in specific cases, they end up winning on types of inputs",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 174,
+      "bas": 592.11,
+      "son": 594.15,
+      "metin": "or types of problems.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 175,
+      "bas": 594.15,
+      "son": 595.55,
+      "metin": "All right?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 176,
+      "bas": 595.55,
+      "son": 599.35,
+      "metin": "So let's take a look at our first sorting algorithm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 177,
+      "bas": 599.35,
+      "son": 599.99,
+      "metin": "I'm not going to write.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 178,
+      "bas": 600.01,
+      "son": 603.61,
+      "metin": "code, but it will be in the notes.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 179,
+      "bas": 603.61,
+      "son": 608.83,
+      "metin": "And it is in your document distance Python files.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 180,
+      "bas": 608.83,
+      "son": 610.71,
+      "metin": "But I'll just give you pseudocode here",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 181,
+      "bas": 610.71,
+      "son": 613.69,
+      "metin": "and walk through what insertion sort looks like.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 182,
+      "bas": 613.69,
+      "son": 618.07,
+      "metin": "Because the purpose of really describing this algorithm to",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 183,
+      "bas": 618.07,
+      "son": 620.65,
+      "metin": "you is to analyze its complexity.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 184,
+      "bas": 620.65,
+      "son": 622.77,
+      "metin": "We need to do some counting here with respect to this",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 185,
+      "bas": 622.77,
+      "son": 627.87,
+      "metin": "algorithm to figure out how fast it's going to run and what",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 186,
+      "bas": 627.87,
+      "son": 630.21,
+      "metin": "the worst case complexity is.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 187,
+      "bas": 630.21,
+      "son": 632.63,
+      "metin": "So what is insertion sort?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.6
+    },
+    {
+      "no": 188,
+      "bas": 632.63,
+      "son": 641.63,
+      "metin": "For i equals 1, 2 through n, given an input to be sorted,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 189,
+      "bas": 641.63,
+      "son": 646.55,
+      "metin": "what we're going to do is we're going to insert a of i",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 190,
+      "bas": 646.55,
+      "son": 648.43,
+      "metin": "in the right position.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 191,
+      "bas": 648.43,
+      "son": 652.77,
+      "metin": "And we're going to assume that we are sort of midway",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 192,
+      "bas": 652.77,
+      "son": 659.15,
+      "metin": "through the sorting process where we have sorted a 0",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 193,
+      "bas": 659.15,
+      "son": 660.83,
+      "metin": "through i minus 1.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 194,
+      "bas": 660.83,
+      "son": 667.45,
+      "metin": "And we're going to expand this array to have i plus 1 elements.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 195,
+      "bas": 667.45,
+      "son": 670.59,
+      "metin": "And a of i is going to get inserted into the correct",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 196,
+      "bas": 670.59,
+      "son": 672.73,
+      "metin": "position.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 197,
+      "bas": 672.73,
+      "son": 686.34,
+      "metin": "And we're going to do this by pairwise swaps down to the",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 198,
+      "bas": 686.34,
+      "son": 695.2,
+      "metin": "correct position for the number that is initially in a of i.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 199,
+      "bas": 695.2,
+      "son": 696.02,
+      "metin": "All right?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 200,
+      "bas": 696.02,
+      "son": 702.38,
+      "metin": "So let's go through an example of this.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 201,
+      "bas": 702.38,
+      "son": 704.8,
+      "metin": "We're going to sort in increasing order.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 202,
+      "bas": 704.8,
+      "son": 710.4,
+      "metin": "Just have six numbers.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 203,
+      "bas": 710.4,
+      "son": 715.22,
+      "metin": "And initially, we have 5, 2, 4, 6, 1, 3.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 204,
+      "bas": 715.22,
+      "son": 716.38,
+      "metin": "And we're going to take a look at this.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 205,
+      "bas": 716.38,
+      "son": 719.98,
+      "metin": "And you start with the index 1 or the second element.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    }
+  ],
+  "ozet": "Bu hafta sıralama algoritmaları ele alınmaktadır. Önce sıralamanın telefon defteri, medyan bulma ve veri sıkıştırma gibi çeşitli uygulamaları açıklanır. Sıralı bir listedeki medyanın sabit zamanda, ikili aramanın ise logaritmik zamanda bulunabileceği gösterilir. Daha sonra böl ve fether paradigmasıyla ilgili birleştirme sıralaması ve geri dönüşimler kısaca tartışılır. Son olarak en basit sıralama algoritması olan ekleme sıralaması tanıtılır ve karmaşıklık analizi için hazırlık yapılır.",
+  "bolumler": [
+    {
+      "baslik": "MIT OpenCourseWare Tanıtımı",
+      "ozet": "Kayıt MIT OpenCourseWare'ın Creative Commons lisansı altında sağlandığı ve bağışların desteklediği bildirilir.",
+      "bas_no": 1,
+      "son_no": 7
+    },
+    {
+      "baslik": "Sıralamaya Giriş ve Uygulamaları",
+      "ozet": "Ders sıralama algoritmalarıyla başlar; telefon defteri, MP3 düzenleyicileri ve elektronik tablolar gibi açık uygulamalar sıralamanın neden önemli olduğunu gösterir.",
+      "bas_no": 8,
+      "son_no": 35
+    },
+    {
+      "baslik": "Sıralı Liste ile Kolaylaşan Problemler",
+      "ozet": "Sıralı bir dizi üzerinde medyanın sabit zamanda ve ikili aramanın logaritmik zamanda bulunabileceği açıklanır; böl ve fether paradigması tanıtılır.",
+      "bas_no": 36,
+      "son_no": 126
+    },
+    {
+      "baslik": "Sıralamanın Dolaylı Uygulamaları",
+      "ozet": "Veri sıkıştırma ve bilgisayar grafiklerinde sıralamanın alt rutin olarak kullanıldığı, tekrarlanan öğelerin bulunması ve sahnelerin sıralı render edilmesi gibi örnekler verilir.",
+      "bas_no": 127,
+      "son_no": 175
+    },
+    {
+      "baslik": "Ekleme Sıralaması",
+      "ozet": "En basit sıralama algoritması olan ekleme sıralaması tanıtılır; sıralı bir öneke yeni elemanın çiftli takaslarla doğru yerine yerleştirildiği anlatılır ve karmaşıklık analizi için sayım yapılması gerektiği vurgulanır.",
+      "bas_no": 176,
+      "son_no": 205
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "sıralama",
+      "tanim": "Öğeleri artan veya azalan sıraya dizme işlemidir; arama gibi işlemleri kolaylaştırır."
+    },
+    {
+      "terim": "ekleme sıralaması (insertion sort)",
+      "tanim": "En basit sıralama algoritmasıdır; a[0..i-1] sıralı kabul edilir ve a[i] çiftli takaslarla doğru sıraya yerleştirilir."
+    },
+    {
+      "terim": "birleştirme sıralaması (merge sort)",
+      "tanim": "Böl ve fether paradigmasına dayalı bir sıralama algoritmasıdır."
+    },
+    {
+      "terim": "böl ve fether (divide and conquer)",
+      "tanim": "Problemi daha küçük parçalara ayırıp çözme paradigmasıdır; merge sort ve ikili arama bu paradigmaya örneklerdir."
+    },
+    {
+      "terim": "geri dönüşim (recurrence)",
+      "tanim": "Böl ve fether problemlerinden kaynaklanan ve çözülmesi gereken denklemlerdir."
+    },
+    {
+      "terim": "ikili arama (binary search)",
+      "tanim": "Sıralı bir dizide hedef elemanı logaritmik zamanda bulmak için arama alanını yarıya indirerek yapılan arama yöntemidir."
+    },
+    {
+      "terim": "medyan",
+      "tanim": "Sıralı listedeki orta elemandır; n tek veya çift olmasına bağlı olarak b[n/2] konumunda bulunur ve sıralı liste varsa sabit zamanda bulunabilir."
+    },
+    {
+      "terim": "karşılaştırma fonksiyonu",
+      "tanim": "Hangi kaydın diğerinden küçük olduğunu belirleyen ve sıralama algoritmasına girdi olarak verilen fonksiyondur."
+    },
+    {
+      "terim": "veri sıkıştırma (data compression)",
+      "tanim": "Sıralama ile tekrarlanan öğeler bulunarak verinin farklı bir temsiline dönüştürüldüğü işlemdir."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "that I want to spend time on, which is recurrences",
+      "neden": "'time' terimi derste 10 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 21,
+      "zaman": "01:06"
+    },
+    {
+      "metin": "But it's constant time if you have a sorted list.",
+      "neden": "'sorted' terimi derste 18 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.51,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.7
+      },
+      "segment_no": 94,
+      "zaman": "05:06"
+    },
+    {
+      "metin": "using what's called binary search.",
+      "neden": "'search' terimi derste 9 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.51,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.7
+      },
+      "segment_no": 106,
+      "zaman": "05:58"
+    },
+    {
+      "metin": "So keep this in mind, because binary search is going to come up",
+      "neden": "'search' terimi derste 9 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 119,
+      "zaman": "06:42"
+    },
+    {
+      "metin": "So sorting is a real important subroutine in pretty much any",
+      "neden": "Hoca 'important' dedi; 'sorting' terimi derste 17 kez geçti",
+      "skor": 0.58,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.0
+      },
+      "segment_no": 164,
+      "zaman": "09:15"
+    },
+    {
+      "metin": "algorithm to figure out how fast it's going to run and what",
+      "neden": "'algorithm' terimi derste 11 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.54,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 185,
+      "zaman": "10:22"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Sıralı bir listedeki medyan nasıl bulunur?",
+      "cevap": "n tek veya çift olmasına bağlı olarak sıralı listedeki b[n/2] elemanına bakılarak bulunur.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Ekleme sıralaması en iyi sıralama algoritmasıdır.",
+      "cevap": "Yanlış. Derste ekleme sıralamasının en iyi sıralama algoritması olmadığı belirtilmiştir.",
+      "tur": "dogru_yanlis"
+    },
+    {
+      "soru": "İkili arama sıralı bir dizi üzerinde hangi zaman karmaşıklığında çalışır?",
+      "cevap": "Logaritmik zamanda çalışır.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Hangi algoritma böl ve fether paradigmasına örnek olarak gösterilmiştir? A) Ekleme sıralaması B) Birleştirme sıralaması C) Lineer arama D) İkili arama",
+      "cevap": "B) Birleştirme sıralaması",
+      "tur": "coktan_secmeli"
+    },
+    {
+      "soru": "Geri dönüşimler (recurrences) hangi tür problemlerden kaynaklanmaktadır?",
+      "cevap": "Böl ve fether problemlerinden, örneğin birleştirme sıralaması gibi durumlardan kaynaklanmaktadır.",
+      "tur": "klasik"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T13:09:51+03:00",
+  "dil": "en",
+  "tahta": [
+    {
+      "id": "t1",
+      "kaynak": "MIT OCW 6.006 (CC BY-NC-SA)",
+      "eklenme": "2026-11-28T13:09:51+03:00",
+      "dosya": "/medya/algoritmalar/hafta-04/t1.jpg",
+      "baslik": "Ekleme Sıralaması",
+      "metin": "Insertion Sort\nFor i = 1, 2, ... n\ninsert A[i] into sorted array A[0 : i[okunamadı]\nby pairwise swaps down to the [okunamadı]",
+      "aciklama": "Tahtada ekleme sıralama algoritmasının pseudocode özeti yer almaktadır. Dersde sıralama algoritmaları ve özellikle ekleme sıralaması konusu ele alınmaktadır.",
+      "ilgili_segment_no": 188
+    }
+  ]
+}

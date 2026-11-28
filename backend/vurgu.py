@@ -14,13 +14,21 @@ IPUCLARI = [
     (r"unutma\w*", "unutmayın"), (r"altını\s+çiz\w*", "altını çizin"), (r"not\s+al\w*", "not alın"),
     (r"kritik\w*", "kritik"), (r"mutlaka", "mutlaka"), (r"tekrar\s+ediyorum|bir\s+daha\s+söylüyorum", "tekrar ediyorum"),
     (r"aklınızda\s+bulunsun|aklınızda\s+tutun", "aklınızda tutun"), (r"en\s+çok\s+karıştırılan|sık\s+yapılan\s+hata", "sık hata"),
+    # İngilizce dersler için
+    (r"\bexams?\b|\bquiz\w*|\bmidterm\w*|\bfinal\s+exam", "exam"), (r"\bimportant\b|\bcrucial\b|\bkey\s+(point|idea|insight)", "important"),
+    (r"\bremember\b|\bdon'?t\s+forget", "remember"), (r"\bpay\s+attention|\bnote\s+that|\bkeep\s+in\s+mind", "pay attention"),
+    (r"\byou\s+(need|have)\s+to\s+know|\bmake\s+sure\s+you", "you need to know"), (r"\bproblem\s+set\b|\bhomework\b", "problem set"),
 ]
 _IPUCU_RE = [(re.compile(r, re.I | re.U), ad) for r, ad in IPUCLARI]
 
 DURAK = set("""ve veya ile de da ki bu şu o bir çok daha en için gibi ama fakat ancak yani şimdi işte evet hayır
 ne neden nasıl mi mı mu mü ben sen biz siz onlar bunu şunu onu buna şuna ona bunun şunun onun burada şurada orada
 var yok olarak olan olur oluyor olduğu kadar sonra önce her hep hiç diye değil gerek lazım tamam arkadaşlar hocam
-bakın bakalım diyelim mesela yine tabii aslında zaten bütün tüm kendi böyle şöyle öyle""".split())
+bakın bakalım diyelim mesela yine tabii aslında zaten bütün tüm kendi böyle şöyle öyle""".split()) | set("""
+that this these those there their they them then than what when where which while with would will your yours
+have has had having been being were from into onto about over under just like know going really right okay yeah
+want need make made also some something anything thing things very much more most here because could should
+does doing done said says actually basically kind sort well good great sure lets let's gonna wanna""".split())
 
 
 def _kucuk(s: str) -> str:

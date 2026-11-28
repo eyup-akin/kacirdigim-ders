@@ -1,0 +1,2263 @@
+{
+  "ders_id": "algoritmalar",
+  "hafta": 5,
+  "baslik": "Dinamik Programlamaya Giriş ve Fibonacci Örneği",
+  "kayitlar": [
+    {
+      "id": "k1",
+      "kaynak": "MIT OCW 6.006 (CC BY-NC-SA)",
+      "eklenme": "2026-11-28T13:10:26+03:00",
+      "sure_sn": 720.0,
+      "segmentler": [
+        {
+          "bas": 0.0,
+          "son": 2.46,
+          "metin": "The following content is provided under a Creative"
+        },
+        {
+          "bas": 2.46,
+          "son": 3.88,
+          "metin": "Commons license."
+        },
+        {
+          "bas": 3.88,
+          "son": 6.3,
+          "metin": "Your support will help MIT OpenCourseWare"
+        },
+        {
+          "bas": 6.3,
+          "son": 10.56,
+          "metin": "continue to offer high quality educational resources for free."
+        },
+        {
+          "bas": 10.56,
+          "son": 13.28,
+          "metin": "To make a donation or view additional materials"
+        },
+        {
+          "bas": 13.28,
+          "son": 17.22,
+          "metin": "from hundreds of MIT courses, visit MIT OpenCourseWare"
+        },
+        {
+          "bas": 17.22,
+          "son": 21.3,
+          "metin": "at ocw.mit.edu."
+        },
+        {
+          "bas": 21.3,
+          "son": 25.72,
+          "metin": "We start a brand new exciting topic, dynamic programming."
+        },
+        {
+          "bas": 25.72,
+          "son": 28.26,
+          "metin": "Yeah, so exciting."
+        },
+        {
+          "bas": 28.26,
+          "son": 30.56,
+          "metin": "Actually, I am really excited because dynamic programming"
+        },
+        {
+          "bas": 30.56,
+          "son": 33.54,
+          "metin": "is my favorite thing in the world in algorithms."
+        },
+        {
+          "bas": 33.54,
+          "son": 36.92,
+          "metin": "And it's going to be the next four lectures."
+        },
+        {
+          "bas": 36.92,
+          "son": 38.58,
+          "metin": "It's so exciting."
+        },
+        {
+          "bas": 38.58,
+          "son": 40.34,
+          "metin": "It has lots of different facets."
+        },
+        {
+          "bas": 40.34,
+          "son": 44.66,
+          "metin": "It's a very general, powerful design technique."
+        },
+        {
+          "bas": 44.66,
+          "son": 47.32,
+          "metin": "We don't talk a lot about algorithm design in this class,"
+        },
+        {
+          "bas": 47.32,
+          "son": 50.02,
+          "metin": "but dynamic programming is one that's so important"
+        },
+        {
+          "bas": 50.02,
+          "son": 51.94,
+          "metin": "and also takes a little while to settle in."
+        },
+        {
+          "bas": 51.94,
+          "son": 57.46,
+          "metin": "We like to inject it into you now in 006."
+        },
+        {
+          "bas": 57.46,
+          "son": 62.58,
+          "metin": "So in general, our motivation is designing new algorithms."
+        },
+        {
+          "bas": 62.58,
+          "son": 70.57,
+          "metin": "And dynamic programming, also called DP,"
+        },
+        {
+          "bas": 70.57,
+          "son": 93.82,
+          "metin": "is a great way, or a very general, powerful way to do this."
+        },
+        {
+          "bas": 93.82,
+          "son": 97.88,
+          "metin": "It's especially good and intended for optimization problems."
+        },
+        {
+          "bas": 97.88,
+          "son": 100.88,
+          "metin": "Things like shortest paths, you want to find the best way to do something."
+        },
+        {
+          "bas": 100.88,
+          "son": 105.5,
+          "metin": "Shortest paths, you want to find the shortest path, the minimum length path."
+        },
+        {
+          "bas": 105.5,
+          "son": 109.5,
+          "metin": "If you want to minimize, maximize something, that's an optimization problem."
+        },
+        {
+          "bas": 109.5,
+          "son": 113.5,
+          "metin": "And typically, good algorithms to solve them involve dynamic programming."
+        },
+        {
+          "bas": 113.5,
+          "son": 115.5,
+          "metin": "It's a bit of a broad statement."
+        },
+        {
+          "bas": 115.5,
+          "son": 120.62,
+          "metin": "You can also think of dynamic programming as a kind of exhaustive search,"
+        },
+        {
+          "bas": 120.62,
+          "son": 125.12,
+          "metin": "which is usually a bad thing to do because it leads to exponential time."
+        },
+        {
+          "bas": 125.12,
+          "son": 131.74,
+          "metin": "But if you do it in a clever way, by dynamic programming, you typically get polynomial time."
+        },
+        {
+          "bas": 131.74,
+          "son": 142.36,
+          "metin": "So one perspective is that dynamic programming is approximately careful brute force."
+        },
+        {
+          "bas": 142.36,
+          "son": 147.36,
+          "metin": "It's kind of a funny combination, bit of an oxymoron."
+        },
+        {
+          "bas": 147.36,
+          "son": 154.17,
+          "metin": "But we take the idea of brute force, which is try all possibilities."
+        },
+        {
+          "bas": 154.17,
+          "son": 157.09,
+          "metin": "And you do it carefully, and you get it to polynomial time."
+        },
+        {
+          "bas": 157.09,
+          "son": 161.45,
+          "metin": "There are a lot of problems where essentially the only known polynomial time algorithm"
+        },
+        {
+          "bas": 161.45,
+          "son": 162.59,
+          "metin": "is via dynamic programming."
+        },
+        {
+          "bas": 162.59,
+          "son": 163.67,
+          "metin": "It doesn't always work."
+        },
+        {
+          "bas": 163.67,
+          "son": 166.77,
+          "metin": "There's some problems where we don't think there are polynomial time algorithms."
+        },
+        {
+          "bas": 166.77,
+          "son": 174.27,
+          "metin": "But when it's possible, DP has a nice sort of general approach to it."
+        },
+        {
+          "bas": 174.27,
+          "son": 176.55,
+          "metin": "And we're going to be talking a lot about dynamic programming."
+        },
+        {
+          "bas": 176.55,
+          "son": 179.89,
+          "metin": "It has a lot of different, there's a lot of different ways to think about it."
+        },
+        {
+          "bas": 179.89,
+          "son": 182.73,
+          "metin": "We'll look at a few today."
+        },
+        {
+          "bas": 182.73,
+          "son": 187.31,
+          "metin": "We're going to warm up today with some fairly easy problems that we already know how to solve,"
+        },
+        {
+          "bas": 187.31,
+          "son": 193.31,
+          "metin": "namely computing Fibonacci numbers, which is pretty easy, and computing shortest paths."
+        },
+        {
+          "bas": 193.31,
+          "son": 198.31,
+          "metin": "And then in the next three lectures, we're going to get to more interesting examples where"
+        },
+        {
+          "bas": 198.31,
+          "son": 204.57,
+          "metin": "it's pretty surprising that you can even solve the problem in polynomial time."
+        },
+        {
+          "bas": 204.57,
+          "son": 209.31,
+          "metin": "Probably the first burning question on your mind, though, is why is it called dynamic programming?"
+        },
+        {
+          "bas": 209.31,
+          "son": 211.45,
+          "metin": "What does that even mean?"
+        },
+        {
+          "bas": 211.45,
+          "son": 217.39,
+          "metin": "And I used to have this spiel about, ah, well, you know, programming refers to the, I think"
+        },
+        {
+          "bas": 217.39,
+          "son": 220.91,
+          "metin": "it's the British notion of the word, where it's about optimization."
+        },
+        {
+          "bas": 220.91,
+          "son": 228.33,
+          "metin": "Optimization, in American English, is something like programming in British English, where, you"
+        },
+        {
+          "bas": 228.33,
+          "son": 232.85,
+          "metin": "know, you want to set up the program, the schedule for your trains or something, I think is where"
+        },
+        {
+          "bas": 232.85,
+          "son": 234.97,
+          "metin": "programming comes from originally."
+        },
+        {
+          "bas": 234.97,
+          "son": 240.97,
+          "metin": "But I looked up the actual history of why is it called dynamic programming."
+        },
+        {
+          "bas": 240.97,
+          "son": 244.97,
+          "metin": "Dynamic programming is invented by a guy named Richard Bellman."
+        },
+        {
+          "bas": 244.97,
+          "son": 247.93,
+          "metin": "You may have heard of Bellman in the Bellman-Ford algorithm."
+        },
+        {
+          "bas": 247.93,
+          "son": 250.09,
+          "metin": "So this is actually the precursor to Bellman-Ford."
+        },
+        {
+          "bas": 250.09,
+          "son": 255.55,
+          "metin": "And we're going to see Bellman-Ford come up naturally in this setting."
+        },
+        {
+          "bas": 255.55,
+          "son": 257.85,
+          "metin": "So here's a quote about him."
+        },
+        {
+          "bas": 257.85,
+          "son": 262.35,
+          "metin": "Bellman explained that he invented the name dynamic programming to hide the fact that he"
+        },
+        {
+          "bas": 262.35,
+          "son": 265.81,
+          "metin": "was doing mathematical research."
+        },
+        {
+          "bas": 265.81,
+          "son": 271.37,
+          "metin": "He was working at this place called RAND and under a secretary of defense who had a pathological"
+        },
+        {
+          "bas": 271.37,
+          "son": 275.09,
+          "metin": "fear and hatred for the term research."
+        },
+        {
+          "bas": 275.09,
+          "son": 278.97,
+          "metin": "So he settled on the term dynamic programming because it would yield, it would be difficult"
+        },
+        {
+          "bas": 278.97,
+          "son": 282.09,
+          "metin": "to give a pejorative meaning to it."
+        },
+        {
+          "bas": 282.09,
+          "son": 289.53,
+          "metin": "And because it was something not even a congressman could object to, basically it sounded cool."
+        },
+        {
+          "bas": 289.53,
+          "son": 292.53,
+          "metin": "So that's, that's the origin of the name dynamic programming."
+        },
+        {
+          "bas": 292.53,
+          "son": 293.65,
+          "metin": "So why is it called that?"
+        },
+        {
+          "bas": 293.65,
+          "son": 294.65,
+          "metin": "Who knows?"
+        },
+        {
+          "bas": 294.65,
+          "son": 299.51,
+          "metin": "I mean, now, you know, but it's not, it's a weird term."
+        },
+        {
+          "bas": 299.51,
+          "son": 299.97,
+          "metin": "Just take it for."
+        },
+        {
+          "bas": 299.97,
+          "son": 300.97,
+          "metin": "Go."
+        },
+        {
+          "bas": 300.97,
+          "son": 301.97,
+          "metin": "Go."
+        },
+        {
+          "bas": 301.97,
+          "son": 302.97,
+          "metin": "Go."
+        },
+        {
+          "bas": 302.97,
+          "son": 305.43,
+          "metin": "Go."
+        },
+        {
+          "bas": 305.43,
+          "son": 306.89,
+          "metin": "Go."
+        },
+        {
+          "bas": 306.89,
+          "son": 307.47,
+          "metin": "Go."
+        },
+        {
+          "bas": 307.47,
+          "son": 307.63,
+          "metin": "Go."
+        },
+        {
+          "bas": 307.63,
+          "son": 307.85,
+          "metin": "Go."
+        },
+        {
+          "bas": 300.03,
+          "son": 308.13,
+          "metin": "it is. It may make sense, some kind of sense, but all right. So we are going to"
+        },
+        {
+          "bas": 308.13,
+          "son": 317.13,
+          "metin": "start with this example of how to compute Fibonacci numbers. And maybe"
+        },
+        {
+          "bas": 317.13,
+          "son": 323.39,
+          "metin": "before we actually start, I'm going to give you a sneak peek of what you can"
+        },
+        {
+          "bas": 323.39,
+          "son": 338.99,
+          "metin": "think of dynamic programming as. And this equation, so to speak, is going to"
+        },
+        {
+          "bas": 338.99,
+          "son": 344.39,
+          "metin": "change throughout today's lecture. In the end, we'll settle on a sort of more"
+        },
+        {
+          "bas": 344.39,
+          "son": 350.25,
+          "metin": "accurate perspective. The basic idea of dynamic programming is to take a problem,"
+        },
+        {
+          "bas": 350.99,
+          "son": 356.17,
+          "metin": "split it into subproblems, solve those subproblems, and reuse the solutions to your"
+        },
+        {
+          "bas": 356.17,
+          "son": 362.33,
+          "metin": "subproblems. It's like a lesson in recycling. So we'll see that in Fibonacci"
+        },
+        {
+          "bas": 362.33,
+          "son": 368.27,
+          "metin": "numbers. So you remember Fibonacci numbers, right? Number of rabbits you have on day"
+        },
+        {
+          "bas": 368.27,
+          "son": 378.94,
+          "metin": "n if they reproduce. We've mentioned them before. We were talking about AVL trees, I think."
+        },
+        {
+          "bas": 379.84,
+          "son": 386.14,
+          "metin": "So this is the usual, you can think of it as a recursive definition or recurrence on"
+        },
+        {
+          "bas": 386.14,
+          "son": 391.22,
+          "metin": "Fibonacci numbers. It's a definition of what the nth Fibonacci number is. So let's"
+        },
+        {
+          "bas": 391.22,
+          "son": 399.62,
+          "metin": "suppose our goal, an algorithmic problem, is compute the nth Fibonacci number. And I'm"
+        },
+        {
+          "bas": 399.62,
+          "son": 405.18,
+          "metin": "going to assume here that that fits in a word. And so basic arithmetic, addition, whatever"
+        },
+        {
+          "bas": 405.18,
+          "son": 412.34,
+          "metin": "is constant time per operation. So how do we do it? You all know how to do it in many"
+        },
+        {
+          "bas": 412.34,
+          "son": 418.06,
+          "metin": "ways. But I'm going to give you the dynamic programming perspective on things. So this"
+        },
+        {
+          "bas": 418.06,
+          "son": 423.5,
+          "metin": "will seem kind of obvious, but it is a, we're going to apply exactly the same principles"
+        },
+        {
+          "bas": 423.5,
+          "son": 427.96,
+          "metin": "that we will apply over and over in dynamic programming. But here it's in a very familiar"
+        },
+        {
+          "bas": 427.96,
+          "son": 430.0,
+          "metin": "setting."
+        },
+        {
+          "bas": 430.0,
+          "son": 447.84,
+          "metin": "So we're going to start with the naive recursive algorithm. And that is, if you want to compute"
+        },
+        {
+          "bas": 447.84,
+          "son": 476.26,
+          "metin": "the nth Fibonacci number, you check whether you're in the base case this way. So F is just"
+        },
+        {
+          "bas": 476.26,
+          "son": 481.66,
+          "metin": "our return value. You'll see why I write it this way in a moment. Then you return F. In the base"
+        },
+        {
+          "bas": 481.66,
+          "son": 486.62,
+          "metin": "case, it's 1. Otherwise, you recursively call Fibonacci of n minus 1. You recursively call"
+        },
+        {
+          "bas": 486.62,
+          "son": 493.22,
+          "metin": "Fibonacci of n minus 2. Add them together. Return that. This is a correct algorithm. Is it"
+        },
+        {
+          "bas": 493.22,
+          "son": 505.57,
+          "metin": "a good algorithm? No. It's very bad. Exponential time. How do we know it's exponential time? Other"
+        },
+        {
+          "bas": 505.57,
+          "son": 513.27,
+          "metin": "than from experience? Well, we can write the running time as a recurrence. T of n represents"
+        },
+        {
+          "bas": 513.27,
+          "son": 519.74,
+          "metin": "the time to compute the nth Fibonacci number. How can I write the recurrence? Good. Throw"
+        },
+        {
+          "bas": 519.74,
+          "son": 540.25,
+          "metin": "back to the early lectures, divide and conquer. Yeah? Yeah. T of n minus 1 plus T of n minus"
+        },
+        {
+          "bas": 540.25,
+          "son": 553.36,
+          "metin": "2 plus constant. I don't know how many you have by now. So to compute the nth Fibonacci"
+        },
+        {
+          "bas": 553.36,
+          "son": 557.36,
+          "metin": "number, we have to compute the n minus first Fibonacci number and the n minus second Fibonacci"
+        },
+        {
+          "bas": 557.36,
+          "son": 562.54,
+          "metin": "that's these two recursions. And then we take constant time. Otherwise, we do constant number"
+        },
+        {
+          "bas": 562.54,
+          "son": 567.96,
+          "metin": "of additions, comparisons, you know, return. All these operations take constant time."
+        },
+        {
+          "bas": 567.96,
+          "son": 573.36,
+          "metin": "So that's the recurrence. How do we solve this recurrence? Well, one way is to see this"
+        },
+        {
+          "bas": 573.36,
+          "son": 579.36,
+          "metin": "is Fibonacci recurrence. So it's the same thing. This is plus whatever. But in particular, this"
+        },
+        {
+          "bas": 579.36,
+          "son": 585.6,
+          "metin": "is at least the nth Fibonacci number. And if you know Fibonacci stuff, that's about the golden"
+        },
+        {
+          "bas": 585.6,
+          "son": 593.36,
+          "metin": "ratio to the nth power, which is bad. We had a similar recurrence in AVL trees. And so another"
+        },
+        {
+          "bas": 593.36,
+          "son": 599.36,
+          "metin": "way to solve it, it's just a good review, to say, oh, well, that's at least..."
+        },
+        {
+          "bas": 600.09,
+          "son": 604.93,
+          "metin": "2 times t of n minus 2, because it's going to be monotone."
+        },
+        {
+          "bas": 604.97,
+          "son": 606.87,
+          "metin": "The bigger n is, the more work you have to do,"
+        },
+        {
+          "bas": 607.37,
+          "son": 609.97,
+          "metin": "because to do the nth thing, you have to do the n minus first thing."
+        },
+        {
+          "bas": 610.53,
+          "son": 614.19,
+          "metin": "So we could just reduce t of n minus 1 to t of n minus 2."
+        },
+        {
+          "bas": 614.25,
+          "son": 615.47,
+          "metin": "That will give us a lower bound."
+        },
+        {
+          "bas": 616.65,
+          "son": 619.63,
+          "metin": "And now these two terms, now this is sort of an easy thing."
+        },
+        {
+          "bas": 619.69,
+          "son": 621.63,
+          "metin": "You see that you're multiplying by 2 each time."
+        },
+        {
+          "bas": 622.69,
+          "son": 624.59,
+          "metin": "You're subtracting 2 from n each time."
+        },
+        {
+          "bas": 624.65,
+          "son": 626.51,
+          "metin": "How many times can I subtract 2 from n?"
+        },
+        {
+          "bas": 626.95,
+          "son": 629.81,
+          "metin": "n over 2 times, before I get down to a constant."
+        },
+        {
+          "bas": 630.09,
+          "son": 636.01,
+          "metin": "And so this is equal to 2 to the n over 2."
+        },
+        {
+          "bas": 637.33,
+          "son": 640.65,
+          "metin": "I mean, times some constant, which is what you get in the base case."
+        },
+        {
+          "bas": 641.69,
+          "son": 643.85,
+          "metin": "So I guess I should say theta."
+        },
+        {
+          "bas": 645.57,
+          "son": 647.03,
+          "metin": "This thing is theta that."
+        },
+        {
+          "bas": 649.17,
+          "son": 654.79,
+          "metin": "So it's at least that big, and the right constant is phi"
+        },
+        {
+          "bas": 654.79,
+          "son": 657.37,
+          "metin": "in the base of the exponent."
+        },
+        {
+          "bas": 657.37,
+          "son": 660.03,
+          "metin": "Okay, so that's a bad algorithm."
+        },
+        {
+          "bas": 660.13,
+          "son": 661.27,
+          "metin": "We all know it's a bad algorithm."
+        },
+        {
+          "bas": 663.35,
+          "son": 666.09,
+          "metin": "But I'm going to give you a general approach"
+        },
+        {
+          "bas": 666.09,
+          "son": 668.41,
+          "metin": "for making bad algorithms like this good."
+        },
+        {
+          "bas": 668.91,
+          "son": 671.43,
+          "metin": "And that general approach is called memoization."
+        },
+        {
+          "bas": 675.9,
+          "son": 676.42,
+          "metin": "Over here."
+        },
+        {
+          "bas": 676.9,
+          "son": 681.84,
+          "metin": "And this is a technique of dynamic programming."
+        },
+        {
+          "bas": 682.36,
+          "son": 688.71,
+          "metin": "I'm going to call this the memoized dynamic programming algorithm."
+        },
+        {
+          "bas": 688.71,
+          "son": 703.71,
+          "metin": "So, um, did I settle on using memo on the notes?"
+        },
+        {
+          "bas": 704.39,
+          "son": 704.69,
+          "metin": "Yeah."
+        },
+        {
+          "bas": 708.41,
+          "son": 709.27,
+          "metin": "The idea is simple."
+        },
+        {
+          "bas": 710.29,
+          "son": 712.57,
+          "metin": "Whenever we compute a Fibonacci number,"
+        },
+        {
+          "bas": 712.75,
+          "son": 713.83,
+          "metin": "we put it in a dictionary."
+        },
+        {
+          "bas": 714.87,
+          "son": 717.41,
+          "metin": "And then when we need to compute the nth Fibonacci number,"
+        },
+        {
+          "bas": 717.49,
+          "son": 718.83,
+          "metin": "we check, is it already in the dictionary?"
+        },
+        {
+          "bas": 719.03,
+          "son": 719.99,
+          "metin": "Did we already solve this problem?"
+        }
+      ],
+      "dil": "en"
+    }
+  ],
+  "birlesik_metin": [
+    {
+      "no": 1,
+      "bas": 0.0,
+      "son": 2.46,
+      "metin": "The following content is provided under a Creative",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 2,
+      "bas": 2.46,
+      "son": 3.88,
+      "metin": "Commons license.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 3,
+      "bas": 3.88,
+      "son": 6.3,
+      "metin": "Your support will help MIT OpenCourseWare",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 4,
+      "bas": 6.3,
+      "son": 10.56,
+      "metin": "continue to offer high quality educational resources for free.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 5,
+      "bas": 10.56,
+      "son": 13.28,
+      "metin": "To make a donation or view additional materials",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 6,
+      "bas": 13.28,
+      "son": 17.22,
+      "metin": "from hundreds of MIT courses, visit MIT OpenCourseWare",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 7,
+      "bas": 17.22,
+      "son": 21.3,
+      "metin": "at ocw.mit.edu.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 8,
+      "bas": 21.3,
+      "son": 25.72,
+      "metin": "We start a brand new exciting topic, dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 9,
+      "bas": 25.72,
+      "son": 28.26,
+      "metin": "Yeah, so exciting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 10,
+      "bas": 28.26,
+      "son": 30.56,
+      "metin": "Actually, I am really excited because dynamic programming",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 11,
+      "bas": 30.56,
+      "son": 33.54,
+      "metin": "is my favorite thing in the world in algorithms.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 12,
+      "bas": 33.54,
+      "son": 36.92,
+      "metin": "And it's going to be the next four lectures.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 13,
+      "bas": 36.92,
+      "son": 38.58,
+      "metin": "It's so exciting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 14,
+      "bas": 38.58,
+      "son": 40.34,
+      "metin": "It has lots of different facets.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 15,
+      "bas": 40.34,
+      "son": 44.66,
+      "metin": "It's a very general, powerful design technique.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 16,
+      "bas": 44.66,
+      "son": 47.32,
+      "metin": "We don't talk a lot about algorithm design in this class,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 17,
+      "bas": 47.32,
+      "son": 50.02,
+      "metin": "but dynamic programming is one that's so important",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 18,
+      "bas": 50.02,
+      "son": 51.94,
+      "metin": "and also takes a little while to settle in.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 19,
+      "bas": 51.94,
+      "son": 57.46,
+      "metin": "We like to inject it into you now in 006.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 20,
+      "bas": 57.46,
+      "son": 62.58,
+      "metin": "So in general, our motivation is designing new algorithms.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 21,
+      "bas": 62.58,
+      "son": 70.57,
+      "metin": "And dynamic programming, also called DP,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 22,
+      "bas": 70.57,
+      "son": 93.82,
+      "metin": "is a great way, or a very general, powerful way to do this.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 23,
+      "bas": 93.82,
+      "son": 97.88,
+      "metin": "It's especially good and intended for optimization problems.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 24,
+      "bas": 97.88,
+      "son": 100.88,
+      "metin": "Things like shortest paths, you want to find the best way to do something.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 25,
+      "bas": 100.88,
+      "son": 105.5,
+      "metin": "Shortest paths, you want to find the shortest path, the minimum length path.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 26,
+      "bas": 105.5,
+      "son": 109.5,
+      "metin": "If you want to minimize, maximize something, that's an optimization problem.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 27,
+      "bas": 109.5,
+      "son": 113.5,
+      "metin": "And typically, good algorithms to solve them involve dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 28,
+      "bas": 113.5,
+      "son": 115.5,
+      "metin": "It's a bit of a broad statement.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 29,
+      "bas": 115.5,
+      "son": 120.62,
+      "metin": "You can also think of dynamic programming as a kind of exhaustive search,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 30,
+      "bas": 120.62,
+      "son": 125.12,
+      "metin": "which is usually a bad thing to do because it leads to exponential time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 31,
+      "bas": 125.12,
+      "son": 131.74,
+      "metin": "But if you do it in a clever way, by dynamic programming, you typically get polynomial time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 32,
+      "bas": 131.74,
+      "son": 142.36,
+      "metin": "So one perspective is that dynamic programming is approximately careful brute force.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 33,
+      "bas": 142.36,
+      "son": 147.36,
+      "metin": "It's kind of a funny combination, bit of an oxymoron.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 34,
+      "bas": 147.36,
+      "son": 154.17,
+      "metin": "But we take the idea of brute force, which is try all possibilities.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 35,
+      "bas": 154.17,
+      "son": 157.09,
+      "metin": "And you do it carefully, and you get it to polynomial time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 36,
+      "bas": 157.09,
+      "son": 161.45,
+      "metin": "There are a lot of problems where essentially the only known polynomial time algorithm",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 37,
+      "bas": 161.45,
+      "son": 162.59,
+      "metin": "is via dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 38,
+      "bas": 162.59,
+      "son": 163.67,
+      "metin": "It doesn't always work.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 39,
+      "bas": 163.67,
+      "son": 166.77,
+      "metin": "There's some problems where we don't think there are polynomial time algorithms.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 40,
+      "bas": 166.77,
+      "son": 174.27,
+      "metin": "But when it's possible, DP has a nice sort of general approach to it.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 41,
+      "bas": 174.27,
+      "son": 176.55,
+      "metin": "And we're going to be talking a lot about dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 42,
+      "bas": 176.55,
+      "son": 179.89,
+      "metin": "It has a lot of different, there's a lot of different ways to think about it.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 43,
+      "bas": 179.89,
+      "son": 182.73,
+      "metin": "We'll look at a few today.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 44,
+      "bas": 182.73,
+      "son": 187.31,
+      "metin": "We're going to warm up today with some fairly easy problems that we already know how to solve,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 45,
+      "bas": 187.31,
+      "son": 193.31,
+      "metin": "namely computing Fibonacci numbers, which is pretty easy, and computing shortest paths.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 46,
+      "bas": 193.31,
+      "son": 198.31,
+      "metin": "And then in the next three lectures, we're going to get to more interesting examples where",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 47,
+      "bas": 198.31,
+      "son": 204.57,
+      "metin": "it's pretty surprising that you can even solve the problem in polynomial time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 48,
+      "bas": 204.57,
+      "son": 209.31,
+      "metin": "Probably the first burning question on your mind, though, is why is it called dynamic programming?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 49,
+      "bas": 209.31,
+      "son": 211.45,
+      "metin": "What does that even mean?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 50,
+      "bas": 211.45,
+      "son": 217.39,
+      "metin": "And I used to have this spiel about, ah, well, you know, programming refers to the, I think",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 51,
+      "bas": 217.39,
+      "son": 220.91,
+      "metin": "it's the British notion of the word, where it's about optimization.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 52,
+      "bas": 220.91,
+      "son": 228.33,
+      "metin": "Optimization, in American English, is something like programming in British English, where, you",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 53,
+      "bas": 228.33,
+      "son": 232.85,
+      "metin": "know, you want to set up the program, the schedule for your trains or something, I think is where",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 54,
+      "bas": 232.85,
+      "son": 234.97,
+      "metin": "programming comes from originally.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 55,
+      "bas": 234.97,
+      "son": 240.97,
+      "metin": "But I looked up the actual history of why is it called dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 56,
+      "bas": 240.97,
+      "son": 244.97,
+      "metin": "Dynamic programming is invented by a guy named Richard Bellman.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 57,
+      "bas": 244.97,
+      "son": 247.93,
+      "metin": "You may have heard of Bellman in the Bellman-Ford algorithm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 58,
+      "bas": 247.93,
+      "son": 250.09,
+      "metin": "So this is actually the precursor to Bellman-Ford.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 59,
+      "bas": 250.09,
+      "son": 255.55,
+      "metin": "And we're going to see Bellman-Ford come up naturally in this setting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 60,
+      "bas": 255.55,
+      "son": 257.85,
+      "metin": "So here's a quote about him.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 61,
+      "bas": 257.85,
+      "son": 262.35,
+      "metin": "Bellman explained that he invented the name dynamic programming to hide the fact that he",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 62,
+      "bas": 262.35,
+      "son": 265.81,
+      "metin": "was doing mathematical research.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 63,
+      "bas": 265.81,
+      "son": 271.37,
+      "metin": "He was working at this place called RAND and under a secretary of defense who had a pathological",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 64,
+      "bas": 271.37,
+      "son": 275.09,
+      "metin": "fear and hatred for the term research.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 65,
+      "bas": 275.09,
+      "son": 278.97,
+      "metin": "So he settled on the term dynamic programming because it would yield, it would be difficult",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 66,
+      "bas": 278.97,
+      "son": 282.09,
+      "metin": "to give a pejorative meaning to it.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 67,
+      "bas": 282.09,
+      "son": 289.53,
+      "metin": "And because it was something not even a congressman could object to, basically it sounded cool.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 68,
+      "bas": 289.53,
+      "son": 292.53,
+      "metin": "So that's, that's the origin of the name dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 69,
+      "bas": 292.53,
+      "son": 293.65,
+      "metin": "So why is it called that?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 70,
+      "bas": 293.65,
+      "son": 294.65,
+      "metin": "Who knows?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 71,
+      "bas": 294.65,
+      "son": 299.51,
+      "metin": "I mean, now, you know, but it's not, it's a weird term.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 72,
+      "bas": 299.51,
+      "son": 299.97,
+      "metin": "Just take it for.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 73,
+      "bas": 299.97,
+      "son": 300.97,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 74,
+      "bas": 300.97,
+      "son": 301.97,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 75,
+      "bas": 301.97,
+      "son": 302.97,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 76,
+      "bas": 302.97,
+      "son": 305.43,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 77,
+      "bas": 305.43,
+      "son": 306.89,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 78,
+      "bas": 306.89,
+      "son": 307.47,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 79,
+      "bas": 307.47,
+      "son": 307.63,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 80,
+      "bas": 307.63,
+      "son": 307.85,
+      "metin": "Go.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 81,
+      "bas": 300.03,
+      "son": 308.13,
+      "metin": "it is. It may make sense, some kind of sense, but all right. So we are going to",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 82,
+      "bas": 308.13,
+      "son": 317.13,
+      "metin": "start with this example of how to compute Fibonacci numbers. And maybe",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 83,
+      "bas": 317.13,
+      "son": 323.39,
+      "metin": "before we actually start, I'm going to give you a sneak peek of what you can",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 84,
+      "bas": 323.39,
+      "son": 338.99,
+      "metin": "think of dynamic programming as. And this equation, so to speak, is going to",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 85,
+      "bas": 338.99,
+      "son": 344.39,
+      "metin": "change throughout today's lecture. In the end, we'll settle on a sort of more",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 86,
+      "bas": 344.39,
+      "son": 350.25,
+      "metin": "accurate perspective. The basic idea of dynamic programming is to take a problem,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 1.0
+    },
+    {
+      "no": 87,
+      "bas": 350.99,
+      "son": 356.17,
+      "metin": "split it into subproblems, solve those subproblems, and reuse the solutions to your",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 88,
+      "bas": 356.17,
+      "son": 362.33,
+      "metin": "subproblems. It's like a lesson in recycling. So we'll see that in Fibonacci",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 89,
+      "bas": 362.33,
+      "son": 368.27,
+      "metin": "numbers. So you remember Fibonacci numbers, right? Number of rabbits you have on day",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 90,
+      "bas": 368.27,
+      "son": 378.94,
+      "metin": "n if they reproduce. We've mentioned them before. We were talking about AVL trees, I think.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 91,
+      "bas": 379.84,
+      "son": 386.14,
+      "metin": "So this is the usual, you can think of it as a recursive definition or recurrence on",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 92,
+      "bas": 386.14,
+      "son": 391.22,
+      "metin": "Fibonacci numbers. It's a definition of what the nth Fibonacci number is. So let's",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 93,
+      "bas": 391.22,
+      "son": 399.62,
+      "metin": "suppose our goal, an algorithmic problem, is compute the nth Fibonacci number. And I'm",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 94,
+      "bas": 399.62,
+      "son": 405.18,
+      "metin": "going to assume here that that fits in a word. And so basic arithmetic, addition, whatever",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 95,
+      "bas": 405.18,
+      "son": 412.34,
+      "metin": "is constant time per operation. So how do we do it? You all know how to do it in many",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 96,
+      "bas": 412.34,
+      "son": 418.06,
+      "metin": "ways. But I'm going to give you the dynamic programming perspective on things. So this",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 97,
+      "bas": 418.06,
+      "son": 423.5,
+      "metin": "will seem kind of obvious, but it is a, we're going to apply exactly the same principles",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 98,
+      "bas": 423.5,
+      "son": 427.96,
+      "metin": "that we will apply over and over in dynamic programming. But here it's in a very familiar",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 99,
+      "bas": 427.96,
+      "son": 430.0,
+      "metin": "setting.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 100,
+      "bas": 430.0,
+      "son": 447.84,
+      "metin": "So we're going to start with the naive recursive algorithm. And that is, if you want to compute",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 101,
+      "bas": 447.84,
+      "son": 476.26,
+      "metin": "the nth Fibonacci number, you check whether you're in the base case this way. So F is just",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 102,
+      "bas": 476.26,
+      "son": 481.66,
+      "metin": "our return value. You'll see why I write it this way in a moment. Then you return F. In the base",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 103,
+      "bas": 481.66,
+      "son": 486.62,
+      "metin": "case, it's 1. Otherwise, you recursively call Fibonacci of n minus 1. You recursively call",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 104,
+      "bas": 486.62,
+      "son": 493.22,
+      "metin": "Fibonacci of n minus 2. Add them together. Return that. This is a correct algorithm. Is it",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 105,
+      "bas": 493.22,
+      "son": 505.57,
+      "metin": "a good algorithm? No. It's very bad. Exponential time. How do we know it's exponential time? Other",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.7
+    },
+    {
+      "no": 106,
+      "bas": 505.57,
+      "son": 513.27,
+      "metin": "than from experience? Well, we can write the running time as a recurrence. T of n represents",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 107,
+      "bas": 513.27,
+      "son": 519.74,
+      "metin": "the time to compute the nth Fibonacci number. How can I write the recurrence? Good. Throw",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 108,
+      "bas": 519.74,
+      "son": 540.25,
+      "metin": "back to the early lectures, divide and conquer. Yeah? Yeah. T of n minus 1 plus T of n minus",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 109,
+      "bas": 540.25,
+      "son": 553.36,
+      "metin": "2 plus constant. I don't know how many you have by now. So to compute the nth Fibonacci",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 110,
+      "bas": 553.36,
+      "son": 557.36,
+      "metin": "number, we have to compute the n minus first Fibonacci number and the n minus second Fibonacci",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 111,
+      "bas": 557.36,
+      "son": 562.54,
+      "metin": "that's these two recursions. And then we take constant time. Otherwise, we do constant number",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 112,
+      "bas": 562.54,
+      "son": 567.96,
+      "metin": "of additions, comparisons, you know, return. All these operations take constant time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 113,
+      "bas": 567.96,
+      "son": 573.36,
+      "metin": "So that's the recurrence. How do we solve this recurrence? Well, one way is to see this",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 114,
+      "bas": 573.36,
+      "son": 579.36,
+      "metin": "is Fibonacci recurrence. So it's the same thing. This is plus whatever. But in particular, this",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 115,
+      "bas": 579.36,
+      "son": 585.6,
+      "metin": "is at least the nth Fibonacci number. And if you know Fibonacci stuff, that's about the golden",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 116,
+      "bas": 585.6,
+      "son": 593.36,
+      "metin": "ratio to the nth power, which is bad. We had a similar recurrence in AVL trees. And so another",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 117,
+      "bas": 593.36,
+      "son": 599.36,
+      "metin": "way to solve it, it's just a good review, to say, oh, well, that's at least...",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 118,
+      "bas": 600.09,
+      "son": 604.93,
+      "metin": "2 times t of n minus 2, because it's going to be monotone.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 119,
+      "bas": 604.97,
+      "son": 606.87,
+      "metin": "The bigger n is, the more work you have to do,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 120,
+      "bas": 607.37,
+      "son": 609.97,
+      "metin": "because to do the nth thing, you have to do the n minus first thing.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 121,
+      "bas": 610.53,
+      "son": 614.19,
+      "metin": "So we could just reduce t of n minus 1 to t of n minus 2.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 122,
+      "bas": 614.25,
+      "son": 615.47,
+      "metin": "That will give us a lower bound.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 123,
+      "bas": 616.65,
+      "son": 619.63,
+      "metin": "And now these two terms, now this is sort of an easy thing.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 124,
+      "bas": 619.69,
+      "son": 621.63,
+      "metin": "You see that you're multiplying by 2 each time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 125,
+      "bas": 622.69,
+      "son": 624.59,
+      "metin": "You're subtracting 2 from n each time.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 126,
+      "bas": 624.65,
+      "son": 626.51,
+      "metin": "How many times can I subtract 2 from n?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 127,
+      "bas": 626.95,
+      "son": 629.81,
+      "metin": "n over 2 times, before I get down to a constant.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 128,
+      "bas": 630.09,
+      "son": 636.01,
+      "metin": "And so this is equal to 2 to the n over 2.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 129,
+      "bas": 637.33,
+      "son": 640.65,
+      "metin": "I mean, times some constant, which is what you get in the base case.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 130,
+      "bas": 641.69,
+      "son": 643.85,
+      "metin": "So I guess I should say theta.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 131,
+      "bas": 645.57,
+      "son": 647.03,
+      "metin": "This thing is theta that.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 132,
+      "bas": 649.17,
+      "son": 654.79,
+      "metin": "So it's at least that big, and the right constant is phi",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 133,
+      "bas": 654.79,
+      "son": 657.37,
+      "metin": "in the base of the exponent.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 134,
+      "bas": 657.37,
+      "son": 660.03,
+      "metin": "Okay, so that's a bad algorithm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 135,
+      "bas": 660.13,
+      "son": 661.27,
+      "metin": "We all know it's a bad algorithm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 136,
+      "bas": 663.35,
+      "son": 666.09,
+      "metin": "But I'm going to give you a general approach",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 137,
+      "bas": 666.09,
+      "son": 668.41,
+      "metin": "for making bad algorithms like this good.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 138,
+      "bas": 668.91,
+      "son": 671.43,
+      "metin": "And that general approach is called memoization.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.9
+    },
+    {
+      "no": 139,
+      "bas": 675.9,
+      "son": 676.42,
+      "metin": "Over here.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 140,
+      "bas": 676.9,
+      "son": 681.84,
+      "metin": "And this is a technique of dynamic programming.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 141,
+      "bas": 682.36,
+      "son": 688.71,
+      "metin": "I'm going to call this the memoized dynamic programming algorithm.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 142,
+      "bas": 688.71,
+      "son": 703.71,
+      "metin": "So, um, did I settle on using memo on the notes?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 143,
+      "bas": 704.39,
+      "son": 704.69,
+      "metin": "Yeah.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 144,
+      "bas": 708.41,
+      "son": 709.27,
+      "metin": "The idea is simple.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 145,
+      "bas": 710.29,
+      "son": 712.57,
+      "metin": "Whenever we compute a Fibonacci number,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.8
+    },
+    {
+      "no": 146,
+      "bas": 712.75,
+      "son": 713.83,
+      "metin": "we put it in a dictionary.",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 147,
+      "bas": 714.87,
+      "son": 717.41,
+      "metin": "And then when we need to compute the nth Fibonacci number,",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 148,
+      "bas": 717.49,
+      "son": 718.83,
+      "metin": "we check, is it already in the dictionary?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    },
+    {
+      "no": 149,
+      "bas": 719.03,
+      "son": 719.99,
+      "metin": "Did we already solve this problem?",
+      "kaynak": "k1",
+      "tamamlandi": false,
+      "llm_puan": 0.0
+    }
+  ],
+  "ozet": "Bu derste dinamik programlama konusuna giriş yapılır ve hocanın algoritma tasarımındaki en sevdiği tekniği olarak tanıtıldığı açıklanır. Dinamik programlamanın özellikle optimizasyon problemleri için uygun olduğu ve dikkatli bir kaba kuvvet yaklaşımı olarak görülebildiği vurgulanır. Fibonacci sayılarının hesaplanması üzerinden naive rekürsif algoritmanın üstel zaman aldığı gösterilir. Son olarak, aynı alt problemlerin tekrar çözülmesini önlemek için sonuçların bir sözlükte saklanması yani memoization tekniği tanıtılır.",
+  "bolumler": [
+    {
+      "baslik": "Ders Girişi ve MIT OpenCourseWare Tanıtımı",
+      "ozet": "Dersin MIT OpenCourseWare kapsamında sunulduğu ve Creative Commons lisansı altında olduğu belirtilir.",
+      "bas_no": 1,
+      "son_no": 7
+    },
+    {
+      "baslik": "Dinamik Programlamaya Giriş",
+      "ozet": "Hocanın dinamik programlamayı tanıttığı, optimizasyon problemleri için uygun olduğunu açıkladığı ve Fibonacci ile en kısa yol üzerinden ısınma yapacaklarını belirttiği bölüm.",
+      "bas_no": 8,
+      "son_no": 48
+    },
+    {
+      "baslik": "Dinamik Programlama İçin Tarihsel Geçmiş",
+      "ozet": "Terimin Richard Bellman tarafından RAND'ta araştırma kelimesinden kaçınmak için seçildiği ve Bellman-Ford algoritmasıyla bağlantısı anlatılır.",
+      "bas_no": 49,
+      "son_no": 81
+    },
+    {
+      "baslik": "Fibonacci Sayıları ve Naive Rekürsif Çözüm",
+      "ozet": "Fibonacci sayılarının hesaplanması üzerinden naive rekürsif algoritmanın incelendiği ve çalışma süresinin üstel zaman olduğu gösterilen bölüm.",
+      "bas_no": 82,
+      "son_no": 134
+    },
+    {
+      "baslik": "Bellekleme (Memoization) Yaklaşımı",
+      "ozet": "Kötü algoritmaları iyileştirmek için kullanılan genel dinamik programlama tekniği olarak memoization tanıtılır ve sözlük üzerinden çalışma prensibi açıklanır.",
+      "bas_no": 135,
+      "son_no": 149
+    }
+  ],
+  "kavramlar": [
+    {
+      "terim": "Dinamik Programlama (Dynamic Programming)",
+      "tanim": "Genel, güçlü bir algoritma tasarım tekniği; özellikle optimizasyon problemleri için uygundur. Bir problemi alt problemlere böler, bu alt problemleri çözer ve çözümleri yeniden kullanır."
+    },
+    {
+      "terim": "Optimizasyon Problemi (Optimization Problem)",
+      "tanim": "Bir şeyi en iyi şekilde yapmak, en kısa yolu bulmak veya bir değeri minimize veya maximize etmeyi amaçlayan problem türüdür."
+    },
+    {
+      "terim": "Naive Rekürsif Algoritma (Naive Recursive Algorithm)",
+      "tanim": "Fibonacci sayısını hesaplamak için fib(n-1) ve fib(n-2)'yi tekrar tekrar çağrıyan, üstel zaman alan doğru ama verimsiz bir algoritmadır."
+    },
+    {
+      "terim": "Memoization (Bellekleme)",
+      "tanim": "Hesaplanan Fibonacci sayılarının bir sözlükte saklanıp, daha sonra aynı problemi tekrar çözmek yerine bu çözümün yeniden kullanıldığı dinamik programlama tekniğidir."
+    },
+    {
+      "terim": "Alt Problem (Subproblem)",
+      "tanim": "Dinamik programlamada bir problemi parçalara ayırıp her parçayı ayrı ayrı çözme ve çözümlerin yeniden kullanılması sürecindeki parçalardır."
+    }
+  ],
+  "vurgular": [
+    {
+      "metin": "We start a brand new exciting topic, dynamic programming.",
+      "neden": "'programming' terimi derste 26 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.57,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 8,
+      "zaman": "00:21"
+    },
+    {
+      "metin": "but dynamic programming is one that's so important",
+      "neden": "Hoca 'important' dedi; 'programming' terimi derste 26 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.82,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.8
+      },
+      "segment_no": 17,
+      "zaman": "00:47"
+    },
+    {
+      "metin": "It's especially good and intended for optimization problems.",
+      "neden": "'problem' terimi derste 9 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.57,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 23,
+      "zaman": "01:33"
+    },
+    {
+      "metin": "accurate perspective. The basic idea of dynamic programming is to take a problem,",
+      "neden": "'programming' terimi derste 26 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.6,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 1.0
+      },
+      "segment_no": 86,
+      "zaman": "05:44"
+    },
+    {
+      "metin": "numbers. So you remember Fibonacci numbers, right? Number of rabbits you have on day",
+      "neden": "Hoca 'remember' dedi; 'fibonacci' terimi derste 19 kez geçti",
+      "skor": 0.58,
+      "sinyaller": {
+        "ipucu": 0.7,
+        "tekrar": 1.0,
+        "llm": 0.0
+      },
+      "segment_no": 89,
+      "zaman": "06:02"
+    },
+    {
+      "metin": "And that general approach is called memoization.",
+      "neden": "'general' terimi derste 6 kez geçti; yapay zekâ bu kısmı vurgulanan bir nokta olarak işaretledi",
+      "skor": 0.57,
+      "sinyaller": {
+        "ipucu": 0.0,
+        "tekrar": 1.0,
+        "llm": 0.9
+      },
+      "segment_no": 138,
+      "zaman": "11:08"
+    }
+  ],
+  "sorular": [
+    {
+      "soru": "Dinamik programlama özellikle hangi tür problemler için uygundur?",
+      "cevap": "Optimizasyon problemleri için uygundur.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Dinamik programlama her zaman polinomik zamanlı bir algoritma verir.",
+      "cevap": "Yanlış. Her zaman çalışmaz ve bazı problemler için polinomik zamanlı algoritma yoktur.",
+      "tur": "dogru_yanlis"
+    },
+    {
+      "soru": "Dinamik programlama isminin neden bu şekilde seçildiği hakkında hocanın söylediği doğru ifade hangisidir?",
+      "cevap": "Araştırma kelimesinden kaçınmak için RAND'ta seçildi.",
+      "tur": "coktan_secmeli"
+    },
+    {
+      "soru": "Naive rekürsif Fibonacci algoritmasının çalışma süresi neden kötü kabul edilir?",
+      "cevap": "Üstel zaman alır; çalışma süresi T(n) = T(n-1) + T(n-2) + sabit olarak ifade edilir.",
+      "tur": "klasik"
+    },
+    {
+      "soru": "Memoization, hesaplanan Fibonacci sayılarının bir sözlükte saklanarak yeniden kullanıldığı bir dinamik programlama tekniğidir.",
+      "cevap": "Doğru.",
+      "tur": "dogru_yanlis"
+    }
+  ],
+  "tamamlamalar": [],
+  "guncellendi": "2026-11-28T13:11:25+03:00",
+  "dil": "en"
+}
