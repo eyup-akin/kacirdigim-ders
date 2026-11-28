@@ -161,7 +161,7 @@ async function viewHafta(dersId, no, q) {
     <div class="tabs"><button class="tab on" data-tab="not">📝 Ders notu</button><button class="tab" data-tab="metin">📜 Tam metin</button></div>
 
     <div data-pane="not">
-      <div class="card ozet-card" style="margin-top:14px"><div class="ai-tag">✨ Gemini özeti</div><div class="ozet">${esc(h.ozet || "")}</div></div>
+      <div class="card ozet-card" style="margin-top:14px"><div class="ai-tag">✨ YZ özeti</div><div class="ozet">${esc(h.ozet || "")}</div></div>
 
       ${vurgular.length ? `<h2 class="section-title">🔥 Sınavda çıkabilir <small>tıkla → hocanın söylediği yer</small></h2>
       <div class="vurgu-grid">${vurgular.map((v) => `
@@ -173,14 +173,14 @@ async function viewHafta(dersId, no, q) {
           <div class="sinyaller">
             <span class="sig" title="Hocanın 'sınavda çıkar', 'önemli' gibi ifadeleri">💬 ipucu <b>${pct(v.sinyaller?.ipucu)}</b></span>
             <span class="sig" title="Konunun ders boyunca tekrarlanma sıklığı (TF-IDF)">🔁 tekrar <b>${pct(v.sinyaller?.tekrar)}</b></span>
-            <span class="sig" title="Gemini'nin önem değerlendirmesi">✨ YZ <b>${pct(v.sinyaller?.llm)}</b></span>
+            <span class="sig" title="Dil modelinin önem değerlendirmesi">✨ YZ <b>${pct(v.sinyaller?.llm)}</b></span>
           </div>
         </div>`).join("")}</div>` : ""}
 
       ${(h.kavramlar || []).length ? `<h2 class="section-title">🧠 Kavramlar</h2>
       <div class="kavram-grid">${h.kavramlar.map((k) => `<div class="card kavram"><h4>${esc(k.terim)}</h4><p>${esc(k.tanim)}</p></div>`).join("")}</div>` : ""}
 
-      ${(h.tahta || []).length ? `<h2 class="section-title" id="tahta-bolum">🖼️ Tahta <small>${h.tahta.length} fotoğraf · Gemini okudu</small></h2>
+      ${(h.tahta || []).length ? `<h2 class="section-title" id="tahta-bolum">🖼️ Tahta <small>${h.tahta.length} fotoğraf · YZ okudu</small></h2>
       <div class="tahta-grid">${h.tahta.map((t) => `
         <div class="card tahta">
           ${t.dosya ? `<img src="${esc(API + t.dosya)}" alt="${esc(t.baslik || "Tahta fotoğrafı")}" loading="lazy" data-buyut onerror="this.remove()">` : ""}
@@ -251,7 +251,7 @@ async function viewAra(q, dersId) {
     ${searchBox({ placeholder: "Ne kaçırdın?", value: q, dersId, small: true })}
     ${dersId ? `<div class="crumb" style="margin-top:10px">Yalnız <b>${esc(dersAd(dersId))}</b> dersinde aranıyor · <a href="#/ara?q=${encodeURIComponent(q)}" style="color:var(--acc)">tüm derslerde ara</a></div>` : ""}
     <div class="card" style="margin-top:22px;text-align:center;padding:40px"><div class="spinner" style="margin:0 auto 16px"></div>
-    <b>Anlamına göre aranıyor…</b><div class="muted">Tüm derslerin notları taranıyor, Gemini konuyu özetliyor.</div></div></div>`;
+    <b>Anlamına göre aranıyor…</b><div class="muted">Tüm derslerin notları taranıyor, YZ konuyu özetliyor.</div></div></div>`;
   let r;
   try {
     r = MOCK ? await (await fetch("mock/ara.json")).json()
@@ -275,7 +275,7 @@ async function viewAra(q, dersId) {
     ${!t && !dersId && !hs.length ? `<div class="card" style="margin-top:22px;border:2px dashed var(--line)"><h2 style="margin:0 0 4px">🤷 Kayıtlı derslerde bulunamadı</h2>
       <div class="muted">Bu konu henüz hiçbir dersin notlarında geçmiyor. Derse giren bir arkadaşın kayıt eklerse burada görünür.</div>
       <a class="btn btn-primary" style="margin-top:14px" href="#/yukle">🎙️ Kayıt ekle</a></div>` : ""}
-    ${ozetVar ? `<div class="card" style="margin-top:18px"><div class="ai-tag">✨ Gemini konu özeti</div><div class="ai-ozet">${esc(r.ozet)}</div></div>` : ""}
+    ${ozetVar ? `<div class="card" style="margin-top:18px"><div class="ai-tag">✨ YZ konu özeti</div><div class="ai-ozet">${esc(r.ozet)}</div></div>` : ""}
     <h2 class="section-title">📍 Konunun işlendiği haftalar <small>${hs.length} sonuç</small></h2>
     <div style="display:grid;gap:14px">${hs.map((s) => `
       <a class="card sonuc" href="#/ders/${encodeURIComponent(s.ders_id)}/hafta/${s.hafta}${s.segment_no ? "?seg=" + s.segment_no : ""}">
@@ -302,12 +302,12 @@ const ADIMLAR = {
     { id: "gonder", ikon: "📤", ad: "Sunucumuza gönderiliyor", alt: "Kayıt şifreli bağlantıyla kendi sunucumuza iletiliyor." },
     { id: "whisper", ikon: "🎧", ad: "Yazıya dökülüyor", alt: "Whisper, kendi sunucumuzda (Oracle). Uzun dersler ~5 dk'lık parçalara bölünür." },
     { id: "sil", ikon: "🗑️", ad: "Ses kaydı silindi", alt: "Her parça yazıya dökülünce o parçanın sesi silinir; sonunda hiç ses kalmaz.", kvkk: true },
-    { id: "gemini", ikon: "✨", ad: "Gemini analiz ediyor", alt: "Diğer kayıtlarla birleştiriliyor, eksikler tamamlanıyor, vurgular çıkarılıyor." },
+    { id: "gemini", ikon: "✨", ad: "YZ analiz ediyor", alt: "Nemotron (yedek: Gemini) kayıtları birleştiriyor, eksikleri tamamlıyor, vurguları çıkarıyor." },
     { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Ders notu güncellendi." },
   ],
   foto: [
     { id: "gonder", ikon: "📤", ad: "Fotoğraf gönderiliyor", alt: "Tahta fotoğrafı kendi sunucumuza iletiliyor." },
-    { id: "gemini", ikon: "👁️", ad: "Gemini tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor." },
+    { id: "gemini", ikon: "👁️", ad: "YZ tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor." },
     { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Tahta notu haftaya eklendi." },
   ],
 };
@@ -346,7 +346,7 @@ async function viewYukle(q) {
         </div>
         <div id="mode-foto" hidden>
           <label class="drop" id="drop-foto"><input type="file" id="f-foto" accept="image/*" capture="environment" hidden>
-            <div style="font-size:2.2rem">📷</div><b>Tahtanın fotoğrafını çek ya da seç</b><div class="faint">Gemini yazıları, formülleri ve şemayı okur</div></label>
+            <div style="font-size:2.2rem">📷</div><b>Tahtanın fotoğrafını çek ya da seç</b><div class="faint">Görsel model yazıları, formülleri ve şemayı okur</div></label>
           <img id="foto-onizle" class="foto-onizle" hidden alt="Tahta fotoğrafı önizleme">
           <div class="uyari">⚠️ Yüz içeren fotoğraf yüklemeyin; yalnızca tahtayı çekin.</div>
         </div>
@@ -539,7 +539,7 @@ const _mockIsler = {};
 function mockIs(id) {
   const j = _mockIsler[id]; const t = (Date.now() - j.bas) / 1000;
   if (j.tur === "foto") {
-    return t < 3 ? { durum: "analiz", ilerleme: .5, adimlar: ["Fotoğraf alındı", "Gemini görsel model tahtayı okuyor"] }
+    return t < 3 ? { durum: "analiz", ilerleme: .5, adimlar: ["Fotoğraf alındı", "Görsel model tahtayı okuyor"] }
       : { durum: "tamam", ilerleme: 1, adimlar: ["Fotoğraf alındı", "Tahta okundu: 'Bankacı algoritması örneği'", "Arama indeksine eklendi", "Kaydedildi"], hafta: { ders_id: j.dersId, hafta: j.hafta } };
   }
   const P = 4, adimlar = ["Ses alındı (48 MB, geçici)", `${P} parçaya bölündü`];
@@ -547,8 +547,8 @@ function mockIs(id) {
   for (let i = 1; i <= n; i++) adimlar.push(`Parça ${i}/${P} yazıya döküldü, sesi silindi`);
   if (n < P) return { durum: "yazıya_dokuluyor", ilerleme: 0.7 * n / P, adimlar, ses_silindi: false };
   adimlar.push("Tüm geçici dosyalar silindi");
-  if (t < P * 1.5 + 3) return { durum: "analiz", ilerleme: .8, adimlar: [...adimlar, "Gemini birleştiriyor ve analiz ediyor"], ses_silindi: true };
-  return { durum: "tamam", ilerleme: 1, ses_silindi: true, adimlar: [...adimlar, "Gemini analizi tamamlandı", "Vurgu skoru hesaplandı (4 vurgu)", "Arama indeksi güncellendi", "Kaydedildi"], hafta: { ders_id: j.dersId, hafta: j.hafta } };
+  if (t < P * 1.5 + 3) return { durum: "analiz", ilerleme: .8, adimlar: [...adimlar, "Nemotron birleştiriyor ve analiz ediyor"], ses_silindi: true };
+  return { durum: "tamam", ilerleme: 1, ses_silindi: true, adimlar: [...adimlar, "Analiz tamamlandı", "Vurgu skoru hesaplandı (4 vurgu)", "Arama indeksi güncellendi", "Kaydedildi"], hafta: { ders_id: j.dersId, hafta: j.hafta } };
 }
 
 async function gonder({ tur, dersId, hafta, kaynak, blob, dosyaAd }) {

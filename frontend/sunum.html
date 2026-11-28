@@ -45,6 +45,8 @@
   .logo i { font-style: normal; color: var(--acc); }
   .bar { position: fixed; left: 0; bottom: 0; height: 6px; background: var(--acc); transition: width .4s; z-index: 5; }
   .num { position: fixed; right: 3vw; bottom: 3vh; color: #a8a29e; font-weight: 600; font-size: 1.2vw; z-index: 5; }
+  .extras { display: flex; flex-wrap: wrap; gap: 1vw; margin-top: 3.5vh; }
+  .extras span { font-size: 1.55vw; background: #fff; border: 2px solid #fed7aa; padding: 1vh 1.3vw; border-radius: 99px; }
   .bubble { display: inline-block; background: #fff; border: 2px solid #e7e5e4; border-radius: 1.4vw 1.4vw 1.4vw .2vw; padding: 2vh 1.6vw;
     font-size: 2vw; margin: 0 0 1.5vh; color: var(--ink2); filter: blur(.6px); }
 </style>
@@ -66,7 +68,8 @@
 <!-- 2. ÇÖZÜM -->
 <section class="slide">
   <!-- Konuşmacı notu (~25 sn): "Kaçırdığım Ders: derse giren 2-3 arkadaşın telefonla kaydeder; kaçıran öğrenci tek sayfada
-       özet, sınav vurguları ve hocanın söylediği her şeyi zaman etiketli okur. Ders adını bilmeden bile arayabilir." -->
+       özet, sınav vurguları ve hocanın söylediği her şeyi zaman etiketli okur. Ders adını bilmeden bile arayabilir.
+       Tahtanın fotoğrafını da ekleyebilir, notu PDF olarak indirebilir; İngilizce anlatılan dersten Türkçe not çıkar." -->
   <div class="kicker">Çözüm</div>
   <h2>Kaçırdığım <em>Ders</em></h2>
   <ul class="big">
@@ -74,28 +77,32 @@
     <li><span class="ico">🔥</span><span>Özet, kavramlar, soru-cevap ve <b>“sınavda çıkabilir”</b> vurguları — hocanın söylediği yerle birlikte.</span></li>
     <li><span class="ico">🔎</span><span>Ders adını bilmeden ara: <b>“kilitlenme nasıl önlenir”</b> → doğru ders, doğru hafta.</span></li>
   </ul>
+  <div class="extras"><span>📷 Tahta fotoğrafı → nota ve aramaya</span><span>📄 PDF indir</span><span>🇬🇧 İngilizce ders → Türkçe not</span></div>
 </section>
 
 <!-- 3. NASIL ÇALIŞIYOR -->
 <section class="slide">
   <!-- Konuşmacı notu (~35 sn): "Ses, kendi Oracle sunucumuzdaki Whisper'a gider, üçüncü tarafa değil. Metin çıkar çıkmaz ses silinir: KVKK.
-       Gemini aynı haftanın tüm kayıtlarını birlikte okuyup tek bir birleşik ders metni üretir. Vurgu skoru üç sinyalden:
+       80 dakikalık ders 5 dakikalık parçalara bölünür; her parça yazıya dökülür dökülmez o parçanın sesi silinir, ekranda canlı görünür.
+       Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı; Gemini yedek. Model zinciri sayesinde bir sağlayıcı düşerse sistem durmaz.
+       Aynı haftanın tüm kayıtlarını birlikte okuyup tek bir birleşik ders metni üretir; tahta fotoğrafını da okur. Vurgu skoru üç sinyalden:
        hocanın ipucu ifadeleri, TF-IDF ile tekrar, ve yapay zekânın değerlendirmesi. Son olarak embedding ile anlamsal arama ve ders tahmini." -->
   <div class="kicker">Nasıl çalışıyor</div>
   <h2>Sesten sınav notuna, <em>sesi saklamadan</em>.</h2>
   <div class="flow">
     <div class="step"><div class="e">📱</div><b>Telefon</b><span>Tarayıcıdan canlı kayıt ya da dosya</span></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="e">🎧</div><b>Whisper</b><span>Kendi Oracle sunucumuzda, Türkçe, zaman damgalı</span></div>
+    <div class="step"><div class="e">🎧</div><b>Whisper</b><span>Kendi sunucumuzda; 80 dk ders 5 dk'lık parçalara bölünür</span></div>
     <div class="arrow">→</div>
-    <div class="step kvkk"><div class="e">🗑️</div><b>Ses silinir</b><span>KVKK: diske kalıcı yazılmaz, yalnız metin kalır</span></div>
+    <div class="step kvkk"><div class="e">🗑️</div><b>Ses silinir</b><span>KVKK: her parça yazıya dökülür dökülmez sesi silinir</span></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="e">✨</div><b>Gemini</b><span>Kayıtları birleştirir, eksikleri tamamlar, analiz eder</span></div>
+    <div class="step"><div class="e">✨</div><b>Nemotron 3.5 VL</b><span>Açık ağırlıklı model (yedek: Gemini). Birleştirir, analiz eder, tahtayı okur</span></div>
     <div class="arrow">→</div>
     <div class="step"><div class="e">🔥</div><b>Vurgu skoru</b><span>İpucu ifade + TF-IDF tekrar + YZ</span></div>
     <div class="arrow">→</div>
     <div class="step"><div class="e">🔎</div><b>Anlamsal arama</b><span>Embedding + ders çıkarımı</span></div>
   </div>
+  <div class="extras"><span>🛡️ <b>Dayanıklılık:</b> model zinciri — bir sağlayıcı düşse de sistem durmaz</span><span>⚡ Yerel GPU: [GPU hızı: ölçülecek]</span></div>
 </section>
 
 <!-- 4. CANLI DEMO -->
@@ -105,7 +112,7 @@
        3) Kayıt yükle: 10 sn canlı kayıt → zaman çizelgesi, kırmızı "Ses kaydı silindi" adımını göster. -->
   <div class="kicker">Canlı demo</div>
   <h1>Hadi bakalım. 👀</h1>
-  <div class="demo-steps"><span>🔎 Ders adını bilmeden ara</span><span>🔥 Sınav vurgusu → hocanın söylediği an</span><span>🎙️ Canlı kayıt → 🗑️ ses silindi</span></div>
+  <div class="demo-steps"><span>🔎 Ders adını bilmeden ara</span><span>🔥 Sınav vurgusu → hocanın söylediği an</span><span>🎙️ Canlı kayıt → 🗑️ parça parça ses silindi</span><span>📷 Tahta fotoğrafı</span><span>📄 PDF</span></div>
   <div><a class="btn" href="index.html#/" target="_blank">Uygulamayı aç →</a></div>
 </section>
 
@@ -120,7 +127,7 @@
     <div class="col"><h3>👩‍🏫 Hoca</h3><p>Ek iş yok. Vurguladığı noktalar kaybolmaz, ders tekrarı azalır.</p></div>
     <div class="col"><h3>🏛️ Kurum</h3><p>Kamera/kayıt altyapısı gerekmez; ses saklanmadığı için KVKK dostu.</p></div>
   </div>
-  <div class="access">♿ <b>Erişilebilirlik:</b> işitme engelli öğrenci dersi zaman etiketli tam metinden takip eder.</div>
+  <div class="access">♿ <b>Erişilebilirlik:</b> işitme engelli öğrenci dersi zaman etiketli tam metinden takip eder.<br>🇬🇧 <b>Dil engeli:</b> İngilizce anlatılan dersten Türkçe not.</div>
 </section>
 
 <!-- 6. KAPANIŞ -->
@@ -128,7 +135,7 @@
   <!-- Konuşmacı notu (~10 sn): "Kaçırdığım Ders: kimse dersi kaçırmasın. Teşekkürler." -->
   <div class="kicker">AI for Campus</div>
   <h1>Kimse dersi<br><em>kaçırmasın.</em></h1>
-  <p class="lead">Kaçırdığım Ders · Whisper (kendi sunucumuz) + Gemini · Teşekkürler 🧡</p>
+  <p class="lead">Kaçırdığım Ders · Whisper (kendi sunucumuz) + Nemotron 3.5 VL + Gemini yedek · Teşekkürler 🧡</p>
 </section>
 
 <div class="bar" id="bar"></div>
