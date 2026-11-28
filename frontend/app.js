@@ -300,14 +300,14 @@ function stopRecording() {
 const ADIMLAR = {
   ses: [
     { id: "gonder", ikon: "📤", ad: "Sunucumuza gönderiliyor", alt: "Kayıt şifreli bağlantıyla kendi sunucumuza iletiliyor." },
-    { id: "whisper", ikon: "🎧", ad: "Yazıya dökülüyor", alt: "Whisper, kendi sunucumuzda (Oracle). Uzun dersler ~5 dk'lık parçalara bölünür." },
+    { id: "whisper", ikon: "🎧", ad: "Yazıya dökülüyor", alt: "Whisper, kendi sunucumuzda (yerel GPU, yoksa Oracle). Uzun dersler ~5 dk'lık parçalara bölünür." },
     { id: "sil", ikon: "🗑️", ad: "Ses kaydı silindi", alt: "Her parça yazıya dökülünce o parçanın sesi silinir; sonunda hiç ses kalmaz.", kvkk: true },
     { id: "gemini", ikon: "✨", ad: "YZ analiz ediyor", alt: "Nemotron (yedek: Gemini) kayıtları birleştiriyor, eksikleri tamamlıyor, vurguları çıkarıyor." },
     { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Ders notu güncellendi." },
   ],
   foto: [
     { id: "gonder", ikon: "📤", ad: "Fotoğraf gönderiliyor", alt: "Tahta fotoğrafı kendi sunucumuza iletiliyor." },
-    { id: "gemini", ikon: "👁️", ad: "YZ tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor; görsel model 1–3 dakika sürebilir." },
+    { id: "gemini", ikon: "👁️", ad: "YZ tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor; genelde ~40 sn, sırada iş varsa daha uzun." },
     { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Tahta notu haftaya eklendi." },
   ],
 };

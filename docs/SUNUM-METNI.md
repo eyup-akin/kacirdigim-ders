@@ -26,7 +26,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 ## Slayt 3 · Nasıl çalışıyor (0:55–1:25)
 
-> **A:** Ses, kendi sunucumuzdaki Whisper'a gidiyor. Üçüncü bir firmaya değil.
+> **A:** Ses, kendi sunucumuzdaki Whisper'a gidiyor. Üçüncü bir firmaya değil. MIT'nin gerçek ders kayıtlarında, resmî altyazıya göre yüzde 96,5 doğru.
 > **A:** 80 dakikalık ders 5 dakikalık parçalara bölünüyor. Her parça yazıya dökülür dökülmez o parçanın sesi siliniyor; bunu ekranda canlı görüyorsunuz. Elimizde yalnız metin kalıyor.
 > **A:** Ana model NVIDIA Nemotron 3.5 Super VL, açık ağırlıklı bir model; yedeği Gemini. Bir sağlayıcı düşerse zincirdeki sonraki devreye giriyor, sistem durmuyor. Yazıya dökme de yerel GPU'da: 1 saatlik ders 2–3 dakikada.
 > **A:** Model aynı haftanın bütün kayıtlarını birlikte okuyup tek bir ders metni çıkarıyor, tahta fotoğrafını da okuyor.
@@ -34,15 +34,16 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 ## Slayt 4 · Canlı demo (1:25–2:35)
 
-> **B:** *(Ana sayfa)* Ders adını yazmıyorum: "kilitlenme nasıl önlenir".
-> **B:** *(Sonuç)* Sistem diyor ki: büyük ihtimalle İşletim Sistemleri dersi. Kısa bir özet ve konunun geçtiği haftalar da var.
-> **B:** *(Sonuca tıkla)* Hocanın tam bu cümleyi söylediği satıra geliyoruz.
-> **B:** *(Hafta sayfası, 🔥 kartı)* Bunlar sınav adayları. Skorun nereden geldiğini de görüyorsunuz: ipucu, tekrar, yapay zekâ.
-> **B:** *(Tam metin, mavi satır)* Mavi satırlar bir kayıtta gürültüden kaybolmuştu, ikinci kayıttan tamamlandı.
-> **A:** *(Telefon, Kayıt yükle)* Şimdi canlı bir kayıt alalım. *(10 sn konuş, gönder)*
-> **A:** İlerleme çubuğu gerçek. Parça yazıya döküldü… ve işte: **sesi silindi**, satır yeşile döndü. Şimdi model analiz ediyor.
+*Sıra önemli: canlı kaydı en başta başlat, analiz sürerken arama ve hafta sayfasını göster.*
 
-*(Analiz 30–60 sn sürüyor. Beklerken Slayt 5'e geç, sonra hazır olan notu göster. Zaman kalırsa: hafta sayfasında 📄 PDF indir'e bas ya da tahta fotoğrafını göster.)*
+> **A:** *(Telefon, Kayıt yükle)* Önce canlı bir kayıt başlatalım. *(20–30 sn konuş, gönder; telefonu bir kenara bırak)*
+> **B:** *(Ana sayfa)* Bu arada ben Türkçe soruyorum, ders adı da yok: "fibonacci hesaplamayı hızlandırma".
+> **B:** *(Sonuç)* Sistem bunu Algoritmalar dersine bağlıyor. Bu MIT'nin gerçek, İngilizce bir dersi; not Türkçe. 🇬🇧 rozetine bakın.
+> **B:** *(Sonuca tıkla)* Hocanın tam bu konuyu anlattığı satıra geliyoruz.
+> **B:** *(🔥 kartı)* Bunlar sınav adayları. Skor üç sinyalden: hocanın ifadesi, tekrar, yapay zekâ.
+> **A:** *(Telefona dön)* İlerleme çubuğu gerçek. Parça yazıya döküldü… ve **sesi silindi**, satır yeşil. Model analiz ediyor; birazdan hazır.
+
+*(Zaman kalırsa, sırayla: Algoritmalar 4. hafta → 🖼️ Tahta (MIT videosundan Insertion Sort; okunamayan yeri uydurmadan "[okunamadı]" yazdı) → 📄 PDF indir → İS 3. hafta mavi "Kayıt 2'den tamamlandı" satırları. Canlı kayıt bitince notu aç.)*
 
 ## Slayt 5 · Değer (2:35–2:55)
 
@@ -61,6 +62,9 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 **Ses kaydı saklanıyor mu? KVKK?**
 > Hayır. Ses yalnız geçici dizinde, 5 dakikalık parçalar hâlinde tutuluyor ve kendi sunucumuzdaki Whisper'a gidiyor. Her parça yazıya dökülünce o parçanın sesi siliniyor, iş bitince tüm geçici dosyalar siliniyor. Ekrandaki "sesi silindi" satırları sunucudan canlı geliyor. Elimizde yalnız ders metni kalıyor. Tahta fotoğrafları saklanıyor, çünkü tahta kişisel veri değil; arayüzde "yüz içeren fotoğraf yüklemeyin" uyarısı var.
+
+**Whisper ne kadar doğru?**
+> MIT OCW 6.006'nın gerçek ders kayıtlarında, MIT'nin resmî altyazısıyla karşılaştırdık: yüzde 96,5 doğru, kelime hata oranı yüzde 3,5. 12 dakikalık ses yerel GPU'da 18 saniyede yazıya döküldü.
 
 **Hocanın izni?**
 > Kayıt, hocanın izin verdiği derslerde alınmalı. Kurum sürümünde ders bazında hoca onayı ve hocanın notları görüp düzeltebilmesi planlı; bugünkü prototipte yok. Ses zaten saklanmıyor, kimsenin sesi dağıtılmıyor.
@@ -95,6 +99,7 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 | `kilitlenme nasıl önlenir` | İşletim Sistemleri (%68) | İS 3. hafta, Kilitlenme | Ana hikâye. Tıkla → tam metinde satır parlar, mavi "Kayıt 2'den tamamlandı" satırları aynı sayfada. |
 | `ACID nedir` | Veritabanı (%94) | VT 3. hafta, seg 7 | En yüksek güven, YZ özeti eksiksiz geldi. |
 | `merge sort karmaşıklığı` | Algoritmalar (%94) | Algo 2. hafta, Böl ve Fethet | Ders adı yazmadan doğru ders. |
+| `fibonacci hesaplamayı hızlandırma` | Algoritmalar (%89) | Algo 5. hafta (MIT, İngilizce) | Eyüp'ün testi (13:12). Türkçe soru → İngilizce ders; demo akışının ana sorgusu. |
 
 - Arama 17–40 sn sürebilir; beklerken "model notları tarıyor" diye konuş.
 - YZ özeti bazen "üretilemedi" dönüyor; arayüz o kartı gizler, ders tahmini ve haftalar yine görünür.
