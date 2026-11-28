@@ -270,7 +270,7 @@ const ADIMLAR = [
 
 async function viewYukle(q) {
   const ds = await dersler();
-  const secili = q.get("ders") || ds[0]?.id;
+  const secili = q.get("ders") || (ds.find((d) => d.id === "veritabani") || ds[0])?.id;
   let blob = null, dosyaAd = "", mode = "canli";
 
   app.innerHTML = `<div class="fade-in">
@@ -308,6 +308,16 @@ async function viewYukle(q) {
       </div>
     </div></div>`;
 
+  // Hafta varsayılanı: seçili dersin bir sonraki boş haftası (demo hızı için)
+  const bosHafta = async () => {
+    try {
+      const d = await getJSON(`/api/dersler/${encodeURIComponent($("#f-ders").value)}`);
+      const max = Math.max(0, ...(d.haftalar || []).map((h) => h.hafta));
+      $("#f-hafta").value = String(Math.min(14, max + 1));
+    } catch {}
+  };
+  $("#f-ders").onchange = bosHafta;
+  bosHafta();
   const gonderBtn = $("#gonder");
   const setBlob = (b, ad) => { blob = b; dosyaAd = ad; gonderBtn.disabled = !b; };
   app.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => {
