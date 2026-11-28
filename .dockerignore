@@ -1,0 +1,8 @@
+.venv/
+gpu-stt/
+tmp/
+.git/
+.env
+.env.*
+**/__pycache__/
+data/sentetik/

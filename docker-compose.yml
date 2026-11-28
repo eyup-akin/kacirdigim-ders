@@ -1,0 +1,19 @@
+# Oracle sunucusu: mevcut "whisper" (speaches) konteyneriyle aynı Docker ağında çalışır.
+services:
+  kacirdigim-ders:
+    build: .
+    image: kacirdigim-ders:local
+    container_name: kacirdigim-ders
+    restart: unless-stopped
+    env_file: .env.sunucu
+    ports:
+      - "127.0.0.1:8003:8000"   # yalnız Nginx'e açık (Docker iptables tuzağı)
+    volumes:
+      - kd-data:/app/data
+    networks: [hermes-net]
+    mem_limit: 1g
+volumes:
+  kd-data:
+networks:
+  hermes-net:
+    external: true
