@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaçırdığım Ders · Telefonlar</title>
+<style>
+  :root { --acc: #f97316; --bg: #17120e; --panel: #241c16; --ink: #fff7ed; --ink2: #d6c7b8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  header { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: var(--panel); border-bottom: 1px solid #3a2d22; }
+  .logo { font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; margin-right: auto; white-space: nowrap; }
+  .logo i { font-style: normal; color: var(--acc); }
+  .logo span.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--acc); color: #fff; font-size: .85rem; }
+  .logo small { font-weight: 500; color: var(--ink2); font-size: .85rem; }
+  button, input { font: inherit; }
+  .btn { border: 1px solid #4a3a2c; background: #2f251d; color: var(--ink); padding: 9px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--acc); }
+  .btn.acc { background: var(--acc); border-color: var(--acc); color: #fff; }
+  #adres { width: 300px; padding: 9px 12px; border-radius: 12px; border: 1px solid #4a3a2c; background: #1d1611; color: var(--ink); }
+  main { height: calc(100% - 64px); display: flex; align-items: center; justify-content: center; gap: var(--gap, 28px);
+    padding: 16px 20px 12px; overflow-x: auto; }
+  .tel { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tel-ust { display: flex; align-items: center; gap: 6px; }
+  .tel-ust input { width: 130px; text-align: center; background: transparent; border: 1px dashed transparent; color: var(--ink);
+    font-weight: 700; font-size: 1.05rem; border-radius: 8px; padding: 4px; }
+  .tel-ust input:hover, .tel-ust input:focus { border-color: #5a4636; outline: none; }
+  .ikon { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #4a3a2c; background: #2f251d; color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: .95rem; }
+  .ikon:hover { border-color: var(--acc); }
+  /* telefon kasası: içerik gerçek 390x844 boyutunda, ölçekle sığdırılır */
+  .kasa { width: calc(390px * var(--s) + 24px); height: calc(844px * var(--s) + 24px); padding: 12px; border-radius: calc(54px * var(--s) + 12px);
+    background: #0b0907; box-shadow: 0 0 0 2px #3a2d22, 0 20px 60px rgba(0,0,0,.55); position: relative; }
+  .ekran { width: 390px; height: 844px; transform: scale(var(--s)); transform-origin: 0 0; border-radius: 46px; overflow: hidden; background: #fff; position: relative; }
+  .durum { height: 40px; background: #0b0907; color: #fff; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 30px; font-size: 15px; font-weight: 600; position: relative; }
+  .durum::after { content: ""; position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 110px; height: 24px; border-radius: 99px; background: #000; }
+  .ekran iframe { width: 390px; height: 804px; border: 0; display: block; background: #fff; }
+  .ekran video { width: 390px; height: 844px; display: block; object-fit: contain; background: #000; }
+  .gercek .kasa { box-shadow: 0 0 0 3px var(--acc), 0 20px 60px rgba(249,115,22,.35); }
+  .canli { color: #fff; background: #dc2626; font-size: .7rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; letter-spacing: .05em; }
+  .vid-hata { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; color: #fde68a;
+    background: #111; font-size: 17px; line-height: 1.5; }
+  .vid-hata code { display: block; margin-top: 12px; color: #fff; background: #222; padding: 10px; border-radius: 8px; font-size: 13px; word-break: break-all; }
+  .bos { color: var(--ink2); text-align: center; }
+  .bos b { color: var(--acc); }
+  .ipucu { position: fixed; bottom: 8px; right: 14px; color: #8a7663; font-size: .8rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="mark">▶︎</span> Kaçırdığım <i>Ders</i> <small>· canlı telefonlar</small></div>
+  <input id="adres" value="https://hecaokul.eyupakin.com.tr" spellcheck="false" title="Uygulama adresi">
+  <button class="btn" id="hepsi-ana" title="Tüm telefonları ana sayfaya döndür (H)">🏠 Hepsi ana sayfa</button>
+  <button class="btn" id="gercek" title="scrcpy → sanal kamera (G)">📱 Gerçek telefon</button>
+  <button class="btn acc" id="ekle" title="Yeni telefon (+)">＋ Telefon ekle</button>
+</header>
+<main id="duvar"></main>
+<div class="ipucu">+ telefon ekle · H hepsi ana sayfa · etiketlere tıklayıp adını değiştir</div>
+
+<script>
+  const duvar = document.getElementById("duvar");
+  const adres = document.getElementById("adres");
+  let sayac = 0;
+
+  const anaSayfa = () => adres.value.replace(/\/+$/, "") + "/?t=" + Date.now() + "#/";
+
+  function olcekle() {
+    const tels = duvar.querySelectorAll(".tel");
+    const n = Math.max(tels.length, 1);
+    const yukseklik = duvar.clientHeight - 60;            // etiket + boşluk
+    const gap = n > 4 ? 16 : 28;
+    const genislik = (duvar.clientWidth - 40 - gap * (n - 1)) / n - 24;
+    const s = Math.max(0.35, Math.min(1, (yukseklik - 24) / 844, genislik / 390));
+    duvar.style.setProperty("--gap", gap + "px");
+    tels.forEach((t) => t.style.setProperty("--s", s.toFixed(3)));
+    duvar.style.justifyContent = n * (390 * s + 24) + gap * (n - 1) > duvar.clientWidth ? "flex-start" : "center";
+  }
+
+  function telefonEkle(ad) {
+    sayac++;
+    const t = document.createElement("div");
+    t.className = "tel";
+    t.innerHTML = `
+      <div class="tel-ust">
+        <button class="ikon" data-is="ana" title="Ana sayfa">🏠</button>
+        <input value="${ad || "Öğrenci " + sayac}" aria-label="Telefon adı">
+        <button class="ikon" data-is="yenile" title="Yenile">↻</button>
+        <button class="ikon" data-is="kapat" title="Kapat">✕</button>
+      </div>
+      <div class="kasa"><div class="ekran"><div class="durum"><span class="saat"></span><span>5G ▮▮▮</span></div>
+        <iframe src="${anaSayfa()}" allow="microphone; camera; clipboard-write; fullscreen" title="${ad || "Öğrenci " + sayac}"></iframe>
+      </div></div>`;
+    const fr = t.querySelector("iframe");
+    t.querySelector('[data-is="ana"]').onclick = () => (fr.src = anaSayfa());
+    t.querySelector('[data-is="yenile"]').onclick = () => { try { fr.contentWindow.location.reload(); } catch { fr.src = fr.src; } };
+    t.querySelector('[data-is="kapat"]').onclick = () => { t.remove(); bosKontrol(); olcekle(); };
+    duvar.appendChild(t);
+    if (typeof saatYaz === "function") saatYaz();
+    bosKontrol();
+    olcekle();
+  }
+
+  function bosKontrol() {
+    const bos = duvar.querySelector(".bos");
+    if (!duvar.querySelector(".tel")) {
+      if (!bos) duvar.insertAdjacentHTML("beforeend", `<div class="bos"><h2>Telefon yok</h2><p><b>＋ Telefon ekle</b> ile başla</p></div>`);
+    } else if (bos) bos.remove();
+  }
+
+  document.getElementById("ekle").onclick = () => telefonEkle();
+  document.getElementById("gercek").onclick = () => gercekTelefonEkle();
+
+  // Gerçek telefon: scrcpy --v4l2-sink ile sanal kameraya ("Telefon" etiketli v4l2loopback) yazılan ekran görüntüsü
+  async function kameraBul() {
+    let ilk = await navigator.mediaDevices.getUserMedia({ video: true }).catch(() => null); // etiketleri görmek için izin
+    const cihazlar = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    if (ilk) ilk.getTracks().forEach((t) => t.stop());
+    return cihazlar.find((d) => /telefon|scrcpy|loopback|dummy/i.test(d.label));
+  }
+  async function gercekTelefonEkle() {
+    if (duvar.querySelector(".gercek")) return;
+    const t = document.createElement("div");
+    t.className = "tel gercek";
+    t.innerHTML = `
+      <div class="tel-ust">
+        <span class="canli">● CANLI</span>
+        <input value="Gerçek telefon" aria-label="Telefon adı">
+        <button class="ikon" data-is="yenile" title="Yeniden bağlan">↻</button>
+        <button class="ikon" data-is="kapat" title="Kapat">✕</button>
+      </div>
+      <div class="kasa"><div class="ekran"><video autoplay muted playsinline></video></div></div>`;
+    const video = t.querySelector("video"), ekran = t.querySelector(".ekran");
+    const baglan = async () => {
+      ekran.querySelector(".vid-hata")?.remove();
+      video.srcObject?.getTracks().forEach((x) => x.stop());
+      try {
+        const cihaz = await kameraBul();
+        if (!cihaz) throw new Error("yok");
+        video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: cihaz.deviceId }, width: { ideal: 1080 }, height: { ideal: 2340 } } });
+      } catch (e) {
+        ekran.insertAdjacentHTML("beforeend", `<div class="vid-hata"><div>📱 Telefon görüntüsü bulunamadı.<br>Sanal kamerayı ve scrcpy'yi başlatıp ↻'ye bas.
+          <code>sudo modprobe v4l2loopback video_nr=10 card_label=Telefon exclusive_caps=1</code>
+          <code>scrcpy -s 10.238.168.168:5555 --v4l2-sink=/dev/video10 --no-audio --stay-awake</code></div></div>`);
+      }
+    };
+    t.querySelector('[data-is="yenile"]').onclick = baglan;
+    t.querySelector('[data-is="kapat"]').onclick = () => { video.srcObject?.getTracks().forEach((x) => x.stop()); t.remove(); bosKontrol(); olcekle(); };
+    duvar.prepend(t);
+    bosKontrol(); olcekle();
+    baglan();
+  }
+  document.getElementById("hepsi-ana").onclick = () => duvar.querySelectorAll("iframe").forEach((f) => (f.src = anaSayfa()));
+  adres.onchange = () => duvar.querySelectorAll("iframe").forEach((f) => (f.src = anaSayfa()));
+  addEventListener("resize", olcekle);
+  const saatYaz = () => { const t = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); document.querySelectorAll(".saat").forEach((e) => (e.textContent = t)); };
+  setInterval(saatYaz, 10000);
+  addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "+" || e.key === "=") telefonEkle();
+    if (e.key === "h" || e.key === "H") document.getElementById("hepsi-ana").click();
+    if (e.key === "g" || e.key === "G") gercekTelefonEkle();
+  });
+
+  // ?n=3 ile başlangıç telefonu sayısı, ?adres=... ile farklı sunucu
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("adres")) adres.value = qs.get("adres");
+  const n = Math.max(0, Math.min(8, +(qs.get("n") ?? 3)));
+  for (let i = 0; i < n; i++) telefonEkle();
+  if (qs.get("gercek") === "1") gercekTelefonEkle();
+  bosKontrol();
+  saatYaz();
+</script>
+</body>
+</html>
