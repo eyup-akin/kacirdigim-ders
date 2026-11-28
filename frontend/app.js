@@ -307,7 +307,7 @@ const ADIMLAR = {
   ],
   foto: [
     { id: "gonder", ikon: "📤", ad: "Fotoğraf gönderiliyor", alt: "Tahta fotoğrafı kendi sunucumuza iletiliyor." },
-    { id: "gemini", ikon: "👁️", ad: "YZ tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor." },
+    { id: "gemini", ikon: "👁️", ad: "YZ tahtayı okuyor", alt: "Yazılar, formüller ve şema açıklaması çıkarılıyor; görsel model 1–3 dakika sürebilir." },
     { id: "hazir", ikon: "✅", ad: "Hazır", alt: "Tahta notu haftaya eklendi." },
   ],
 };

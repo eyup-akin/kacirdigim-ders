@@ -308,5 +308,8 @@ body { overflow-x: hidden; }
   .only-print { display: block; }
   .tahta img { max-height: 200px; }
   .tabs + * { margin-top: 0; }
+  [data-pane="metin"] .card { break-inside: auto; }
+  .section-title small, .legend + * .zaman::after { display: none; }
+  .section-title { break-after: avoid; }
   a { color: inherit; }
 }
