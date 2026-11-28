@@ -26,7 +26,9 @@ def _istemci():
     global _client
     if _client is None:
         _client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"),
-                               http_options=types.HttpOptions(timeout=25000))
+                               http_options=types.HttpOptions(
+                                   timeout=60000,
+                                   retry_options=types.HttpRetryOptions(attempts=1)))
     return _client
 
 
@@ -34,18 +36,31 @@ def _embed_model():
     return os.getenv("GEMINI_EMBED_MODEL") or "gemini-embedding-001"
 
 
-def _embed(metinler: list[str], task: str) -> np.ndarray:
-    """Metinleri vektörle (100'lük partiler), L2-normalize edilmiş matris döndür."""
-    out = []
-    for i in range(0, len(metinler), 100):
-        parti = metinler[i:i + 100]
-        r = _istemci().models.embed_content(
-            model=_embed_model(), contents=parti,
-            config=types.EmbedContentConfig(task_type=task))
-        out.extend(e.values for e in r.embeddings)
-    m = np.array(out, dtype=np.float32)
-    n = np.linalg.norm(m, axis=1, keepdims=True)
-    return m / np.where(n == 0, 1, n)
+def _embed_zincir(tercih: str | None) -> list[str]:
+    z = []
+    for m in (tercih, _embed_model(), "gemini-embedding-2"):
+        if m and m not in z:
+            z.append(m)
+    return z
+
+
+def _embed(metinler: list[str], task: str, modeller: list[str]) -> tuple[np.ndarray, str]:
+    """Metinleri vektörle (100'lük partiler); (L2-normalize matris, kullanılan model)."""
+    son = None
+    for model in modeller:
+        try:
+            out = []
+            for i in range(0, len(metinler), 100):
+                r = _istemci().models.embed_content(
+                    model=model, contents=metinler[i:i + 100],
+                    config=types.EmbedContentConfig(task_type=task))
+                out.extend(e.values for e in r.embeddings)
+            m = np.array(out, dtype=np.float32)
+            n = np.linalg.norm(m, axis=1, keepdims=True)
+            return m / np.where(n == 0, 1, n), model
+        except Exception as e:
+            son = e
+    raise son
 
 
 def _oku_indeks() -> dict:
@@ -116,13 +131,17 @@ def indeksle(ders_id: str, hafta: int, baslik: str, birlesik_metin: list[dict]) 
                      if not (p["ders_id"] == ders_id and p["hafta"] == hafta)]
     if parcalar:
         onek = f"Ders: {_ders_adi(ders_id)}. Hafta {hafta}: {baslik}. "
-        vek = _embed([onek + p["metin"] for p in parcalar], "RETRIEVAL_DOCUMENT")
+        # indeks tek modelle tutarlı olmalı: doluysa onun modeli, boşsa zincir
+        mevcut = d["parcalar"][0:1] and d.get("model")
+        vek, kullanilan = _embed([onek + p["metin"] for p in parcalar], "RETRIEVAL_DOCUMENT",
+                                 [mevcut] if mevcut else _embed_zincir(None))
+        d["model"] = kullanilan
         for p, v in zip(parcalar, vek):
             d["parcalar"].append({
                 "ders_id": ders_id, "hafta": hafta,
                 "segment_bas": p["segment_bas"], "segment_son": p["segment_son"],
                 "metin": p["metin"], "vektor": [round(float(x), 6) for x in v]})
-    d["model"] = _embed_model()
+    d.setdefault("model", _embed_model())
     _yaz_indeks(d)
 
 
@@ -144,11 +163,12 @@ def _ozetle(q: str, en_iyi: list[dict]) -> str:
         "haftada işlendiğini '(3. hafta)' biçiminde ekle. Parçalarda olmayan bilgiyi UYDURMA; "
         "parçalar soruyu yanıtlamıyorsa bunu açıkça söyle.\n\nPARÇALAR:\n" + kaynak)
     modeller = []
-    for m in (os.getenv("GEMINI_MODEL"), "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"):
+    yedek = (os.getenv("GEMINI_YEDEK_MODELLER") or "").split(",")
+    for m in [os.getenv("GEMINI_MODEL")] + [x.strip() for x in yedek]:
         if m and m not in modeller:
             modeller.append(m)
     son_hata = None
-    for m in modeller + modeller:  # kaldırılmış/yoğun modelde sıradakini dene, bir tur tekrarla
+    for m in modeller:  # ilk hatada sıradaki modele geç
         try:
             r = _istemci().models.generate_content(model=m, contents=prompt)
             t = (r.text or "").strip()
@@ -162,13 +182,14 @@ def _ozetle(q: str, en_iyi: list[dict]) -> str:
 
 def ara(q: str, ders_id: str | None = None) -> dict:
     bos = {"tahmin_ders": None, "ozet": BOSLUK_MESAJI, "haftalar": []}
-    parcalar = _oku_indeks()["parcalar"]
+    idx = _oku_indeks()
+    parcalar = idx["parcalar"]
     if ders_id:
         parcalar = [p for p in parcalar if p["ders_id"] == ders_id]
     if not parcalar or not (q or "").strip():
         return bos
 
-    qv = _embed([q], "RETRIEVAL_QUERY")[0]
+    qv = _embed([q], "RETRIEVAL_QUERY", [idx.get("model") or _embed_model()])[0][0]
     M = np.array([p["vektor"] for p in parcalar], dtype=np.float32)
     M = M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)
     skor = M @ qv
