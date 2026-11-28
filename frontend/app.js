@@ -35,7 +35,11 @@ async function getJSON(path) {
   if (!MOCK) {
     try {
       const r = await fetch(API + path);
-      if (!r.ok) throw new Error(`${r.status} ${r.status >= 500 ? "Sunucu şu an yanıt veremedi." : (await r.text()).slice(0, 200)}`);
+      if (!r.ok) {
+        let detay = r.status >= 500 ? "Sunucu şu an yanıt veremedi." : (await r.text()).slice(0, 200);
+        try { const j = JSON.parse(detay); if (j.detail) detay = String(j.detail); } catch {}
+        throw new Error(`${r.status} · ${detay}`);
+      }
       try { return await r.json(); } catch { throw new Error("Sunucudan beklenmeyen yanıt geldi."); }
     } catch (e) {
       const mp = mockPath(path);
@@ -461,7 +465,11 @@ function postKayit(url, fd, onUpload) {
     x.upload.onload = () => onUpload(1);
     x.onload = () => {
       if (x.status >= 200 && x.status < 300) { try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(new Error("Sunucudan beklenmeyen yanıt geldi.")); } }
-      else reject(new Error(x.status >= 500 ? `Sunucu şu an yanıt veremedi (${x.status}). Birkaç saniye sonra tekrar dene.` : `${x.status}: ${x.responseText.slice(0, 300)}`));
+      else {
+        let detay = x.responseText.slice(0, 300);
+        try { const j = JSON.parse(x.responseText); if (j.detail) detay = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch {}
+        reject(new Error(x.status >= 500 ? `Sunucu şu an yanıt veremedi (${x.status}). Birkaç saniye sonra tekrar dene.` : detay));
+      }
     };
     x.onerror = () => reject(new Error("Sunucuya ulaşılamadı"));
     x.send(fd);
