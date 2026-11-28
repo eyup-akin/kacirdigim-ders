@@ -15,6 +15,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const mmss = (sn) => { sn = Math.max(0, Math.floor(sn || 0)); return String(Math.floor(sn / 60)).padStart(2, "0") + ":" + String(sn % 60).padStart(2, "0"); };
 const pct = (x) => Math.round((x || 0) * 100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Backend bazen başlığa "Hafta 4:" / "4. Hafta -" ekliyor; arayüz zaten hafta numarasını gösterdiği için ayıkla.
+const temizBaslik = (b, no) => { const t = String(b || "").replace(/^\s*(hafta\s*\d+|\d+\.\s*hafta)\s*[:·\-–—]?\s*/i, "").trim(); return t || `${no}. hafta`; };
 
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -129,7 +131,7 @@ async function viewDers(id) {
     <div class="hafta-list">${hs.length ? hs.map((h) => `
       <a class="card hafta-item" href="#/ders/${encodeURIComponent(d.id)}/hafta/${h.hafta}">
         <div class="hafta-no"><div><b>${h.hafta}</b><span>Hafta</span></div></div>
-        <div><h3>${esc(h.baslik || `${h.hafta}. hafta`)}</h3><p>${esc(h.ozet || "Analiz hazırlanıyor…")}</p></div>
+        <div><h3>${esc(temizBaslik(h.baslik, h.hafta))}</h3><p>${esc(h.ozet || "Analiz hazırlanıyor…")}</p></div>
         <span class="pill gray">🎧 ${h.kayit_sayisi || 0} kayıttan birleştirildi</span>
       </a>`).join("") : `<div class="card empty">Henüz kayıt yok. İlk kaydı sen ekle!</div>`}</div></div>`;
 }
@@ -149,7 +151,7 @@ async function viewHafta(dersId, no, q) {
 
   app.innerHTML = `<div class="fade-in">
     <div class="crumb"><a href="#/">Dersler</a> / <a href="#/ders/${encodeURIComponent(dersId)}">${esc(dersAd(dersId))}</a> / ${no}. hafta</div>
-    <h1 class="page-h">${no}. Hafta · ${esc(h.baslik || "")}</h1>
+    <h1 class="page-h">${no}. Hafta${temizBaslik(h.baslik, no) === `${no}. hafta` ? "" : " · " + esc(temizBaslik(h.baslik, no))}</h1>
     <div class="row" style="margin-top:8px">
       <span class="pill gray">🎧 ${(h.kayitlar || []).length} kayıttan birleştirildi: ${(h.kayitlar || []).map((k) => esc(k.kaynak)).join(", ")}</span>
       ${tamSayi ? `<span class="pill blue">🧩 ${tamSayi} parça başka kayıttan tamamlandı</span>` : ""}
@@ -280,7 +282,7 @@ async function viewAra(q, dersId) {
     <div style="display:grid;gap:14px">${hs.map((s) => `
       <a class="card sonuc" href="#/ders/${encodeURIComponent(s.ders_id)}/hafta/${s.hafta}${s.segment_no ? "?seg=" + s.segment_no : ""}">
         <div><div class="row"><span class="pill">${esc(dersAd(s.ders_id))}</span><span class="pill gray">${s.hafta}. hafta</span></div>
-        <h3 style="margin:10px 0 0">${esc(s.baslik || "")}</h3>
+        <h3 style="margin:10px 0 0">${esc(temizBaslik(s.baslik, s.hafta))}</h3>
         <blockquote>“${esc(s.alinti)}”</blockquote></div>
         <div><div class="faint" style="font-size:.85rem;font-weight:600;text-align:right">benzerlik</div>
         <div class="row"><div class="bar"><i style="width:${pct(s.skor)}%"></i></div><span class="skor">%${pct(s.skor)}</span></div>
