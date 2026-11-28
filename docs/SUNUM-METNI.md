@@ -81,3 +81,17 @@ Slaytlar: `frontend/sunum.html` (ok tuşlarıyla geç, `f` tam ekran). Süreler 
 
 **Gürültülü sınıf?**
 > Tam olarak çoklu kaydın çözdüğü sorun bu. Bir kayıtta kaybolan kısmı diğer kayıt tamamlıyor; ekranda mavi satırlarla gösteriyoruz.
+
+---
+
+## Demo için en iyi 3 arama sorgusu (12:40 QA, canlı API)
+
+| Sorgu | Ders tahmini | İlk sonuç | Not |
+|---|---|---|---|
+| `kilitlenme nasıl önlenir` | İşletim Sistemleri (%68) | İS 3. hafta, Kilitlenme | Ana hikâye. Tıkla → tam metinde satır parlar, mavi "Kayıt 2'den tamamlandı" satırları aynı sayfada. |
+| `ACID nedir` | Veritabanı (%94) | VT 3. hafta, seg 7 | En yüksek güven, Gemini özeti eksiksiz geldi. |
+| `merge sort karmaşıklığı` | Algoritmalar (%94) | Algo 2. hafta, Böl ve Fethet | Ders adı yazmadan doğru ders. |
+
+- Arama 17–40 sn sürebilir; beklerken "Gemini notları tarıyor" diye konuş.
+- Gemini özeti bazen "üretilemedi" dönüyor; arayüz o kartı gizler, ders tahmini ve haftalar yine görünür.
+- Konu dışı sorgu (`pizza tarifi`) QA'da backend'i düşürdü; düzeltildiği doğrulanmadan demoda kullanma.

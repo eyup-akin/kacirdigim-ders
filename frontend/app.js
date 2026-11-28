@@ -26,24 +26,24 @@ function mockPath(path) {
   const p = path.split("?")[0];
   if (p === "/api/dersler") return "mock/dersler.json";
   let m = p.match(/^\/api\/dersler\/([^/]+)$/); if (m) return `mock/ders-${m[1]}.json`;
-  if (/^\/api\/dersler\/[^/]+\/haftalar\/\d+$/.test(p)) return "mock/hafta.json";
-  if (p === "/api/ara") return "mock/ara.json";
+  if (p === "/api/dersler/isletim-sistemleri/haftalar/3") return "mock/hafta.json";
   return null;
 }
 async function getJSON(path) {
   if (!MOCK) {
     try {
       const r = await fetch(API + path);
-      if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 200)}`);
-      return await r.json();
+      if (!r.ok) throw new Error(`${r.status} ${r.status >= 500 ? "Sunucu şu an yanıt veremedi." : (await r.text()).slice(0, 200)}`);
+      try { return await r.json(); } catch { throw new Error("Sunucudan beklenmeyen yanıt geldi."); }
     } catch (e) {
       const mp = mockPath(path);
       if (!mp || r404(e)) throw e;
       console.warn("Canlı API yanıt vermedi, sahte veri kullanılıyor:", e);
       toast("⚠️ Sunucuya ulaşılamadı — örnek veri gösteriliyor");
+      if (!$(".mock-badge")) document.body.insertAdjacentHTML("beforeend", `<div class="mock-badge">ÖRNEK VERİ</div>`);
     }
   }
-  const mp = mockPath(path); if (!mp) throw new Error("Sahte veri yok: " + path);
+  const mp = mockPath(path); if (!mp) throw new Error(MOCK && path.startsWith("/api/ara") ? "" : "Bu içerik şu an yüklenemedi.");
   const r = await fetch(mp); return r.json();
 }
 const r404 = (e) => /^404/.test(e.message);
@@ -225,7 +225,17 @@ async function viewAra(q, dersId) {
     ${dersId ? `<div class="crumb" style="margin-top:10px">Yalnız <b>${esc(dersAd(dersId))}</b> dersinde aranıyor · <a href="#/ara?q=${encodeURIComponent(q)}" style="color:var(--acc)">tüm derslerde ara</a></div>` : ""}
     <div class="card" style="margin-top:22px;text-align:center;padding:40px"><div class="spinner" style="margin:0 auto 16px"></div>
     <b>Anlamına göre aranıyor…</b><div class="muted">Tüm derslerin notları taranıyor, Gemini konuyu özetliyor.</div></div></div>`;
-  const r = await getJSON(`/api/ara?q=${encodeURIComponent(q)}${dersId ? "&ders_id=" + encodeURIComponent(dersId) : ""}`);
+  let r;
+  try {
+    r = MOCK ? await (await fetch("mock/ara.json")).json()
+             : await getJSON(`/api/ara?q=${encodeURIComponent(q)}${dersId ? "&ders_id=" + encodeURIComponent(dersId) : ""}`);
+  } catch (e) {
+    app.innerHTML = `<div class="fade-in">${searchBox({ placeholder: "Ne kaçırdın?", value: q, dersId, small: true })}
+      <div class="card" style="margin-top:22px;text-align:center;padding:36px"><h2 style="margin:0 0 6px">😕 Arama şu an tamamlanamadı</h2>
+      <div class="muted">${esc(e.message)}</div><button class="btn btn-primary" style="margin-top:16px" onclick="route()">↻ Tekrar dene</button></div></div>`;
+    return;
+  }
+  const ozetVar = r.ozet && !/üretilemedi/i.test(r.ozet);
   const t = r.tahmin_ders;
   const hs = r.haftalar || [];
   app.innerHTML = `<div class="fade-in">
@@ -235,10 +245,10 @@ async function viewAra(q, dersId) {
       <div><div class="faint" style="font-weight:600">🎯 Ders tahmini</div>
       <h2>Bu soru büyük ihtimalle <b>${esc(t.ad)}</b> dersine ait</h2>
       <a href="#/ders/${encodeURIComponent(t.id)}" style="color:var(--acc-d);font-weight:600">Derse git →</a></div></div>` : ""}
-    ${!t && !dersId ? `<div class="card" style="margin-top:22px;border:2px dashed var(--line)"><h2 style="margin:0 0 4px">🤷 Kayıtlı derslerde bulunamadı</h2>
+    ${!t && !dersId && !hs.length ? `<div class="card" style="margin-top:22px;border:2px dashed var(--line)"><h2 style="margin:0 0 4px">🤷 Kayıtlı derslerde bulunamadı</h2>
       <div class="muted">Bu konu henüz hiçbir dersin notlarında geçmiyor. Derse giren bir arkadaşın kayıt eklerse burada görünür.</div>
       <a class="btn btn-primary" style="margin-top:14px" href="#/yukle">🎙️ Kayıt ekle</a></div>` : ""}
-    ${r.ozet ? `<div class="card" style="margin-top:18px"><div class="ai-tag">✨ Gemini konu özeti</div><div class="ai-ozet">${esc(r.ozet)}</div></div>` : ""}
+    ${ozetVar ? `<div class="card" style="margin-top:18px"><div class="ai-tag">✨ Gemini konu özeti</div><div class="ai-ozet">${esc(r.ozet)}</div></div>` : ""}
     <h2 class="section-title">📍 Konunun işlendiği haftalar <small>${hs.length} sonuç</small></h2>
     <div style="display:grid;gap:14px">${hs.map((s) => `
       <a class="card sonuc" href="#/ders/${encodeURIComponent(s.ders_id)}/hafta/${s.hafta}${s.segment_no ? "?seg=" + s.segment_no : ""}">
@@ -385,7 +395,7 @@ function postKayit(url, fd, onUpload) {
     x.upload.onload = () => onUpload(1);
     x.onload = () => {
       if (x.status >= 200 && x.status < 300) { try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(e); } }
-      else reject(new Error(`${x.status}: ${x.responseText.slice(0, 300)}`));
+      else reject(new Error(x.status >= 500 ? `Sunucu şu an yanıt veremedi (${x.status}). Birkaç saniye sonra tekrar dene.` : `${x.status}: ${x.responseText.slice(0, 300)}`));
     };
     x.onerror = () => reject(new Error("Sunucuya ulaşılamadı"));
     x.send(fd);
