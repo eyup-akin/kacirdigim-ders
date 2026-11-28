@@ -485,7 +485,7 @@ function adimMetni(a) {
   }
   return esc(a);
 }
-const silSatiri = (a) => /silin|silindi/i.test(typeof a === "string" ? a : JSON.stringify(a));
+const silSatiri = (a) => { const t = typeof a === "string" ? a : JSON.stringify(a); return !/^\s*hata\s*:/i.test(t) && /silin|silindi/i.test(t); };
 function logCiz(adimlar, bitti) {
   const el = $("#canli-log"); if (!el) return;
   if (!adimlar?.length) { el.innerHTML = ""; return; }
