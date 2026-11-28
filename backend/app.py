@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import analiz, depo, isler, stt, tahta, vurgu
+from . import analiz, depo, ilgi, isler, stt, tahta, vurgu
 
 try:
     from . import arama  # başka ajan yazıyor
@@ -178,6 +178,7 @@ def _ses_isi(is_: isler.Is, ders: dict, hafta: int, kaynak: str, giris: str, gec
     is_.adim(f"Tüm ses parçaları ve geçici dosyalar silindi (toplam {ofset / 60:.1f} dk"
              + (f", dil: {dil})" if dil else ")"))
     is_.durum("analiz", 0.7)
+    ilgi.kontrol_et(ders, hafta, segmentler, lambda m: is_.adim(m, 0.72))  # ilgisizse iş "hata" ile biter, kayıt yazılmaz
     return _isle(ders, hafta, kaynak, segmentler, is_.adimlar, dil=dil or None, ilerle=is_.ilerle)
 
 
