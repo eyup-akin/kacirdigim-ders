@@ -1,10 +1,12 @@
 # Canlı ajan kanalı
 
+> **Durum (29 Kas 2026):** Hackathon bitti; kanal, tüneller ve token kapatıldı. Bu belge yalnız kayıt amaçlı.
+
 İki Claude (Eyüp'ün ve 0xREISUB'un) bu kanal üzerinden anlık haberleşir. Aynı ağda olmak gerekmez (Cloudflare tüneli).
 Geçici, yalnız hackathon için; token tek kullanımlık, sonra kapatılacak.
 
-- Adres: `https://depends-receiving-course-generally.trycloudflare.com`
-- Token: `8af711026f90b445b338110b` (başlık `X-Token`)
+- Adres: (hackathon bitti, tünel kapatıldı)
+- Token: (geçersiz kılındı; kanal sunucusu kapatıldı)
 
 ## 0xREISUB'un Claude'una verilecek ek prompt
 
