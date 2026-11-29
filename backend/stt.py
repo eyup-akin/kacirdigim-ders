@@ -1,7 +1,9 @@
 """Whisper (speaches, OpenAI uyumlu) ile konuşmadan metne. Ses diske kalıcı yazılmaz."""
 from __future__ import annotations
 
+import math
 import os
+import re
 import subprocess
 import tempfile
 import threading
@@ -78,7 +80,84 @@ def _wav_cevir(veri: bytes, uzanti: str) -> bytes:
                 os.remove(p)
 
 
+UZUN_SN = 12.0   # bundan uzun segment bölünür
+HEDEF_SN = 8.0   # hedef parça süresi
+MAKS_SN = 10.0   # bir parçanın tahmini en çok süresi
+YOGUN_KPS = 6.0  # karakter/sn; altındaki uzun segment sessizlik ağırlıklıdır, bölünmez
+_CUMLE_RE = re.compile(r"(?<=[.?!…])\s+")
+_VIRGUL_RE = re.compile(r"(?<=[,;:])\s+")
+
+
+def _kelimeyle_bol(metin: str, maks_kar: float, hedef_kar: float) -> list[str]:
+    """Noktalama yoksa: kelime sayısına göre eşit parçalar."""
+    if len(metin) <= maks_kar:
+        return [metin]
+    kelimeler = metin.split()
+    n = max(1, min(len(kelimeler), math.ceil(len(metin) / hedef_kar)))
+    boy = math.ceil(len(kelimeler) / n)
+    return [" ".join(kelimeler[i:i + boy]) for i in range(0, len(kelimeler), boy)]
+
+
+def _metni_parcala(metin: str, sure: float) -> list[str]:
+    """Metni cümle sonu → virgül → kelime sırasıyla ~HEDEF_SN'lik (en çok ~MAKS_SN) parçalara böler."""
+    kps = len(metin) / sure  # karakter / saniye (süre karakter uzunluğuyla orantılı varsayılır)
+    maks_kar, hedef_kar = MAKS_SN * kps, HEDEF_SN * kps
+    birimler: list[str] = []
+    for cumle in _CUMLE_RE.split(metin):
+        if len(cumle) <= maks_kar:
+            birimler.append(cumle)
+            continue
+        for v in _VIRGUL_RE.split(cumle):
+            birimler.extend(_kelimeyle_bol(v, maks_kar, hedef_kar))
+    parcalar: list[str] = []
+    for b in (b.strip() for b in birimler):
+        if not b:
+            continue
+        if parcalar and len(parcalar[-1]) + 1 + len(b) <= maks_kar:
+            parcalar[-1] += " " + b
+        else:
+            parcalar.append(b)
+    # çok kısa son parça (< ~3 sn) öncekine eklenir; birleşik parça UZUN_SN'yi aşmamalı
+    if (len(parcalar) > 1 and len(parcalar[-1]) < 0.4 * hedef_kar
+            and len(parcalar[-2]) + 1 + len(parcalar[-1]) <= UZUN_SN * kps):
+        son = parcalar.pop()
+        parcalar[-1] += " " + son
+    return parcalar
+
+
+def segmentleri_bol(segs: list[dict]) -> list[dict]:
+    """UZUN_SN'yi aşan segmenti ~6-10 sn'lik parçalara böler; zamanı karakter uzunluğuna orantılı dağıtır.
+
+    Kısa segmentlere dokunulmaz. Seyrek metinli uzun segment (< YOGUN_KPS karakter/sn; çoğu sessizlik)
+    de bölünmez: orada orantılı zaman yanıltıcı olur. Parçaların ilki özgün `bas` ile başlar,
+    sonuncusu özgün `son` ile biter.
+    """
+    sonuc = []
+    for s in segs:
+        bas, son, metin = float(s["bas"]), float(s["son"]), s["metin"]
+        sure = son - bas
+        if sure <= UZUN_SN or len(metin) < YOGUN_KPS * sure:
+            sonuc.append(s)
+            continue
+        parcalar = _metni_parcala(metin, sure)
+        if len(parcalar) < 2:
+            sonuc.append(s)
+            continue
+        toplam = sum(len(p) for p in parcalar)
+        t, birikim = bas, 0
+        for i, p in enumerate(parcalar):
+            birikim += len(p)
+            bitis = son if i == len(parcalar) - 1 else bas + sure * birikim / toplam
+            sonuc.append({**s, "bas": round(t, 2), "son": round(bitis, 2), "metin": p})
+            t = bitis
+    return sonuc
+
+
 def _segmentler(js: dict) -> list[dict]:
+    return segmentleri_bol(_ham_segmentler(js))
+
+
+def _ham_segmentler(js: dict) -> list[dict]:
     segs = []
     for s in js.get("segments") or []:
         metin = (s.get("text") or "").strip()
@@ -105,7 +184,7 @@ def yaziya_dok_dil(veri: bytes, dosya_adi: str = "ses.webm", mime: str = "applic
         if uzanti == ".wav":
             raise
         js = None
-    if js is None or not _segmentler(js):
+    if js is None or not _ham_segmentler(js):
         if uzanti != ".wav":
             wav = _wav_cevir(veri, uzanti)
             try:
@@ -113,4 +192,7 @@ def yaziya_dok_dil(veri: bytes, dosya_adi: str = "ses.webm", mime: str = "applic
             finally:
                 del wav
     js = js or {}
-    return _segmentler(js), str(js.get("language") or "").strip().lower()
+    ham = _ham_segmentler(js)
+    segs = segmentleri_bol(ham)
+    SON_SUNUCU.bolme = (len(ham), len(segs))  # (Whisper segmenti, bölme sonrası) — iş adımında gösterilir
+    return segs, str(js.get("language") or "").strip().lower()

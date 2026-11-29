@@ -91,7 +91,13 @@ def bos_hafta(ders_id: str, hafta: int) -> dict:
     }
 
 
-def hafta_yaz(veri: dict) -> None:
+def hafta_yaz(veri: dict, tahta_eslestir: bool = True) -> None:
+    """Hafta dosyasını atomik yazar. tahta_eslestir: tahta öğelerinin ilgili_segment_no'su
+    güncel birleşik metne göre (TF-IDF, LLM'siz) yeniden hesaplanır."""
+    if tahta_eslestir and veri.get("tahta"):
+        from . import tahta  # döngüsel içe aktarmayı önlemek için geç
+
+        tahta.hafta_tahtalarini_eslestir(veri)
     with _kilit:
         veri["guncellendi"] = simdi()
         _yaz_json(_hafta_yolu(veri["ders_id"], veri["hafta"]), veri)
@@ -138,7 +144,7 @@ def tahta_ekle(ders_id: str, hafta: int, kaynak: str, uret) -> dict:
         h = hafta_oku(ders_id, hafta) or bos_hafta(ders_id, hafta)
         h.setdefault("tahta", [])
         h["tahta"].append({"id": tid, "kaynak": kaynak or "Öğrenci", "eklenme": simdi(), **oge})
-        hafta_yaz(h)
+        hafta_yaz(h, tahta_eslestir=False)  # metin değişmedi; görsel modelin seçimi korunur
         return h
 
 

@@ -63,8 +63,9 @@ def _ders_veya_404(ders_id: str) -> dict:
 
 
 def _hafta_dogrula(hafta: int) -> None:
-    if not 1 <= hafta <= 52:
-        raise HTTPException(400, "Hafta 1 ile 52 arasında olmalı")
+    # dosya adı hafta-NN (iki hane); 90-99 test/demo haftaları için ayrılmıştır
+    if not 1 <= hafta <= 99:
+        raise HTTPException(400, "Hafta 1 ile 99 arasında olmalı")
 
 
 def _analiz_uygula(ders: dict, hafta: int, h: dict, adimlar: list[str], ilerle=None) -> dict:
@@ -169,7 +170,9 @@ def _ses_isi(is_: isler.Is, ders: dict, hafta: int, kaynak: str, giris: str, gec
                 diller.append(dil)
             ofset += sure
             sunucu = getattr(stt.SON_SUNUCU, "ad", "Whisper")
-            is_.adim(f"Parça {i}/{n} yazıya döküldü ({sunucu}, {len(segs)} segment), sesi silindi",
+            ham, son = getattr(stt.SON_SUNUCU, "bolme", (len(segs), len(segs)))
+            bolme = f"; {ham} Whisper segmentinden uzunlar bölündü" if son != ham else ""
+            is_.adim(f"Parça {i}/{n} yazıya döküldü ({sunucu}, {len(segs)} segment{bolme}), sesi silindi",
                      0.05 + 0.65 * i / n)
     finally:
         shutil.rmtree(gecici, ignore_errors=True)
@@ -325,7 +328,7 @@ def is_listesi():
 def is_durumu(is_id: str):
     j = isler.getir(is_id)
     if not j:
-        raise HTTPException(404, "İş bulunamadı (sunucu yeniden başlatıldıysa işler kaybolur)")
+        raise HTTPException(404, "İş bulunamadı (yalnız son 100 iş saklanır)")
     return j
 
 

@@ -9,3 +9,5 @@ tmp/
 *.m4a
 *.aac
 gpu-stt/.venv/
+data/isler.json
+.env.sunucu

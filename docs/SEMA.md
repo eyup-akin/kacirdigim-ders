@@ -137,7 +137,61 @@ Backend'de yok; frontend tarafında (yazdırma CSS'i + "PDF indir" butonu, `wind
 - İş nesnesi ek alanlar: `tur`, `ders_id`, `hafta_no`, `olusturma`; bitince hafta JSON'u `hafta` alanında.
 - `POST /api/dersler/{id}/haftalar/{n}/yeniden-analiz` → `{is_id}`; mevcut kayıt ve tahtaları korur.
 - Hafta ve kayıtta `dil` alanı (Whisper otomatik algılar; `STT_DIL` boş = otomatik).
-- `/api/ara` yanıtında `yontem` (`embedding` | `kelime`); özet üretilemezse `"Özet üretilemedi."`.
+- `/api/ara` yanıtında `yontem` (v3'te güncellendi, aşağıda); özet üretilemezse `"Özet üretilemedi."`.
 - Tahta `metin` alanı düz metin.
 - .env: `STT_URL` (yerel GPU), `STT_YEDEK_URL` (Oracle), `STT_DIL`, `LLM_ZINCIRI`, `NVIDIA_API_KEY`.
-- Backend dosyası kaydedilince sunucu yeniden başlar, kuyruktaki işler kaybolur (bellek içi kuyruk).
+- ~~Bellek içi kuyruk, yeniden başlatmada işler kaybolur~~ → v3: kalıcı iş kaydı.
+
+---
+
+## v3 (29 Kas, hackathon sonrası bakım)
+
+### Arama yöntemi
+`/api/ara` yanıtında `yontem`: `embedding-gemini` | `embedding-nvidia` | `kelime`.
+Sıra: Gemini sorgu embeddingi → hata/kota (429) olursa NVIDIA → o da yoksa kök eşleşmesi.
+
+### NVIDIA embedding yedek indeksi
+`data/indeks-nvidia.json`: `data/indeks.json` ile aynı biçim, model `nvidia/nemotron-3.5-embed-8b`
+(`NVIDIA_EMBED_MODEL`). `indeksle`, `tahta_indeksle`, `hafta_sil` iki indekse birden yazar; biri
+düşerse diğeri yine yazılır. Sıfırdan kurmak: `.venv/bin/python scripts/nvidia_indeksle.py [--sadece <ders_id>] [--kuru]`
+(Gemini indeksine ve kotasına dokunmaz).
+
+### Ders uygunluk kontrolü (`backend/ilgi.py`)
+Ses yazıya döküldükten sonra, **kayıt yazılmadan önce** tek LLM çağrısı: metin seçilen dersin anlatımı mı?
+`puan < 0.35` ya da `ilgili: false` ise iş `hata` ile biter, hafta dosyasına hiçbir şey yazılmaz. `hata` biçimi:
+```
+Bu kayıt <Ders adı> dersiyle ilgili görünmüyor (uygunluk %<puan>). Kaydın konusu: <konu>. <gerekçe> Kayıt kaydedilmedi, ses zaten silindi.
+```
+8 kelimeden kısa metin: `Kayıtta anlaşılır bir konuşma bulunamadı (ses boş ya da çok kısa).`
+LLM'e ulaşılamazsa kayıt **reddedilmez**; adımlara `Ders uygunluk kontrolü yapılamadı, kayıt kabul edildi (...)` düşülür.
+Geçerse adım: `Ders uygunluk kontrolü geçti (%95, konu: ...)`. `/metin` ucu (sentetik veri) bu kontrolü atlar.
+
+### Uzun Whisper segmentlerinin bölünmesi (`backend/stt.py`, `segmentleri_bol`)
+Duraklamasız konuşmada Whisper 20-30 sn'lik tek segment döndürebiliyor. Segmentler döndürülmeden önce:
+- Süresi **12 sn'yi aşan** ve metni yoğun (≥ 6 karakter/sn) segment ~8 sn hedefle (en çok ~10 sn) bölünür:
+  önce cümle sonu (`. ? ! …`), yetmezse virgül/`;`/`:`, o da yoksa kelime sayısı.
+- Zaman, parçaların karakter uzunluğuna orantılı dağıtılır; ilk parça özgün `bas`, son parça özgün `son` ile.
+- Kısa segmentlere ve seyrek metinli uzun segmentlere (süre çoğunlukla sessizlik; orantılı zaman yanıltır) dokunulmaz.
+- `kayitlar[].segmentler` bölünmüş hâli tutar. Bölme olursa iş adımında görünür:
+  `Parça 1/1 yazıya döküldü (..., 9 segment; 6 Whisper segmentinden uzunlar bölündü), sesi silindi`.
+
+### Tahta ↔ segment eşleşmesi (LLM'siz yeniden hesap)
+`tahta[].ilgili_segment_no` her `depo.hafta_yaz` çağrısında (yeni kayıt birleşmesi, `/yeniden-analiz`)
+güncel `birlesik_metin`e göre yeniden hesaplanır: tahta `baslik + metin` ile her segment arasında TF-IDF
+kosinüs (vurgu kök analizörü, ı→i katlama, `[okunamadı]` atılır, 10+ segmentte segmentlerin %30'undan
+fazlasında geçen terimler yok sayılır). En iyi skor ≥ 0.18 ise o segmentin `no`'su, değilse `null`.
+İstisna: fotoğraf ilk eklendiğinde görsel modelin seçtiği numara korunur (metin değişmemiştir).
+
+### Kalıcı iş kaydı (`backend/isler.py`)
+- İş kayıtları `data/isler.json`'da (gitignore'da), her durum/adım değişikliğinde atomik yazılır, **son 100 iş**.
+- `hafta` alanı dosyaya yazılmaz; dosyada yalnız `ders_id` + `hafta_no` (+ `sira`).
+  `GET /api/isler/{id}`: `durum == "tamam"` ise `hafta` depodan okunup eklenir (hafta silindiyse `null`);
+  diğer durumlarda `null`. `GET /api/isler` listesinde `hafta` yok.
+- Açılışta dosya okunur; `tamam`/`hata` olmayan işler `hata` olur. `kayit` işi için `hata`:
+  `Sunucu yeniden başladı, iş yarım kaldı; lütfen kaydı tekrar yükleyin. Ses zaten silinmişti.`
+  (`ses_silindi: true`; açılışta artık geçici ses dizinleri de silinir). `foto` ve `yeniden_analiz` için
+  benzer metin (fotoğrafı tekrar yükleyin / yeniden analizi tekrar başlatın). Yarım iş yeniden çalıştırılmaz.
+- Bulunamayan iş: 404 `İş bulunamadı (yalnız son 100 iş saklanır)`.
+
+### Hafta aralığı
+Geçerli hafta 1-99 (dosya adı `hafta-NN`). 90-99 test haftaları için ayrılmıştır; testten sonra `DELETE` ile silinir.
